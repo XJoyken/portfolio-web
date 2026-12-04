@@ -28,3 +28,11 @@ if (document.documentElement.dataset.page === 'home') {
   syncAnchors();
   window.addEventListener('hashchange', syncAnchors);
 }
+
+if (document.documentElement.dataset.page === 'home') {
+  const startMotion = () => import('./motion/index.js')
+    .then(({ initMotion }) => initMotion())
+    .catch(() => { /* The rendered SVG and static document remain available. */ });
+  if ('requestIdleCallback' in window) window.requestIdleCallback(startMotion, { timeout: 1200 });
+  else window.setTimeout(startMotion, 60);
+}

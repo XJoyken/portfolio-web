@@ -1,0 +1,278 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
+import { test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
+import { pathToFileURL } from 'node:url';
+import { locales, content, projects } from '../src/content/index.ts';
+import { entries, href } from '../src/i18n/routes.ts';
+import { previewResponse } from './preview-fixture.mjs';
+
+const origin = 'https://portfolio.example.test';
+const machineModule = process.env.PLAYWRIGHT_MODULE;
+const moduleSpecifier = machineModule ? pathToFileURL(resolve(machineModule)).href : 'playwright';
+const engines = (process.env.BROWSER_ENGINES ?? 'chromium,firefox,webkit').split(',').map((engine) => engine.trim());
+const screenshotDir = process.env.PLAYWRIGHT_SCREENSHOTS ? 'evidence/screenshots/browser' : undefined;
+const axeScript = process.env.AXE_CORE_PATH;
+const widths = [320, 390, 768, 1024, 1440, 1920];
+const projectRoute = { page: 'project', slug: 'nir' };
+const playwright = await import(moduleSpecifier).catch((error) => ({ importError: error }));
+
+async function fixture(browser, options = {}) {
+  const context = await browser.newContext(options);
+  const page = await context.newPage();
+  const misses = [];
+  const external = [];
+  const consoleErrors = [];
+  const requests = [];
+  page.on('pageerror', (error) => consoleErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+  page.on('request', (request) => requests.push(request.url()));
+  await context.route('**/*', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin !== origin) {
+      external.push(url.href);
+      await route.abort();
+      return;
+    }
+    const result = await previewResponse(url.pathname + url.search, request.method());
+    if (result.status >= 400) misses.push(url.pathname);
+    await route.fulfill(result);
+  });
+  return { context, page, external, misses, consoleErrors, requests };
+}
+
+async function inPage(browser, options, run) {
+  const state = await fixture(browser, options);
+  try {
+    return await run(state);
+  } finally {
+    await state.context.close();
+  }
+}
+
+async function assertWithinViewport(page) {
+  const measurements = await page.evaluate(() => {
+    const max = document.documentElement.clientWidth;
+    const selectors = 'main h1, main h2, main h3, main p, .tags li, header a, footer a';
+    const offenders = Array.from(document.querySelectorAll(selectors)).filter((node) => {
+      const { left, right, width } = node.getBoundingClientRect();
+      return width > 0 && (left < -1 || right > max + 1 || node.scrollWidth > node.clientWidth + 1);
+    }).map((node) => node.textContent.trim().slice(0, 60));
+    return { max, htmlWidth: document.documentElement.scrollWidth, offenders };
+  });
+  assert.ok(measurements.htmlWidth <= measurements.max + 1, JSON.stringify(measurements));
+  assert.deepEqual(measurements.offenders, [], JSON.stringify(measurements));
+}
+
+async function assertVisible(page, selector) {
+  await page.locator(selector).first().waitFor({ state: 'visible', timeout: 6000 });
+}
+
+async function canvasFrame(page) {
+  return page.locator('[data-neural] canvas').evaluate((canvas) => canvas.toDataURL());
+}
+
+async function expectButtonLabel(button, label) {
+  await button.evaluate((node, text) => {
+    if (node.textContent.trim() !== text) throw new Error('Expected motion control label ' + text);
+  }, label);
+}
+
+for (const engine of engines) {
+  test('T15 Playwright ' + engine, { timeout: 200_000 }, async (t) => {
+    if (playwright.importError) {
+      throw new Error('Playwright is required. Install it or set PLAYWRIGHT_MODULE.', { cause: playwright.importError });
+    }
+    assert.ok(playwright[engine], 'Unsupported browser ' + engine);
+    const browser = await playwright[engine].launch({ timeout: 10_000, chromiumSandbox: true });
+    t.after(() => browser.close());
+    t.diagnostic('Browser version ' + browser.version());
+
+    await t.test('T01 T03 T05 T06 T07 localized links, hash roundtrip and metadata', async () => {
+      await inPage(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, async ({ page }) => {
+        for (const { locale, route, path } of entries.filter(({ route }) => route.page !== '404')) {
+          const response = await page.goto(origin + path);
+          assert.equal(response.status(), 200);
+          assert.equal(await page.locator('html').getAttribute('lang'), locale);
+          assert.equal(await page.locator('h1').count(), 1);
+          assert.ok(await page.title());
+          if (route.page === 'home') assert.equal(await page.locator('h1').innerText(), content[locale].name);
+          for (const language of locales) {
+            const target = page.locator('a[data-locale][hreflang="' + language + '"]');
+            assert.equal(await target.getAttribute('href'), href(language, route));
+          }
+        }
+        await page.goto(origin + '/');
+        await page.locator('.desktop-nav a[href="#projects"]').click();
+        assert.equal(new URL(page.url()).hash, '#projects');
+        const switcher = page.locator('a[data-locale][hreflang="kk"]');
+        await page.waitForFunction(() => document.querySelector('a[data-locale][hreflang="kk"]').hash === '#projects');
+        await switcher.click();
+        assert.equal(page.url(), origin + '/kk/#projects');
+        await page.locator('a[data-project-link][href="' + href('kk', projectRoute) + '"]').click();
+        assert.equal(page.url(), origin + href('kk', projectRoute));
+        await page.locator('a[data-locale][hreflang="ru"]').click();
+        assert.equal(page.url(), origin + href('ru', projectRoute));
+      });
+    });
+
+    await t.test('T08 T10 focused skip link and narrow menu keyboard behavior', async () => {
+      await inPage(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async ({ page }) => {
+        await page.goto(origin + '/kk/');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.className), 'skip-link');
+        const focusStyle = await page.locator('.skip-link').evaluate((node) => {
+          const style = getComputedStyle(node);
+          const box = node.getBoundingClientRect();
+          return { top: box.top, bottom: box.bottom, outline: style.outlineStyle, width: style.outlineWidth };
+        });
+        assert.ok(focusStyle.bottom > 0 && focusStyle.top >= 0, JSON.stringify(focusStyle));
+        assert.notEqual(focusStyle.outline, 'none');
+        await page.keyboard.press('Enter');
+        assert.equal(new URL(page.url()).hash, '#main');
+        const summary = page.locator('#mobile-menu summary');
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), true);
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.closest('details')?.id), 'mobile-menu');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
+        assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
+        await summary.press('Enter');
+        await page.locator('#mobile-menu a[href="#stack"]').click();
+        assert.equal(new URL(page.url()).hash, '#stack');
+        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
+      });
+    });
+
+    await t.test('T09 responsive overflow and screenshot matrix', async () => {
+      await inPage(browser, { reducedMotion: 'reduce' }, async ({ page }) => {
+        if (screenshotDir && engine === 'chromium') await mkdir(screenshotDir, { recursive: true });
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: width <= 390 ? 844 : 900 });
+          for (const locale of locales) {
+            for (const route of [{ page: 'home' }, { page: 'privacy' }, ...projects.map(({ slug }) => ({ page: 'project', slug }))]) {
+              await page.goto(origin + href(locale, route));
+              await assertWithinViewport(page);
+              if (screenshotDir && engine === 'chromium' &&
+                  (route.page === 'home' || (route.slug === 'nir' && [390, 1440].includes(width)))) {
+                const name = locale + '-' + (route.slug ?? route.page) + '-' + width + '.png';
+                await page.screenshot({ path: join(screenshotDir, name), fullPage: true, animations: 'disabled' });
+              }
+            }
+          }
+        }
+      });
+    });
+
+    await t.test('T11 axe-core critical and serious issue scan', { skip: !axeScript && 'AXE_CORE_PATH was not supplied' }, async () => {
+      await inPage(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async ({ page }) => {
+        for (const { path } of entries) {
+          await page.goto(origin + path);
+          await page.addScriptTag({ path: resolve(axeScript) });
+          const problems = await page.evaluate(async () => {
+            const { violations } = await globalThis.axe.run();
+            return violations.filter(({ impact }) => ['critical', 'serious'].includes(impact))
+              .map(({ id, impact, nodes }) => ({ id, impact, nodes: nodes.map(({ target }) => target) }));
+          });
+          assert.deepEqual(problems, [], path + ' ' + JSON.stringify(problems));
+        }
+      });
+    });
+
+    await t.test('T12 T17 localized pause/resume, reduced preference and offscreen frame suspension', async () => {
+      await inPage(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' }, async ({ page }) => {
+        await page.goto(origin + '/kk/');
+        const button = page.locator('[data-motion-toggle]');
+        await button.waitFor({ state: 'visible' });
+        await expectButtonLabel(button, content.kk.ui.pauseMotion);
+        await button.click();
+        await expectButtonLabel(button, content.kk.ui.playMotion);
+        const paused = await canvasFrame(page);
+        await delay(180);
+        assert.equal(await canvasFrame(page), paused);
+        await button.click();
+        await expectButtonLabel(button, content.kk.ui.pauseMotion);
+        await delay(220);
+        assert.notEqual(await canvasFrame(page), paused);
+        await page.locator('#contact').scrollIntoViewIfNeeded();
+        await page.locator('[data-neural][data-scene="suspended"]').waitFor({ state: 'attached' });
+        const offscreen = await canvasFrame(page);
+        await delay(200);
+        assert.equal(await canvasFrame(page), offscreen);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await button.waitFor({ state: 'hidden' });
+        await assertVisible(page, '[data-neural] img');
+        await assertVisible(page, 'main h1');
+      });
+      await inPage(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async ({ page }) => {
+        await page.goto(origin + '/ru/');
+        await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
+        await assertVisible(page, '[data-neural] img');
+        await assertVisible(page, 'main h1');
+      });
+    });
+
+    await t.test('T13 links and history without JavaScript, plus Canvas and WebGL fallback paths', async () => {
+      await inPage(browser, { javaScriptEnabled: false }, async ({ page }) => {
+        const path = href('ru', projectRoute);
+        assert.equal((await page.goto(origin + path)).status(), 200);
+        assert.equal(await page.locator('main h1').innerText(), 'NPC Intent Router (NIR)');
+        assert.equal((await page.reload()).status(), 200);
+        await page.locator('.breadcrumbs a').click();
+        assert.equal(page.url(), origin + '/ru/#projects');
+        await assertVisible(page, '[data-neural] img');
+        await page.goBack();
+        assert.equal(page.url(), origin + path);
+      });
+      await inPage(browser, {}, async ({ page }) => {
+        await page.addInitScript(() => {
+          HTMLCanvasElement.prototype.getContext = () => null;
+        });
+        await page.goto(origin + '/');
+        await assertVisible(page, '[data-neural] img');
+        await assertVisible(page, 'main h1');
+        await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
+      });
+      await inPage(browser, {}, async ({ page }) => {
+        await page.addInitScript(() => {
+          const original = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+            return /webgl/i.test(type) ? null : original.call(this, type, ...args);
+          };
+        });
+        await page.goto(origin + '/');
+        await assertVisible(page, 'main h1');
+        for (const project of projects) await assertVisible(page, 'a[data-project-link][href="' + href('en', { page: 'project', slug: project.slug }) + '"]');
+      });
+    });
+
+    await t.test('T14 T16 rendered production loads assets without external requests or storage', async () => {
+      await inPage(browser, { reducedMotion: 'reduce' }, async ({ page, external, consoleErrors, misses, requests, context }) => {
+        for (const { path } of entries.filter(({ route }) => route.page !== '404')) {
+          await page.goto(origin + path, { waitUntil: 'networkidle' });
+          await page.locator('#contact').scrollIntoViewIfNeeded();
+          if (path === '/' || path === '/ru/' || path === '/kk/') {
+            for (const image of await page.locator('#projects img').all()) {
+              await image.scrollIntoViewIfNeeded();
+              await image.evaluate((node) => node.decode());
+            }
+          }
+          assert.equal(await page.locator('form').count(), 0);
+          assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+          await assertVisible(page, 'main h1');
+        }
+        assert.ok(requests.some((url) => url.endsWith('/assets/site.css')));
+        assert.deepEqual(await context.cookies(), []);
+        assert.deepEqual(external, []);
+        assert.deepEqual(misses, []);
+        assert.deepEqual(consoleErrors, []);
+      });
+    });
+  });
+}

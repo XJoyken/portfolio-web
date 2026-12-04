@@ -11,7 +11,7 @@ function metadata(locale: Locale, route: Route) {
   if (route.page === 'privacy') return [`${ui.privacy} · ${name}`, meta.privacyDescription];
   if (route.page === '404') return [`${ui.notFoundTitle} · ${name}`, meta.notFoundDescription];
   const project = projects.find(({ slug }) => slug === route.slug)!;
-  return [`${project.title} · ${name}`, localProjects[route.slug].description];
+  return [`${project.title} · ${ui.projects} · ${name}`, localProjects[route.slug].description];
 }
 
 function publicOrigin() {

@@ -1,0 +1,61 @@
+# InfinityFree release runbook
+
+Status: local release preparation. The public subdomain, upload, HTTPS and smoke results are pending. The [human actions](HUMAN_ACTIONS.md) cover publication and submission.
+
+## Prepare the exact static release
+
+1. Start from the candidate recorded in `submission/04_Demo.txt`. Use `git --git-dir=.portfolio-git --work-tree=. rev-parse HEAD` from the project root to inspect the local commit in this workspace. In a clone with ordinary Git storage, use `git rev-parse HEAD`.
+2. Sign in to the [InfinityFree client area](https://dash.infinityfree.com/) in your own browser, create a free hosting account if needed and select an available free subdomain. Use the exact assigned host without a `www.` prefix. Direct InfinityFree subdomains have a provider-managed TLS certificate. [Free hosting setup](https://www.infinityfree.com/) · [Free subdomain TLS](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209/1)
+3. From the source root, run the commands below with the assigned origin in place of the reserved example value. The origin supplies absolute canonical, Open Graph and alternate URLs. Build the matching upload archive after adding any owner-approved content changes and rerunning checks.
+
+```sh
+npm ci
+PORTFOLIO_URL='https://portfolio.example.invalid' npm run build
+npm run check
+npm test
+```
+
+4. Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. The upload contains only the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
+
+## Upload to the site's document root
+
+1. In the client area, open the hosting account for this subdomain, select **File Manager**, and open that site's `htdocs`. Accounts with multiple sites may show `<selected-host>/htdocs`. Back up any existing site and its hidden `.htaccess` locally before changing it. [InfinityFree backup guide](https://forum.infinityfree.com/t/how-to-backup-your-website/49304)
+2. Upload the files and folders *inside* `dist`, keeping their names and nesting. In File Manager, use **Upload** with the files and folder options. With FileZilla, use the host and credentials shown in the account's **FTP Details** and drag the extracted files and folders from the local pane into the selected site's `htdocs` in the remote pane. Keep credentials in the account/client and out of reports and captures. [InfinityFree upload methods](https://www.infinityfree.com/) · [FTP steps](https://forum.infinityfree.com/t/how-to-upload-files-with-ftp/49306)
+3. Check that the dashboard shows `htdocs/index.html`, `htdocs/ru/index.html`, `htdocs/kk/index.html`, `htdocs/assets/site.css`, and the nested project and privacy directories. If a welcome page appears, check the selected document root and the host's directory index. Preserve a copy of any existing index before changing it. If an upload disappears, inspect the provider's limits and the transfer log. [Document roots and URL mapping](https://forum.infinityfree.com/t/redirected-to-infinityfree-404-error-page/49355) · [Upload limits](https://forum.infinityfree.com/t/file-size-and-upload-limits/49308)
+
+## Verify and enforce HTTPS
+
+Open the exact `https://` subdomain in a normal browser and verify that it loads with a valid certificate and renders local CSS, JavaScript and SVG artwork. Once HTTPS works, check the same path with `http://`. If a redirect is needed, use InfinityFree's document-root rewrite instructions. The example below fixes the target host to the selected subdomain. Replace `portfolio.example.invalid` with that host. Merge it into the site's `htdocs/.htaccess` while preserving required existing rules. Use 302 while testing and change to 301 after confirming an HTTP deep link reaches the matching HTTPS path without a loop. [InfinityFree HTTPS rewrite guide](https://forum.infinityfree.com/t/how-to-force-all-traffic-to-https/49322/1)
+
+```apache
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://portfolio.example.invalid%{REQUEST_URI} [R=302,L]
+```
+
+For an optional custom missing-page response, configure `ErrorDocument 404 /404.html` in the root `htdocs/.htaccess` and verify on an unknown path. If the host honors per-directory error rules, `htdocs/ru/.htaccess` can use `ErrorDocument 404 /ru/404/` and `htdocs/kk/.htaccess` can use `ErrorDocument 404 /kk/404/`. Test the response status, locale, and home link for each before keeping the rules. Record any provider redirect and corresponding status if the host takes precedence. [InfinityFree missing-page guidance](https://forum.infinityfree.com/t/redirected-to-infinityfree-404-error-page/49355)
+
+## Hosted smoke test and evidence
+
+Use a regular desktop browser with DevTools and a mobile browser or a narrow viewport. Keep **Network** open and preserve redirects while testing.
+
+| Check | Evidence to capture after publication |
+| --- | --- |
+| HTTPS and redirect | Valid TLS for the assigned host, HTTP deep-link redirect, HTTPS final path, no mixed-content errors. |
+| Every locale and detail route | Open `/`, `/ru/`, `/kk/`, the four `/projects/<slug>/` routes with each locale prefix, and all three `/privacy/` equivalents. Refresh each detail page, switch locale and use Back. |
+| Text and assets | Verify actual Cyrillic and Kazakh characters, page language, title, description, canonical and alternates. Look for missing CSS, JS or SVG requests and inspect the console. |
+| Mobile and keyboard | At 320 px and 390 px, open/close the menu, navigate to Projects, inspect a detail page, and use the locale switcher. Test Tab, Escape and visible focus. |
+| Motion and degradation | Use pause/resume and the system's reduced-motion setting. Record what a fresh no-JavaScript browser reaches on the host and retest the site's static fallback locally. |
+| Contact and privacy | Verify supplied destinations and the privacy statement. Inspect provider verification requests/cookies in a fresh session and keep them distinct from application behavior in the report. |
+| Missing page | Check a deliberate missing path in every locale and record the final URL, response status and back-to-home behavior. |
+
+InfinityFree documents a free-hosting browser challenge that requires JavaScript and cookies and can append a verification query parameter. First visits with JavaScript disabled can stop at that challenge even though the local static site remains readable without JavaScript. Command-line requests and social-preview crawlers can receive the challenge instead of the actual HTML. Use a browser for hosted checks and record any failed or unavailable verification. [InfinityFree browser security](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353)
+
+The supplied privacy statement describes the application. For owner review after checking the live site, a possible additional sentence is “The hosting provider may use technical data and verification cookies to deliver and protect the site.” Approve and translate any addition before changing public copy. [InfinityFree privacy policy](https://www.infinityfree.com/privacy/) · [iFastNet privacy policy](https://ifastnet.com/privacy.php)
+
+Once the smoke tests have run, record the URL, source commit, date/time and timezone, desktop/mobile screenshots, actual results and limitations in private `evidence/launch/`. Update [traceability](TRACEABILITY.md) and `submission/04_Demo.txt` based on that evidence.
+
+## Rollback
+
+Keep a dated copy of the previous verified `htdocs` tree, including its site-level `.htaccess`, plus its source commit and the newly uploaded archive. If the deployment fails, restore the previous tree and its redirect and error configuration. Remove files unique to the failed deployment after confirming the backups. Retest with a fresh browser, record which version is live, and keep both build archives local. For a first release with no prior portfolio, revert to the pre-upload site state or restore the local static candidate after fixing the upload or configuration. [InfinityFree backup guide](https://forum.infinityfree.com/t/how-to-backup-your-website/49304)

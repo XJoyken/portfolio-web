@@ -30,6 +30,7 @@ export function mountNeural(root, preference) {
   let lastTime = 0;
   let pitch = -0.12;
   let yaw = 0.2;
+  let yawOffset = 0;
   let targetX = 0;
   let targetY = 0;
 
@@ -48,7 +49,7 @@ export function mountNeural(root, preference) {
       nodeCount = nextCount;
     }
     try {
-      render(yaw, pitch);
+      render(yaw + yawOffset, pitch);
     } catch {
       dispose();
       return;
@@ -65,10 +66,12 @@ export function mountNeural(root, preference) {
     if (signal.aborted || !onscreen || preference.paused || document.hidden) return;
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
-    pitch += (targetY - 0.12 - pitch) * Math.min(1, elapsed / 450);
-    yaw += elapsed * (0.00013 + targetX * 0.00015);
+    const easing = Math.min(1, elapsed / 450);
+    pitch += (targetY - 0.12 - pitch) * easing;
+    yawOffset += (targetX - yawOffset) * easing;
+    yaw = (yaw + elapsed * 0.00013) % (2 * Math.PI);
     try {
-      render(yaw, pitch);
+      render(yaw + yawOffset, pitch);
     } catch {
       dispose();
       return;
@@ -94,6 +97,7 @@ export function mountNeural(root, preference) {
 
   const intersection = new IntersectionObserver(([entry]) => {
     onscreen = entry.isIntersecting;
+    if (painted) redraw();
     sync();
   });
   const resize = new ResizeObserver(() => {
