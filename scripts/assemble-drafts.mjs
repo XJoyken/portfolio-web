@@ -13,7 +13,13 @@ const page = { style: 'page', text: '' };
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf-8');
 
 const reflection = (await read('docs/REFLECTION_DRAFT.md')).trim().split(/\n\s*\n/).filter((item) => !item.startsWith('#'));
-const resolution = (await read('evidence/code-review/02-resolution.md')).trim();
+const resolution = (await read('evidence/code-review/04-restored-resolution.md')).trim();
+const lab = JSON.parse(await read('evidence/test-results/lighthouse/summary.json'));
+const browserLog = await read('evidence/test-results/browser-final.txt');
+const browserPasses = Number(/^ℹ pass (\d+)$/m.exec(browserLog)?.[1]);
+if (!browserPasses || !/^ℹ fail 0$/m.test(browserLog) || !lab.passes) {
+  throw new Error('Run the final browser suite and mobile lab checks before assembling the release drafts');
+}
 const report = {
   title: 'Portfolio report',
   subtitle: 'Personal portfolio · Даниел Абдурахманов · Local release candidate',
@@ -26,13 +32,14 @@ const report = {
     heading('T2 · Content, assets and privacy'),
     body('Appendix A supplies the personal facts and contact destinations. The portfolio uses original conceptual SVGs, local code and system fonts. The release has no external subresource requests. GitHub, LinkedIn and email are explicit visitor actions. InfinityFree platform verification and its cookies require owner review when confirming the privacy wording.'),
     heading('T3–T5 · Architecture, build and localization'),
-    body('Editable sitemap, component and navigation diagrams accompany desktop and mobile wireframes. The recorded decisions cover static output, language-specific paths and motion. A shared typed content and rendering layer provides independent links to every locale, project and privacy page. Canvas 2D projects the seeded 3D hero and Web Animations handle selected reveals. The static hero remains when enhancement is unavailable.'),
-    body('The runnable build uses Node and the locked zero-dependency package. The Astro adapter is present, but npm registry access prevented dependency resolution and an Astro build. The implemented motion uses browser APIs.'),
+    body('Editable sitemap, component and navigation diagrams accompany desktop and mobile wireframes. The recorded decisions cover static output, language-specific paths and motion. A shared typed content and rendering layer provides independent links to every locale, project and privacy page. Three.js renders the seeded desktop hero. GSAP ScrollTrigger handles selected reveals. Compact devices, reduced-motion settings and unsupported graphics receive the static SVG.'),
+    body('The locked Astro 7.4.14 build prerenders all 21 documents. Its assets are local, and the desktop WebGL and GSAP bundles load conditionally. The first Node prototype remains available in Git and as a captured build.'),
     page,
     heading('T6 · Verification'),
-    body('The offline build and all 24 Node cases passed. TypeScript 6.0.3 passed strict validation of twelve source files. The generated route tree, internal links, role of images, sampled contrast, and contact inventory were inspected. Motion lifecycle behavior was exercised through synthetic DOM and Canvas interfaces. Browser launch failed for Chromium, Firefox and WebKit before navigation. Rendered layout, browser focus, axe, Lighthouse, live mobile, public HTTPS and real visitor testing are pending. Forms are N/A because the portfolio has no form.'),
+    body(`All 24 Node cases and strict TypeScript passed. Playwright recorded ${browserPasses} passing checks including the three engine groups. The layout matrix covered six widths from 320 to 1920 CSS px. axe found zero critical or serious issues in the scanned pages. Forms are N/A.`),
+    body(`Three mobile Lighthouse runs gave median performance ${lab.median.performance}/100, LCP ${lab.median.lcpMs} ms and CLS ${lab.median.cls}. These are local lab measurements. Hosted HTTPS and an independent participant test remain pending.`),
     heading('T7 · AI use and independent review'),
-    body('Saved exchanges include planning, design, localization, motion implementation, QA and debugging, release preparation and independent review. The original kickoff and prototype are separate artifacts. The academic AI evidence PDF reproduces the locally preserved exchanges. Any required owner verification and accepted, corrected or rejected suggestion counts remain pending.'),
+    body('Saved exchanges include planning, design, localization, motion implementation, QA and debugging, release preparation and independent review. The original kickoff and prototype are separate artifacts. The academic AI evidence PDF reproduces the locally preserved exchanges. Owner verification and counts for academic review dispositions remain pending.'),
     code(resolution),
     heading('T8 · Delivery and publication'),
     body('The package contains a source archive, a cloneable Git bundle, the release upload ZIP, checksums and the current Demo draft. InfinityFree deployment and hosted smoke tests are pending. The provider runbook covers htdocs, direct free-subdomain HTTPS, the platform browser gate and rollback.'),

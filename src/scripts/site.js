@@ -6,17 +6,23 @@ mobileMenu?.addEventListener('keydown', (event) => {
   }
 });
 mobileMenu?.addEventListener('focusout', ({ relatedTarget }) => {
-  if (mobileMenu.open && !mobileMenu.contains(relatedTarget)) mobileMenu.open = false;
+  if (mobileMenu.open && relatedTarget && !mobileMenu.contains(relatedTarget)) mobileMenu.open = false;
+});
+document.addEventListener('pointerdown', ({ target }) => {
+  if (mobileMenu?.open && !mobileMenu.contains(target)) mobileMenu.open = false;
 });
 mobileMenu?.querySelectorAll('nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileMenu.open = false;
-    if (link.getAttribute('href').startsWith('#')) {
-      const section = document.getElementById(link.hash.slice(1));
-      if (!section) return;
-      section.setAttribute('tabindex', '-1');
-      section.focus({ preventScroll: true });
-    }
+  link.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const section = link.getAttribute('href').startsWith('#') ? document.getElementById(link.hash.slice(1)) : null;
+    // WebKit may blur the summary before clicking a link. Keep the link visible through activation.
+    window.setTimeout(() => {
+      mobileMenu.open = false;
+      if (section) {
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+      }
+    }, 0);
   });
 });
 

@@ -182,7 +182,7 @@ for (const engine of engines) {
         await page.locator('#mobile-menu a[href="#stack"]').click();
         await page.waitForURL(origin + '/kk/#stack', { timeout: 5000 });
         assert.equal(new URL(page.url()).hash, '#stack');
-        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
+        await page.waitForFunction(() => !document.querySelector('#mobile-menu').open && document.activeElement?.id === 'stack');
       });
     });
 

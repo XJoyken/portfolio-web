@@ -19,9 +19,14 @@ test('T08 built disclosure restores focus on Escape and closes when focus leaves
     contains: (element) => element === summary || element === link,
   };
   runInNewContext(await asset('site.js'), {
-    document: { documentElement: { dataset: { page: 'project' } }, querySelector: () => menu },
+    document: {
+      documentElement: { dataset: { page: 'project' } },
+      querySelector: () => menu,
+      addEventListener: (event, callback) => { handlers[event] = callback; },
+    },
   });
   handlers.focusout({ relatedTarget: link });
+  handlers.focusout({ relatedTarget: null });
   assert.equal(menu.open, true);
   handlers.keydown({ key: 'Escape' });
   assert.equal(menu.open, false);
@@ -30,6 +35,11 @@ test('T08 built disclosure restores focus on Escape and closes when focus leaves
   handlers.focusout({ relatedTarget: {} });
   assert.equal(menu.open, false);
   assert.equal(returned, 1);
+  menu.open = true;
+  handlers.pointerdown({ target: link });
+  assert.equal(menu.open, true);
+  handlers.pointerdown({ target: {} });
+  assert.equal(menu.open, false);
 });
 
 test('T12 built project transition pairs only equivalent overview and detail and clears markers', async () => {

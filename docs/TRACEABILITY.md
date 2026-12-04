@@ -1,49 +1,49 @@
 # Acceptance and evidence traceability
 
-Results for the local release candidate. PASS applies to the scope shown. PARTIAL signals executed local evidence and a remaining acceptance condition. Browser assertions were blocked at launch. [Acceptance criteria](USER_STORIES.md) · [Test procedure](TEST_PLAN.md) · [Release log](../evidence/test-results/candidate.txt) · [Browser launch log](../evidence/test-results/browser-engines.txt)
+These results cover the local Astro candidate. The hosting and independent participant rows record the outstanding verification. [Acceptance criteria](USER_STORIES.md) · [Test procedure](TEST_PLAN.md) · [Final browser log](../evidence/test-results/browser-final.txt) · [Mobile lab log](../evidence/test-results/lighthouse-final.txt)
 
 | AC | Requirements | Tests | Observed acceptance |
 | --- | --- | --- | --- |
 | AC-01 | FR-01, FR-02, FR-07 | T01, T02, T21 | PASS · approved home content in all locales |
 | AC-02 | FR-03, FR-05 | T02, T04 | PASS · six courses and thirteen technologies |
-| AC-03 | FR-04, FR-05, FR-10 | T03, T13 | PASS · localized project documents and targets in built output |
-| AC-04 | FR-09, NFR-02 | T05, T06 | PARTIAL · static route equivalence and metadata pass. live hash and switching pending |
-| AC-05 | FR-10, NFR-01, NFR-03 | T08, T09, T10 | PARTIAL · semantic menu and synthetic focus behavior pass. rendered navigation and layouts blocked |
-| AC-06 | FR-11, NFR-03 | T12 | PARTIAL · motion and fallback logic pass in synthetic DOM. rendered behavior blocked |
-| AC-07 | FR-08, NFR-04 | T14, T16 | PASS · approved destinations, privacy and no form or tracker in source/output |
-| AC-08 | FR-11, NFR-08 | T13, T15 | PARTIAL · direct handler and fallback pass. software-disabled viewing and history pending |
+| AC-03 | FR-04, FR-05, FR-10 | T03, T13 | PASS · built and browser-rendered localized project pages |
+| AC-04 | FR-09, NFR-02 | T05, T06 | PASS · route equivalence, home hash retention and metadata |
+| AC-05 | FR-10, NFR-01, NFR-03 | T08, T09, T10 | PASS · six widths, visible keyboard focus and mobile link activation |
+| AC-06 | FR-11, NFR-03 | T12 | PASS · actual desktop WebGL2 controls, compact SVG and reduced motion |
+| AC-07 | FR-08, NFR-04 | T14, T16 | PASS · approved contacts, privacy and local app resources |
+| AC-08 | FR-11, NFR-08 | T13, T15 | PASS · JavaScript-off reading and navigation, graphics fallback and history |
 | AC-09 | FR-04 | T03, T13 | PASS · twelve detail documents, four slugs, artwork and valid back/next routes |
-| AC-10 | FR-06, FR-07 | T21 | PASS · source and rendered content verified |
-| AC-11 | FR-09, NFR-07 | T06, T20 | PARTIAL · character code points, types and metadata pass. glyph rendering pending |
-| AC-12 | FR-10, NFR-02 | T07, T08, T10, T13 | PARTIAL · all link targets and fallback markup pass. keyboard and no-JS browser replay pending |
-| AC-13 | NFR-03 | T10, T11 | PARTIAL · static semantics and sampled contrast pass. axe and computed focus pending |
-| AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PARTIAL · escaped local source, assets and destinations pass. runtime diagnostics pending |
-| AC-15 | NFR-06 | T12, T17 | PARTIAL · scheduling verified synthetically. performance metrics pending |
-| AC-16 | NFR-05, NFR-07 | T16, T20 | PARTIAL · standalone build, strict .ts check and archive pass. Astro build remains blocked |
+| AC-10 | FR-06, FR-07 | T21 | PASS · approved participation, hobbies and career direction |
+| AC-11 | FR-09, NFR-07 | T06, T20 | PASS locally · type parity, metadata, code points and visual sample |
+| AC-12 | FR-10, NFR-02 | T07, T08, T10, T13 | PASS · anchors, focus restoration and no-JS links in all three engines |
+| AC-13 | NFR-03 | T10, T11 | PASS for measured scope · visible skip focus, sampled contrast and zero serious or critical axe violations |
+| AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PASS locally · safe copy and allowed links, no external requests or browser storage |
+| AC-15 | NFR-06 | T12, T17 | PASS in lab · performance threshold, LCP and CLS plus offscreen draw checks |
+| AC-16 | NFR-05, NFR-07 | T16, T20 | PASS · pinned Astro build, strict TypeScript, dependency audit and release archives |
 | AC-17 | NFR-05, NFR-08 | T18, T20 | NOT RUN · hosting and HTTPS required |
-| AC-18 | NFR-08 | T13, T15 | BLOCKED · Chromium, Firefox and WebKit stopped before navigation |
+| AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
 | AC-19 | NFR-02 | T19 | NOT RUN · separate participant required |
 
 | Test | Verification | Observed test result |
 | --- | --- | --- |
-| T01 | EN home title, approved intro and headings | PASS · final static output |
-| T02 | Education and all six subjects in EN/RU/KK | PASS · final static output |
-| T03 | Four summaries and corresponding localized detail pages and stacks | PASS · final static output and direct handler |
-| T04 | Exactly thirteen primary technologies and correct grouping | PASS · final static output |
-| T05 | Route types, locale round trips and supported home hash retention | PARTIAL · all link equivalents pass. rendered round trip and hash pending |
-| T06 | Localized metadata, lang, hreflang and glyph rendering | PARTIAL · code points and metadata pass. glyph painting pending |
-| T07 | Desktop navigation and anchor targets | PARTIAL · anchor graph passes. rendered navigation pending |
-| T08 | Mobile disclosure, Escape and focus | PARTIAL · disclosure and focus events pass synthetically. live focus pending |
-| T09 | Responsive widths 320, 390, 768, 1024, 1440 and 1920 CSS px | BLOCKED · browser launch. responsive and screenshots pending |
-| T10 | Tab sequence, visible focus and skip link | PARTIAL · semantics and synthetic focus pass. rendered focus pending |
-| T11 | Axe, sampled contrast, semantics and graphics treatment | PARTIAL · sample contrast and text alternatives pass. axe pending |
-| T12 | Pause/resume, reduced motion and content visibility | PARTIAL · reduced motion, pause, frame suspension and transition pairing pass synthetically |
-| T13 | JavaScript disabled, graphics failure, direct routes, refresh and history | PARTIAL · direct handler, missing pages and graphics fallback pass. browser history and JS-off pending |
-| T14 | Exact contact targets, privacy statement, no form or trackers | PASS · exact link targets and privacy. form submission N/A |
-| T15 | Chromium, Firefox and WebKit coverage | BLOCKED · three engine startup failures recorded |
-| T16 | Production build, assets, console, network and storage | PARTIAL · clean deterministic build and resource graph pass. live console/network pending |
-| T17 | Mobile Lighthouse lab metrics and offscreen/hidden scene suspension | PARTIAL · offscreen/hidden scheduling passes synthetically. Lighthouse unavailable |
-| T18 | Hosted HTTPS, redirects, 404 details, mobile and locale smoke tests | NOT RUN · hosting required |
-| T19 | Manual tasks performed by a separate person | NOT RUN · participant required |
-| T20 | Types and locale parity, dependency/secret review, archive and rollback source | PARTIAL · strict .ts checking, parity, escaping and archive pass. Astro lock pending |
-| T21 | Approved participation, hobbies and career direction in each locale | PASS · approved wording across locales |
+| T01 | EN home title, approved intro and headings | PASS · static output and three engines |
+| T02 | Education and all six subjects in EN/RU/KK | PASS · exact approved sources |
+| T03 | Four summaries and twelve localized detail pages | PASS · links, content, direct loading and history |
+| T04 | Exactly thirteen primary technologies and correct grouping | PASS · static output |
+| T05 | Locale round trips and supported home hash retention | PASS · all equivalents and rendered path/hash behavior |
+| T06 | Metadata, lang, hreflang and glyph rendering | PASS · exact tags and desktop/mobile visual samples in EN/RU/KK |
+| T07 | Desktop navigation and anchor targets | PASS · anchor graph and browser activation |
+| T08 | Mobile disclosure, Escape, link click and focus | PASS · including corrected WebKit link activation |
+| T09 | Layout at 320, 390, 768, 1024, 1440 and 1920 CSS px | PASS · 18 primary routes per width in three engines |
+| T10 | Tab sequence, visible focus and skip link | PASS · rendered keyboard assertions |
+| T11 | axe, sampled contrast, semantics and graphics | PASS · 21 documents per engine scanned for serious and critical issues |
+| T12 | WebGL2 pause/resume, reduced motion and compact fallback | PASS · draw counters, control labels and deferred mobile assets |
+| T13 | JS disabled, graphics failure, direct routes, refresh and history | PASS · native nav, localized 404 handler and SVG fallback |
+| T14 | Exact public contacts, privacy and forms | PASS · approved targets and privacy. Form submission N/A. |
+| T15 | Chromium, Firefox and WebKit | PASS · locked Playwright engines |
+| T16 | Built assets, console, network and storage | PASS · no missing assets, errors, remote requests or site storage |
+| T17 | Lighthouse mobile lab and offscreen frame scheduling | PASS · three mobile lab runs and actual offscreen draw counters |
+| T18 | Hosted HTTPS, redirects and smoke tests | NOT RUN · hosting required |
+| T19 | Manual test by independent participant | NOT RUN · participant required |
+| T20 | Type/parity, pinned lock, audit, source and archive integrity | PASS · strict TypeScript, npm audit, clean build and archive comparison |
+| T21 | Approved participation, hobbies and future direction | PASS · all locales |

@@ -21,11 +21,11 @@ npm run check
 npm test
 ```
 
-`npm run check` includes strict TypeScript and the static regression suite. For browser checks, install the Playwright engines once, then run the suite with the local axe-core script. [Playwright browser installation](https://playwright.dev/docs/browsers#install-browsers)
+`npm run check` includes strict TypeScript and the static regression suite. For browser checks, install the Playwright engines once, then run the suite with the locked local axe-core script. [Playwright browser installation](https://playwright.dev/docs/browsers#install-browsers)
 
 ```sh
 npx playwright install chromium firefox webkit
-AXE_CORE_PATH="$PWD/node_modules/axe-core/axe.min.js" PLAYWRIGHT_SCREENSHOTS=1 npm run test:browser
+PLAYWRIGHT_SCREENSHOTS=1 npm run test:browser
 npm run test:performance
 ```
 

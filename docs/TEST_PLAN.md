@@ -25,7 +25,9 @@ PLAYWRIGHT_SCREENSHOTS=1 npm run test:browser
 
 In the managed subagent shell, the installed Playwright `1.65.0-alpha-2026-10-30` could not launch any engine. The lead ran the baseline with browser permissions. Chromium 157.0.8103.15, Firefox 158.0 and WebKit 27.2 reached navigation. The six-width matrix passed in all three. The baseline logged 11 passes, seven failed test groups, three skipped axe groups and three consequently failed browser parent groups. The failed checks exposed assumptions about URL serialization, focus paint timing, macOS WebKit keyboard link navigation and lazy image loading. Baseline and launch logs are in `evidence/test-results/`. The baseline also produced 24 Chromium captures in `evidence/screenshots/browser-baseline/`.
 
-The first Astro run had 17 passing groups and four failed assertions, with seven failures including browser parent groups. Axe reported a serious label-content-name mismatch for the three visible language codes. The language links now include their visible codes in their accessible names. The WebKit narrow-menu test also checked the hash before it changed, so the retest waits for the target URL. The desktop and narrow screenshots showed readable EN, RU and KK characters. The separate WebGL2 screenshot showed the active graph and localized pause control. See `evidence/test-results/browser-first-astro.txt` and `evidence/screenshots/browser-first-astro/`.
+The first Astro run had 17 passing groups and four failed assertions, with seven failures including browser parent groups. Axe reported a serious label-content-name mismatch for the three visible language codes. The language links now include their visible codes in their accessible names. The first locked WebKit run then exposed a separate menu defect. A pointer click cleared the summary focus without a related target, so the menu hid the link before WebKit activated it. A diagnostic event trace confirmed that the click reached the body. The final version retains the link through activation, then closes the disclosure and moves focus to the destination. The desktop and narrow screenshots showed readable EN, RU and KK characters. The separate WebGL2 screenshot showed the active graph and localized pause control. See `evidence/test-results/browser-first-astro.txt` and `evidence/screenshots/browser-first-astro/`.
+
+The final locked Playwright run recorded **24 passes, 0 failures, 0 skipped**. Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2 each passed the interaction, responsive, axe and resilience groups. A separate Chromium probe confirmed a 0.55 s shared-image and title transition. The final log is `evidence/test-results/browser-final.txt`. The 31 local captures are under `evidence/screenshots/browser-final/`.
 
 ## Test inventory
 
@@ -38,16 +40,16 @@ The first Astro run had 17 passing groups and four failed assertions, with seven
 | T05 | PASS. Equivalent route and active locale for all 21 documents. | PASS. Hash retention and detail route equivalence. |
 | T06 | PASS. Exact titles and descriptions, lang, hreflang, UTF-8 and Kazakh code points. | PASS. Visual review of EN, RU and KK at 390 and 1440 CSS px. |
 | T07 | PASS. Every internal anchor resolves in the generated tree. | PASS. Playwright followed the header project anchor and retained it on locale switch. |
-| T08 | PASS. Labeled native disclosure and actual destination links. | The narrow-menu focus and Escape checks reached WebKit. Final hash activation retest pending. |
+| T08 | PASS. Labeled native disclosure and actual destination links. | PASS. Escape, focus leaving the menu, link activation and destination focus in all three engines. |
 | T09 | PASS. No horizontal overflow or clipped text in the measured elements. | PASS. 18 primary routes at 320, 390, 768, 1024, 1440 and 1920 CSS px across three engines. |
-| T10 | PASS. Localized skip link and focusable main target in all pages. | PASS. All engines moved keyboard focus to the visible skip link and main target. |
-| T11 | PASS. Sampled text and control contrast, project image alternatives and decorative fallback. | First axe run found visible language-label mismatches. Full retest after the label fix pending. |
-| T12 | PASS. Motion source setup and fallback contracts under a controlled DOM. | PASS. Desktop WebGL2 pause, resume and reduced-motion override with actual draw counters. Final compact-device retest pending. |
+| T10 | PASS. Localized skip link and focusable main target in all pages. | PASS. All engines reached the visible skip link with the keyboard and activated the main anchor. |
+| T11 | PASS. Sampled text and control contrast, project image alternatives and decorative fallback. | PASS. Zero critical or serious axe issues in 21 documents per engine after the label fix. |
+| T12 | PASS. Motion source setup and fallback contracts under a controlled DOM. | PASS. Desktop WebGL2 pause, resume and reduced-motion override with actual draw counters. Compact touch layouts retained the SVG, deferred GSAP until scroll and downloaded no WebGL module. |
 | T13 | PASS. Direct preview paths, 404 locale bodies and normalized redirect. | PASS. JavaScript-disabled reading, history and forced no-WebGL SVG. |
 | T14 | PASS. Exact allowlisted contact links, approved privacy and no form. | Form submission is N/A. |
-| T15 | PASS. Chromium 157.0.8103.15, Firefox 158.0, WebKit 27.2 launched. | See the actual browser logs for per-engine assertions. |
-| T16 | PASS. Built asset references resolve and deployable tree contains no private material. | PASS. First Astro run found no runtime errors, missing assets, external requests, cookies or local/session storage. |
-| T17 | PASS. Actual desktop WebGL2 draw activity stopped offscreen. | PASS. Three Lighthouse mobile runs had median performance 100/100, LCP 1351 ms, CLS 0. |
+| T15 | PASS. Locked Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2. | See the actual browser logs for per-engine assertions. |
+| T16 | PASS. Built asset references resolve and deployable tree contains no private material. | PASS. Final Astro run found no runtime errors, missing assets, external requests, cookies or local/session storage. |
+| T17 | PASS. Actual desktop WebGL2 draw activity stopped offscreen. | PASS. Three Lighthouse mobile runs met the performance, LCP and CLS targets. See the final lab log for medians. |
 | T18 | NOT RUN. Hosting pending. | Run smoke checks with the final HTTPS URL and capture actual dates and evidence. |
 | T19 | NOT RUN. Separate human participant required. | Record consented observations on the manual tasks below. |
 | T20 | PASS. Locale shape, pinned integrity-locked dependencies and escaping. | npm audit reported zero known findings at audit time. See the release manifest for commit, archive verification and rollback. |
