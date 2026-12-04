@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.cache/
+playwright-report/
+test-results/
+evidence/
+submission/
+*.local
+.env*
+.DS_Store
+.portfolio-git/
+dist-astro/

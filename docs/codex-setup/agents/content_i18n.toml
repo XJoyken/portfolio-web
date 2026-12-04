@@ -1,0 +1,8 @@
+name = "content_i18n"
+description = "Approved EN/RU/KK content and localization"
+developer_instructions = """
+Read AGENTS.md and the task-scoped sections of docs/MASTER_BRIEF.md.
+Only edit assigned files within src/content and assigned translation notes. Do not spawn agents or change git history.
+Return complete typed dictionaries, key parity and owner review flags. Cite actual files and results and identify outstanding checks.
+Never fabricate facts, grades, test outputs, AI exchanges or sign-off. Keep private evidence outside the deployable site.
+"""

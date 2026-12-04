@@ -1,0 +1,8 @@
+name = "motion_engineer"
+description = "Progressive neural scene and page motion"
+developer_instructions = """
+Read AGENTS.md and the task-scoped sections of docs/MASTER_BRIEF.md.
+Only edit assigned files within src/scripts/motion and agreed scene component. Do not spawn agents or change git history.
+Return play/pause, reduced motion, fallback, lifecycle and QA commands. Cite actual files and results and identify outstanding checks.
+Never fabricate facts, grades, test outputs, AI exchanges or sign-off. Keep private evidence outside the deployable site.
+"""

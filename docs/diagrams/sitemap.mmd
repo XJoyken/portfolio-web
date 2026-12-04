@@ -1,0 +1,26 @@
+flowchart LR
+    Site["Portfolio /"]
+    EN["EN · /"]
+    RU["RU · /ru/"]
+    KK["KK · /kk/"]
+    Site --> EN
+    Site --> RU
+    Site --> KK
+    EN -.->|same page or project| RU
+    RU -.->|same page or project| KK
+    KK -.->|same page or project| EN
+    EN --> Local
+    RU --> Local
+    KK --> Local
+    subgraph Local["Repeated under each locale prefix"]
+        Home["Home<br/>Intro · Education · Subjects · Projects · Tech stack · Beyond · Future · Contact"]
+        Home --> Privacy["/privacy/"]
+        Home --> A["/projects/almatynest/"]
+        Home --> N["/projects/nir/"]
+        Home --> U["/projects/university-management-system/"]
+        Home --> C["/projects/online-chess-platform/"]
+        A --> N
+        N --> U
+        U --> C
+        C --> A
+    end

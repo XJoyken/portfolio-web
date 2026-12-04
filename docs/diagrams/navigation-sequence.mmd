@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Visitor
+    participant Browser
+    participant Host as Static HTTPS host
+    Visitor->>Browser: Open /ru/projects/nir/
+    Browser->>Host: GET /ru/projects/nir/
+    Host-->>Browser: prerendered Russian project HTML
+    Browser-->>Visitor: Localized copy, project stack, language links and next project
+    Visitor->>Browser: Choose Kazakh
+    Browser->>Host: GET /kk/projects/nir/
+    Host-->>Browser: prerendered Kazakh project HTML
+    Browser-->>Visitor: Same NIR project in Kazakh
+    Visitor->>Browser: Follow the collection link
+    Browser->>Host: GET /kk/
+    Host-->>Browser: prerendered Kazakh homepage
+    Browser-->>Visitor: Scroll to the project collection fragment
