@@ -36,11 +36,12 @@ const report = {
     code(resolution),
     heading('T8 · Delivery and publication'),
     body('The package contains a source archive, a cloneable Git bundle, the release upload ZIP, checksums and the current Demo draft. InfinityFree deployment and hosted smoke tests are pending. The provider runbook covers htdocs, direct free-subdomain HTTPS, the platform browser gate and rollback.'),
+    heading('Project references'),
+    code('docs/MASTER_BRIEF.md · docs/REQUIREMENTS.md · docs/TRACEABILITY.md\ndocs/TEST_PLAN.md · docs/DEPLOYMENT.md · docs/HUMAN_ACTIONS.md\nevidence/iterations/ · evidence/test-results/ · evidence/code-review/'),
     page,
     heading('Owner reflection draft'),
     ...reflection.map((paragraph) => ({ style: 'compact', text: paragraph.replace(/^>\s?/gm, '') })),
-    heading('Project references'),
-    code('docs/MASTER_BRIEF.md · docs/REQUIREMENTS.md · docs/TRACEABILITY.md\ndocs/TEST_PLAN.md · docs/DEPLOYMENT.md · docs/HUMAN_ACTIONS.md\nevidence/iterations/ · evidence/test-results/ · evidence/code-review/'),
+
   ],
 };
 
