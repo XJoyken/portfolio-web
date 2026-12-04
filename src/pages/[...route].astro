@@ -1,6 +1,6 @@
 ---
 import { entries } from '../i18n/routes.ts';
-import { render } from '../layouts/site.ts';
+import Page from '../layouts/Page.astro';
 
 export function getStaticPaths() {
   return entries.filter(({ path }) => path !== '/404.html').map(({ locale, route, path }) => ({
@@ -10,5 +10,5 @@ export function getStaticPaths() {
 }
 
 const { locale, route } = Astro.props;
-return new Response(render(locale, route), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 ---
+<Page {locale} {route} />

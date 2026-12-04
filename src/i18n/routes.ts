@@ -1,6 +1,10 @@
 import { locales, projects, type Locale, type ProjectSlug } from '../content/index.ts';
 
-export type Route = { page: 'home' | 'privacy' | '404' } | { page: 'project'; slug: ProjectSlug };
+export type Route =
+  | { page: 'home' }
+  | { page: 'privacy' }
+  | { page: '404' }
+  | { page: 'project'; slug: ProjectSlug };
 
 export const languageNames = { en: 'English', ru: 'Русский', kk: 'Қазақша' } satisfies Record<Locale, string>;
 export const sectionIds = ['education','subjects','projects','stack','beyond','future','contact'] as const;

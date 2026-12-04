@@ -8,7 +8,9 @@ npm run build
 npm test
 ```
 
-The Node suite inspects the real HTML and assets in `dist/`, exercises the preview request handler in-process, and runs the built motion lifecycle against controlled DOM and Canvas interfaces. The motion-integrated run recorded **22 passing cases** on Node 26.8.2. The request-handler tests do not bind a listening socket.
+The Node suite inspects the real HTML and assets in `dist/`, exercises the preview request handler in-process, and runs the built motion lifecycle against controlled DOM and Canvas interfaces. The first motion-integrated run recorded 22 passing cases. The release regression recorded **24 passing cases** on Node 26.8.2, including the disclosure focus and project transition event contracts. The request-handler tests do not bind a listening socket.
+
+The separate `npm run check` command includes strict TypeScript validation. TypeScript 6.0.3 passed on twelve source files. Use a locally installed `typescript` package or set `TYPESCRIPT_MODULE` to an installed compiler module. `PORTFOLIO_DIST_DIR=dist-astro npm test` applies the same suite to an Astro build after its dependencies and output are available.
 
 ## Browser procedure
 

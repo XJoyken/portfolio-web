@@ -5,6 +5,9 @@ mobileMenu?.addEventListener('keydown', (event) => {
     mobileMenu.querySelector('summary').focus();
   }
 });
+mobileMenu?.addEventListener('focusout', ({ relatedTarget }) => {
+  if (mobileMenu.open && !mobileMenu.contains(relatedTarget)) mobileMenu.open = false;
+});
 mobileMenu?.querySelectorAll('nav a').forEach((link) => {
   link.addEventListener('click', () => {
     mobileMenu.open = false;

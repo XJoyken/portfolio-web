@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.3.0" },
+  "engines": {
+    "node": ">=24.3.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:astro": "astro build",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
-    "check": "node --test tests/static.test.mjs",
+    "check": "node scripts/typecheck.mjs && node --test tests/static.test.mjs",
     "test": "node --test tests/static.test.mjs",
-    "test:browser": "node --test tests/browser.test.mjs"
+    "test:browser": "node --test tests/browser.test.mjs",
+    "check:types": "node scripts/typecheck.mjs"
   }
 }

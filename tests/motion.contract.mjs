@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { outputUrl } from './build-output.mjs';
 
 function sceneFixture(t) {
   const callbacks = new Map();
@@ -73,7 +74,7 @@ function sceneFixture(t) {
 }
 
 test('T12 T17 built motion lifecycle cancels scheduled frames when paused, offscreen or hidden (synthetic DOM)', async (t) => {
-  const { mountNeural } = await import('../dist/assets/motion/neural.js');
+  const { mountNeural } = await import(new URL('assets/motion/neural.js', outputUrl));
   const scene = sceneFixture(t);
   const stop = mountNeural(scene.root, scene.preference);
   assert.equal(scene.callbacks.size, 0);
@@ -119,7 +120,7 @@ test('T12 T17 built motion lifecycle cancels scheduled frames when paused, offsc
 });
 
 test('T12 T13 built motion falls back when requested or Canvas is unavailable (synthetic DOM)', async (t) => {
-  const { mountNeural } = await import('../dist/assets/motion/neural.js');
+  const { mountNeural } = await import(new URL('assets/motion/neural.js', outputUrl));
   const scene = sceneFixture(t);
   scene.preference.reduced = true;
   scene.canvas.getContext = () => assert.fail('Reduced motion should return before requesting a rendering context');

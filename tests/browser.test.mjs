@@ -144,6 +144,13 @@ for (const engine of engines) {
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
         assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
         await summary.press('Enter');
+        await page.locator('#mobile-menu nav a').last().focus();
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
+        await summary.press('Enter');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
+        await summary.press('Enter');
         await page.locator('#mobile-menu a[href="#stack"]').click();
         assert.equal(new URL(page.url()).hash, '#stack');
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);

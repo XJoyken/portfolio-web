@@ -11,11 +11,10 @@ Status: local release preparation. The public subdomain, upload, HTTPS and smoke
 ```sh
 npm ci
 PORTFOLIO_URL='https://portfolio.example.invalid' npm run build
-npm run check
 npm test
 ```
 
-4. Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. The upload contains only the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
+4. Run the compiler and browser checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. The upload contains only the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
 
 ## Upload to the site's document root
 

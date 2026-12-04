@@ -12,13 +12,13 @@ export function detailBody(locale: Locale, route: Exclude<Route, { page: 'home' 
     const next = projects[(projectIndex + 1) % projects.length];
     const { description, artAlt } = copy.projects[project.slug];
     return `
-      <article class="wrap detail">
+      <article class="wrap detail" data-project="${project.slug}">
         <nav class="breadcrumbs" aria-label="${e(ui.breadcrumbs)}">
           <a href="${home}#projects"><span aria-hidden="true">←</span> ${e(ui.allProjects)}</a>
         </nav>
-        <h1>${e(project.title)}</h1>
+        <h1 data-project-title>${e(project.title)}</h1>
         <figure class="project-figure detail-art">
-          <img src="/art/${project.slug}.svg" alt="${e(artAlt)}" width="800" height="480" fetchpriority="high">
+          <img data-project-art src="/art/${project.slug}.svg" alt="${e(artAlt)}" width="800" height="480" fetchpriority="high">
           <figcaption>${e(ui.conceptArt)}</figcaption>
         </figure>
         <div class="detail-content">

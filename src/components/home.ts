@@ -16,13 +16,13 @@ export function homePage(locale: Locale) {
   const cards = projects.map(({ slug, title, stack }, index) => {
     const project = copy.projects[slug];
     const path = href(locale, { page: 'project', slug });
-    return `<article class="project-card ${index < 2 ? 'featured' : 'secondary'}">
+    return `<article data-project="${slug}" class="project-card ${index < 2 ? 'featured' : 'secondary'}">
       <figure class="project-figure" data-reveal>
-        <img src="/art/${slug}.svg" alt="${e(project.artAlt)}" width="800" height="480" loading="lazy" decoding="async">
+        <img data-project-art src="/art/${slug}.svg" alt="${e(project.artAlt)}" width="800" height="480" loading="lazy" decoding="async">
         <figcaption>${e(ui.conceptArt)}</figcaption>
       </figure>
       <div class="project-copy">
-        <h3><a href="${path}" data-project-link>${e(title)} ${arrow}</a></h3>
+        <h3 data-project-title><a href="${path}" data-project-link>${e(title)} ${arrow}</a></h3>
         <p>${e(project.description)}</p>
         ${techList(stack)}
       </div>

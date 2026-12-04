@@ -23,16 +23,13 @@ function publicOrigin() {
   return url.origin;
 }
 
-export function render(locale: Locale, route: Route) {
+export function pageParts(locale: Locale, route: Route) {
   const [title, description] = metadata(locale, route);
   const origin = publicOrigin();
   const path = href(locale, route);
   const isError = route.page === '404';
   const alternates = locales.map((language) => `<link rel="alternate" hreflang="${language}" href="${e(origin + href(language, route))}">`).join('\n    ');
-  return `<!doctype html>
-<html lang="${locale}" data-page="${route.page}">
-  <head>
-    <meta charset="utf-8">
+  const head = `<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#08090b">
     <meta name="description" content="${e(description)}">
@@ -47,13 +44,24 @@ export function render(locale: Locale, route: Route) {
     <link rel="icon" href="/art/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/site.css">
     <script type="module" src="/assets/site.js"></script>
-  </head>
-  <body>
-    ${header(locale, route)}
+    ${route.page === 'home' || route.page === 'project' ? '<script async blocking="render" src="/assets/project-transition.js"></script>' : ''}`;
+  const body = `${header(locale, route)}
     <main id="main" tabindex="-1">
       ${route.page === 'home' ? homePage(locale) : detailBody(locale, route)}
     </main>
-    ${contactFooter(locale, route)}
+    ${contactFooter(locale, route)}`;
+  return { head, body };
+}
+
+export function render(locale: Locale, route: Route) {
+  const { head, body } = pageParts(locale, route);
+  return `<!doctype html>
+<html lang="${locale}" data-page="${route.page}">
+  <head>
+    ${head}
+  </head>
+  <body>
+    ${body}
   </body>
 </html>`;
 }

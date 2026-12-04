@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:4321/`. Use `npm run build` to generate `dist/`, `npm run check` and `npm test` for static and component checks, and `npm run preview` to serve an existing build. The preview server binds to loopback.
+Open `http://127.0.0.1:4321/`. Use `npm run build` to generate `dist/`, `npm test` for static and component checks, and `npm run preview` to serve an existing build. The preview server binds to loopback.
 
 ```sh
 npm run build
@@ -19,7 +19,7 @@ npm test
 npm run test:browser
 ```
 
-The browser suite needs Playwright and its engines. Setup, checks and local limitations are in [the test plan](docs/TEST_PLAN.md). An offline file preview prepared for visual inspection is under `evidence/preview/index.html`; its file links and static presentation are adapted for local opening.
+The browser suite needs Playwright and its engines. `npm run check` additionally runs the TypeScript compiler. Install `typescript@6.0.3` with `npm install --no-save --package-lock=false typescript@6.0.3` in a connected environment or set `TYPESCRIPT_MODULE` to the path of an installed compiler entry. Setup, checks and local limitations are in [the test plan](docs/TEST_PLAN.md). An offline file preview prepared for visual inspection is under `evidence/preview/index.html`; its file links and static presentation are adapted for local opening.
 
 ## Working tree
 
@@ -32,7 +32,7 @@ The browser suite needs Playwright and its engines. Setup, checks and local limi
 | `docs/` and `references/` | [Master brief](docs/MASTER_BRIEF.md), requirements, stories, editable diagrams, decisions, test traceability and release instructions. |
 | `evidence/` and `submission/` | Local evidence and draft hand-in artifacts, excluded from the build and Git. |
 
-The verified build uses Node to produce the release locally. The optional Astro pages use the same static route map, renderer and assets. npm access was unavailable in this session. To evaluate the real Astro builder on a connected machine, run `npm install --no-save --package-lock=false astro@7.4.14` and `npm run build:astro`. It writes `dist-astro/` for verification. Built-in browser APIs provide the implemented motion. [Environment](docs/ENVIRONMENT.md) · [Architecture](docs/ARCHITECTURE.md)
+The verified build uses Node to produce the release locally. The optional Astro pages use the same static route map, renderer and assets. npm access was unavailable in this session. To evaluate the real Astro builder on a connected machine, run `npm install --no-save --package-lock=false astro@7.4.14` and `npm run build:astro`. It writes `dist-astro/`. Verify that output with `PORTFOLIO_DIST_DIR=dist-astro npm test` before using it for release. Built-in browser APIs provide the implemented motion. [Environment](docs/ENVIRONMENT.md) · [Architecture](docs/ARCHITECTURE.md)
 
 The sandbox reserves `.git`, so this workspace has actual commits under separate Git metadata. For example:
 

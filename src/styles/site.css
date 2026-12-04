@@ -207,3 +207,11 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
 @media (prefers-reduced-motion: no-preference) {
   .education-list[data-timeline-reveal]::before { transform-origin: top; animation: draw-timeline .65s ease-out both; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  [data-project-transition] [data-project-art] { view-transition-name: portfolio-project-art; }
+  [data-project-transition] [data-project-title] { view-transition-name: portfolio-project-title; }
+  ::view-transition-group(portfolio-project-art),
+  ::view-transition-group(portfolio-project-title) { animation-duration: .55s; }
+}

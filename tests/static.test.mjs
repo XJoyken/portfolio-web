@@ -1,15 +1,15 @@
+import './navigation.contract.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { outputDirectory as root } from './build-output.mjs';
 import { content, locales, projects, stackGroups } from '../src/content/index.ts';
 import { entries, href, sectionIds } from '../src/i18n/routes.ts';
 import { escape } from '../src/components/html.ts';
 import { previewResponse as preview } from './preview-fixture.mjs';
 import './motion.contract.mjs';
 
-const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const rootUrl = 'https://example.test';
 const approvedContactLinks = [
   'https://github.com/XJoyken',

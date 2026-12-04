@@ -1,0 +1,18 @@
+---
+import { pageParts } from './site.ts';
+import type { Locale } from '../content/index.ts';
+import type { Route } from '../i18n/routes.ts';
+
+interface Props {
+  locale: Locale;
+  route: Route;
+}
+
+const { locale, route } = Astro.props;
+const { head, body } = pageParts(locale, route);
+---
+<!doctype html>
+<html lang={locale} data-page={route.page}>
+  <head><Fragment set:html={head} /></head>
+  <body><Fragment set:html={body} /></body>
+</html>

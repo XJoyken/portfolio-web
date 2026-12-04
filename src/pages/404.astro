@@ -1,4 +1,4 @@
 ---
-import { render } from '../layouts/site.ts';
-return new Response(render('en', { page: '404' }), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+import Page from '../layouts/Page.astro';
 ---
+<Page locale="en" route={{ page: '404' }} />

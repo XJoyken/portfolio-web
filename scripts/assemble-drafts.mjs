@@ -1,0 +1,62 @@
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const [candidate, qaDirectory] = process.argv.slice(2);
+if (!/^[a-f0-9]{40}$/.test(candidate ?? '') || !qaDirectory) {
+  throw new Error('Usage: node scripts/assemble-drafts.mjs COMMIT QA_DIR');
+}
+const qa = resolve(qaDirectory);
+const heading = (text) => ({ style: 'heading', text });
+const body = (text) => ({ style: 'body', text });
+const code = (text) => ({ style: 'code', text });
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf-8');
+
+const reflection = (await read('docs/REFLECTION_DRAFT.md')).trim().split(/\n\s*\n/).filter((item) => !item.startsWith('#'));
+const resolution = (await read('evidence/code-review/02-resolution.md')).trim();
+const report = {
+  title: 'Portfolio report',
+  subtitle: 'Personal portfolio · Даниел Абдурахманов · Local release candidate',
+  blocks: [
+    heading('Scope and current status'),
+    body('The portfolio presents approved education, six courses, four engineering projects, the primary technology stack, competitions, interests, future direction and public contacts. It includes 21 HTML documents across English, Russian and Kazakh. Owner review of the English and Kazakh translations and name spellings is pending.'),
+    code(`Candidate ${candidate}\n2026-12-04 local build · Public URL pending`),
+    heading('T1 · Requirements and iterations'),
+    body('The requirements baseline contains 11 functional requirements, eight nonfunctional requirements, eight user stories, 19 acceptance criteria and a prioritized backlog. The first iteration produced a static prototype. The second connected progressive motion, refined localized page titles and ran additional checks. Teacher checkpoint notes are pending.'),
+    heading('T2 · Content, assets and privacy'),
+    body('Appendix A supplies the personal facts and contact destinations. The portfolio uses original conceptual SVGs, local code and system fonts. The release has no external subresource requests. GitHub, LinkedIn and email are explicit visitor actions. InfinityFree platform verification and its cookies require owner review when confirming the privacy wording.'),
+    heading('T3–T5 · Architecture, build and localization'),
+    body('Editable sitemap, component and navigation diagrams accompany desktop and mobile wireframes. The recorded decisions cover static output, language-specific paths and motion. A shared typed content and rendering layer provides independent links to every locale, project and privacy page. Canvas 2D projects the seeded 3D hero and Web Animations handle selected reveals. The static hero remains when enhancement is unavailable.'),
+    body('The runnable build uses Node and the locked zero-dependency package. The Astro adapter is present, but npm registry access prevented dependency resolution and an Astro build. The implemented motion uses browser APIs.'),
+    heading('T6 · Verification'),
+    body('The offline build and all 24 Node cases passed. TypeScript 6.0.3 passed strict validation of twelve source files. The generated route tree, internal links, role of images, sampled contrast, and contact inventory were inspected. Motion lifecycle behavior was exercised through synthetic DOM and Canvas interfaces. Browser launch failed for Chromium, Firefox and WebKit before navigation. Rendered layout, browser focus, axe, Lighthouse, live mobile, public HTTPS and real visitor testing are pending. Forms are N/A because the portfolio has no form.'),
+    heading('T7 · AI use and independent review'),
+    body('Saved exchanges include planning, design, localization, motion implementation, QA and debugging, release preparation and independent review. The original kickoff and prototype are separate artifacts. The academic AI evidence PDF reproduces the locally preserved exchanges. Any required owner verification and accepted, corrected or rejected suggestion counts remain pending.'),
+    code(resolution),
+    heading('T8 · Delivery and publication'),
+    body('The package contains a source archive, a cloneable Git bundle, the release upload ZIP, checksums and the current Demo draft. InfinityFree deployment and hosted smoke tests are pending. The provider runbook covers htdocs, direct free-subdomain HTTPS, the platform browser gate and rollback.'),
+    heading('Owner reflection draft'),
+    ...reflection.map((paragraph) => body(paragraph.replace(/^>\s?/gm, ''))),
+    heading('Project references'),
+    code('docs/MASTER_BRIEF.md · docs/REQUIREMENTS.md · docs/TRACEABILITY.md\ndocs/TEST_PLAN.md · docs/DEPLOYMENT.md · docs/HUMAN_ACTIONS.md\nevidence/iterations/ · evidence/test-results/ · evidence/code-review/'),
+  ],
+};
+
+const directory = new URL('../evidence/ai-exchanges/', import.meta.url);
+const records = (await readdir(directory)).sort();
+const evidence = {
+  title: 'AI evidence',
+  subtitle: 'Private academic draft · Original local records and provenance',
+  blocks: [
+    heading('Scope'),
+    body('This draft compiles the actual locally preserved kickoff, native agent prompts and responses, and relevant recorded observations. Line breaks may wrap in PDF. The source records are in evidence/ai-exchanges. The first usable output is separately preserved as evidence/iterations/01-prototype.zip.'),
+    body('The exact prompts and available answers were recorded as exposed in the session. Owner dispositions, teacher checkpoints, a separate manual visitor test and any additional human-to-AI transcript requirement await real evidence.'),
+    code(`Candidate ${candidate}`),
+  ],
+};
+for (const record of records) {
+  evidence.blocks.push(heading(record), code((await read(`evidence/ai-exchanges/${record}`)).trimEnd()));
+}
+await Promise.all([
+  writeFile(resolve(qa, 'report.json'), JSON.stringify(report)),
+  writeFile(resolve(qa, 'ai-evidence.json'), JSON.stringify(evidence)),
+]);

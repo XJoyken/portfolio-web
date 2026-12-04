@@ -5,6 +5,7 @@ export default {
   output: 'static',
   outDir: './dist-astro',
   trailingSlash: 'always',
+  compressHTML: false,
   build: { format: 'directory' },
   integrations: [{
     name: 'portfolio-static-assets',

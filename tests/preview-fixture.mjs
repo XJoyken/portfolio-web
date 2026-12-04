@@ -1,6 +1,7 @@
 import { createPreview } from '../scripts/serve.mjs';
+import { outputDirectory } from './build-output.mjs';
 
-const preview = createPreview();
+const preview = createPreview(outputDirectory);
 
 export function previewResponse(path, method = 'GET') {
   return new Promise((resolve) => {
