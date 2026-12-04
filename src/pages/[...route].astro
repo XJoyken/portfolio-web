@@ -1,0 +1,14 @@
+---
+import { entries } from '../i18n/routes.ts';
+import { render } from '../layouts/site.ts';
+
+export function getStaticPaths() {
+  return entries.filter(({ path }) => path !== '/404.html').map(({ locale, route, path }) => ({
+    params: { route: path.slice(1, -1) || undefined },
+    props: { locale, route },
+  }));
+}
+
+const { locale, route } = Astro.props;
+return new Response(render(locale, route), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+---

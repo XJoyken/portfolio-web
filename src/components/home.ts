@@ -1,0 +1,79 @@
+import { content, projects, stackGroups, type Locale, type StackGroup } from '../content/index.ts';
+import { href } from '../i18n/routes.ts';
+import { arrow, escape as e, techList } from './html.ts';
+
+function ruleHeading(id: string, heading: string) {
+  return `<div class="section-heading"><h2 id="${id}-heading" data-reveal>${e(heading)}</h2><span aria-hidden="true"></span></div>`;
+}
+
+export function homePage(locale: Locale) {
+  const copy = content[locale];
+  const { ui } = copy;
+  const education = copy.education.map(({ title, note, description }) => `
+    <li class="education-entry" data-reveal><p class="education-note">${e(note)}</p><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
+  const subjects = copy.subjects.map(({ title, description }) => `
+    <li class="subject"><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
+  const cards = projects.map(({ slug, title, stack }, index) => {
+    const project = copy.projects[slug];
+    const path = href(locale, { page: 'project', slug });
+    return `<article class="project-card ${index < 2 ? 'featured' : 'secondary'}">
+      <figure class="project-figure" data-reveal>
+        <img src="/art/${slug}.svg" alt="${e(project.artAlt)}" width="800" height="480" loading="lazy" decoding="async">
+        <figcaption>${e(ui.conceptArt)}</figcaption>
+      </figure>
+      <div class="project-copy">
+        <h3><a href="${path}" data-project-link>${e(title)} ${arrow}</a></h3>
+        <p>${e(project.description)}</p>
+        ${techList(stack)}
+      </div>
+    </article>`;
+  }).join('');
+  const stack = (Object.entries(stackGroups) as [StackGroup, readonly string[]][]).map(([group, tags]) =>
+    `<div class="stack-group"><h3>${e(ui.stackGroups[group])}</h3>${techList(tags)}</div>`).join('');
+
+  return `
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading" data-hero-title>${e(copy.name)}</h1>
+        <p class="intro" data-hero-intro>${e(copy.intro)}</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">${e(ui.projects)} ${arrow}</a>
+          <a class="quiet-link" href="#contact">${e(ui.contact)}</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-neural>
+        <div class="visual-field">
+          <img src="/art/neural.svg" width="720" height="620" alt="" fetchpriority="high" decoding="async">
+          <canvas hidden aria-hidden="true"></canvas>
+        </div>
+        <button type="button" class="motion-toggle" data-motion-toggle data-pause="${e(ui.pauseMotion)}" data-play="${e(ui.playMotion)}" hidden>${e(ui.pauseMotion)}</button>
+      </div>
+    </section>
+    <section id="education" class="wrap section" aria-labelledby="education-heading">
+      ${ruleHeading('education', ui.education)}
+      <ol class="education-list" role="list">${education}</ol>
+    </section>
+    <section id="subjects" class="wrap section" aria-labelledby="subjects-heading">
+      ${ruleHeading('subjects', ui.subjects)}
+      <ul class="subjects" role="list">${subjects}</ul>
+    </section>
+    <section id="projects" class="wrap section project-section" aria-labelledby="projects-heading">
+      ${ruleHeading('projects', ui.selectedProjects)}
+      <div class="project-grid">${cards}</div>
+    </section>
+    <section id="stack" class="wrap section" aria-labelledby="stack-heading">
+      ${ruleHeading('stack', ui.stack)}
+      <div class="stack-grid">${stack}</div>
+    </section>
+    <section id="beyond" class="wrap section" aria-labelledby="beyond-heading">
+      ${ruleHeading('beyond', ui.beyond)}
+      <div class="beyond-grid">
+        <article><h3>${e(ui.competitions)}</h3><p>${e(copy.competitions)}</p></article>
+        <article><h3>${e(ui.hobbies)}</h3><p>${e(copy.hobbies)}</p></article>
+      </div>
+    </section>
+    <section id="future" class="wrap section future" aria-labelledby="future-heading">
+      ${ruleHeading('future', ui.future)}
+      <p>${e(copy.future)}</p>
+    </section>`;
+}
