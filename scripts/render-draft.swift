@@ -31,7 +31,7 @@ let accent = color(0.22, 0.29, 0.60)
 let ink = color(0.11, 0.14, 0.22)
 let secondary = color(0.31, 0.35, 0.44)
 let rule = color(0.80, 0.83, 0.90)
-let body = NSMutableAttributedString(string: "")
+var pages = [NSMutableAttributedString(string: "")]
 
 func add(_ text: String, style: String) {
     let font: NSFont
@@ -54,6 +54,11 @@ func add(_ text: String, style: String) {
         tint = accent
         format.paragraphSpacingBefore = 9
         format.paragraphSpacing = 6
+    case "compact":
+        font = .systemFont(ofSize: 10.5, weight: .regular)
+        tint = ink
+        format.lineSpacing = 2.5
+        format.paragraphSpacing = 7
     case "code":
         font = .monospacedSystemFont(ofSize: 9.1, weight: .regular)
         tint = ink
@@ -64,14 +69,20 @@ func add(_ text: String, style: String) {
         font = .systemFont(ofSize: 11, weight: .regular)
         tint = ink
     }
-    body.append(NSAttributedString(string: text + "\n", attributes: [
+    pages[pages.count - 1].append(NSAttributedString(string: text + "\n", attributes: [
         .font: font, .foregroundColor: NSColor(cgColor: tint)!, .paragraphStyle: format
     ]))
 }
 
 add(draft.title, style: "title")
 add(draft.subtitle, style: "subtitle")
-for item in draft.blocks { add(item.text, style: item.style) }
+for item in draft.blocks {
+    if item.style == "page" {
+        pages.append(NSMutableAttributedString(string: ""))
+    } else {
+        add(item.text, style: item.style)
+    }
+}
 
 func label(_ context: CGContext, _ text: String, x: CGFloat, y: CGFloat, tint: CGColor) {
     let properties: [NSAttributedString.Key: Any] = [
@@ -87,29 +98,31 @@ guard let context = CGContext(output as CFURL, mediaBox: &pageBox, [
     kCGPDFContextTitle: draft.title, kCGPDFContextCreator: "TSIS portfolio draft renderer"
 ] as CFDictionary) else { fatalError("Unable to open PDF output") }
 let framePath = CGPath(rect: CGRect(x: 56, y: 61, width: pageBox.width - 112, height: 707), transform: nil)
-let frames = CTFramesetterCreateWithAttributedString(body)
-var offset = 0
 var number = 1
-while offset < body.length {
-    let frame = CTFramesetterCreateFrame(frames, CFRange(location: offset, length: 0), framePath, nil)
-    let occupied = CTFrameGetVisibleStringRange(frame)
-    guard occupied.length > 0 else { fatalError("Content did not fit within a PDF page") }
-    context.beginPDFPage(nil)
-    context.textMatrix = .identity
-    context.setStrokeColor(rule)
-    context.setLineWidth(0.6)
-    context.move(to: CGPoint(x: 56, y: 786))
-    context.addLine(to: CGPoint(x: pageBox.width - 56, y: 786))
-    context.move(to: CGPoint(x: 56, y: 48))
-    context.addLine(to: CGPoint(x: pageBox.width - 56, y: 48))
-    context.strokePath()
-    label(context, "SOFTWARE ENGINEERING / TSIS 01", x: 56, y: 801, tint: accent)
-    label(context, "LOCAL DRAFT / 2026-12-04", x: 56, y: 32, tint: secondary)
-    label(context, String(format: "%02d", number), x: pageBox.width - 70, y: 32, tint: accent)
-    CTFrameDraw(frame, context)
-    context.endPDFPage()
-    offset = occupied.location + occupied.length
-    number += 1
+for body in pages {
+    let frames = CTFramesetterCreateWithAttributedString(body)
+    var offset = 0
+    while offset < body.length {
+        let frame = CTFramesetterCreateFrame(frames, CFRange(location: offset, length: 0), framePath, nil)
+        let occupied = CTFrameGetVisibleStringRange(frame)
+        guard occupied.length > 0 else { fatalError("Content did not fit within a PDF page") }
+        context.beginPDFPage(nil)
+        context.textMatrix = .identity
+        context.setStrokeColor(rule)
+        context.setLineWidth(0.6)
+        context.move(to: CGPoint(x: 56, y: 786))
+        context.addLine(to: CGPoint(x: pageBox.width - 56, y: 786))
+        context.move(to: CGPoint(x: 56, y: 48))
+        context.addLine(to: CGPoint(x: pageBox.width - 56, y: 48))
+        context.strokePath()
+        label(context, "SOFTWARE ENGINEERING / TSIS 01", x: 56, y: 801, tint: accent)
+        label(context, "LOCAL DRAFT / 2026-12-04", x: 56, y: 32, tint: secondary)
+        label(context, String(format: "%02d", number), x: pageBox.width - 70, y: 32, tint: accent)
+        CTFrameDraw(frame, context)
+        context.endPDFPage()
+        offset = occupied.location + occupied.length
+        number += 1
+    }
 }
 context.closePDF()
 

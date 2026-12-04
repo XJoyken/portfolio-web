@@ -9,6 +9,7 @@ const qa = resolve(qaDirectory);
 const heading = (text) => ({ style: 'heading', text });
 const body = (text) => ({ style: 'body', text });
 const code = (text) => ({ style: 'code', text });
+const page = { style: 'page', text: '' };
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf-8');
 
 const reflection = (await read('docs/REFLECTION_DRAFT.md')).trim().split(/\n\s*\n/).filter((item) => !item.startsWith('#'));
@@ -27,6 +28,7 @@ const report = {
     heading('T3–T5 · Architecture, build and localization'),
     body('Editable sitemap, component and navigation diagrams accompany desktop and mobile wireframes. The recorded decisions cover static output, language-specific paths and motion. A shared typed content and rendering layer provides independent links to every locale, project and privacy page. Canvas 2D projects the seeded 3D hero and Web Animations handle selected reveals. The static hero remains when enhancement is unavailable.'),
     body('The runnable build uses Node and the locked zero-dependency package. The Astro adapter is present, but npm registry access prevented dependency resolution and an Astro build. The implemented motion uses browser APIs.'),
+    page,
     heading('T6 · Verification'),
     body('The offline build and all 24 Node cases passed. TypeScript 6.0.3 passed strict validation of twelve source files. The generated route tree, internal links, role of images, sampled contrast, and contact inventory were inspected. Motion lifecycle behavior was exercised through synthetic DOM and Canvas interfaces. Browser launch failed for Chromium, Firefox and WebKit before navigation. Rendered layout, browser focus, axe, Lighthouse, live mobile, public HTTPS and real visitor testing are pending. Forms are N/A because the portfolio has no form.'),
     heading('T7 · AI use and independent review'),
@@ -34,8 +36,9 @@ const report = {
     code(resolution),
     heading('T8 · Delivery and publication'),
     body('The package contains a source archive, a cloneable Git bundle, the release upload ZIP, checksums and the current Demo draft. InfinityFree deployment and hosted smoke tests are pending. The provider runbook covers htdocs, direct free-subdomain HTTPS, the platform browser gate and rollback.'),
+    page,
     heading('Owner reflection draft'),
-    ...reflection.map((paragraph) => body(paragraph.replace(/^>\s?/gm, ''))),
+    ...reflection.map((paragraph) => ({ style: 'compact', text: paragraph.replace(/^>\s?/gm, '') })),
     heading('Project references'),
     code('docs/MASTER_BRIEF.md · docs/REQUIREMENTS.md · docs/TRACEABILITY.md\ndocs/TEST_PLAN.md · docs/DEPLOYMENT.md · docs/HUMAN_ACTIONS.md\nevidence/iterations/ · evidence/test-results/ · evidence/code-review/'),
   ],
