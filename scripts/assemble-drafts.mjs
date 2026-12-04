@@ -61,6 +61,9 @@ for (const record of records) {
   evidence.blocks.push(heading(record), code((await read(`evidence/ai-exchanges/${record}`)).trimEnd()));
 }
 await Promise.all([
-  writeFile(resolve(qa, 'report.json'), JSON.stringify(report)),
+  writeFile(resolve(qa, 'report.json'), JSON.stringify({
+    ...report,
+    blocks: report.blocks.map((block) => block.style === 'body' ? { ...block, style: 'compact' } : block),
+  })),
   writeFile(resolve(qa, 'ai-evidence.json'), JSON.stringify(evidence)),
 ]);
