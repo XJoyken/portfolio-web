@@ -2,7 +2,7 @@ flowchart TD
     subgraph Source["Source used at build time"]
         Content["Typed EN, RU, KK content"]
         Route["Locale and route mapping"]
-        Pages["Static route map and escaped TypeScript views"]
+        Pages["Astro route entry points and escaped TypeScript views"]
         Layout["Shared layout and metadata"]
         Sections["Home, project and privacy content"]
         Art["Local conceptual visuals"]
@@ -14,12 +14,13 @@ flowchart TD
         Art --> Sections
         Code --> Layout
     end
-    Build["Node 26 static build"]
+    Build["Astro static build on Node"]
     Layout --> Build
     Sections --> Build
-    Build --> Dist["dist/<br/>HTML · CSS · JS · local visuals"]
+    Build --> Assets["Build hook · local CSS and split JS"]
+    Assets --> Dist["dist/<br/>HTML · CSS · JS · local visuals"]
     Dist --> Host["InfinityFree htdocs over HTTPS"]
     Host --> Browser["Browser<br/>Native links and rendering"]
-    Browser -. "HTML enhancement where supported" .-> Scene["Hero scene and navigation behavior"]
+    Browser -. "HTML enhancement where supported" .-> Scene["Optional WebGL2 scene, editorial reveals and navigation"]
     Browser -. "explicit contact link activation" .-> Contact["External profile or mail client"]
     Build -. "production verification" .-> QA["Playwright and axe checks"]

@@ -1,6 +1,6 @@
 # Portfolio architecture
 
-The [master brief](MASTER_BRIEF.md) defines the route contract and the data allowed in a public build. The offline Node 26 builder produces directory-index HTML for static deployment using one escaped TypeScript view layer. A proposed Astro static adapter shares that layer and still requires dependency installation and verification. Each locale has a complete page tree, and ordinary anchors continue to work when client scripts are disabled. The host serves bytes from `htdocs` over HTTPS. Node, npm, Playwright and the source repository remain development tools.
+The [master brief](MASTER_BRIEF.md) defines the route contract and the data allowed in a public build. `npm run build` uses Astro to produce directory-index HTML using one escaped TypeScript view layer. Each locale has a complete page tree, and ordinary anchors work with client scripts disabled when the static files are served directly. On InfinityFree, the separate provider browser challenge may require JavaScript before the HTML is served. Node, npm, Playwright and the source repository remain development tools. [Hosted behavior](DEPLOYMENT.md#hosted-smoke-test-and-evidence)
 
 ## Build and route boundaries
 
@@ -8,13 +8,14 @@ The [master brief](MASTER_BRIEF.md) defines the route contract and the data allo
 | --- | --- |
 | Typed content | Approved Appendix A copy, translated UI and metadata, stable project IDs, ordered subjects, stack groups and three supplied contact links. Type checking and parity checks guard missing locale fields. |
 | Route resolver | Locale, page kind and project ID produce one same-origin route. Empty prefix is English, with `/ru` and `/kk` for Russian and Kazakh. Project slugs remain identical across locales. |
-| Static templates | A shared shell composes distinct homepage, project and privacy templates, with localized title, description and `lang` and semantic landmarks. |
+| Static templates | Astro expands the route table through `getStaticPaths()`. The shared `Page.astro` shell composes localized metadata and semantic markup for home, project, privacy and error layouts. |
+| Static assets | After rendering, the Astro integration copies stylesheet assets and uses esbuild to emit local browser entries and split motion chunks into `dist/assets/`. Conceptual SVG artwork comes from `public/art/`. |
 | Shared components | Masthead and language links, footer, project artwork, stack lists and the hero wrapper render the HTML visitors receive. |
 | Asset boundary | Conceptual artwork and any verified local typeface travel with the site. The deployed artifact excludes evidence, reports, source, automation and credentials. |
-| Client enhancements | Mobile controls and motion attach to rendered HTML. Native Canvas 2D projects a decorative three-dimensional point network on homepages. Web Animations and IntersectionObserver enhance selected elements, with static content and ordinary links available if enhancement fails. |
+| Client enhancements | Mobile controls and motion attach to rendered HTML. The candidate adds a homepage-only Three.js scene using WebGL2 and isolated GSAP/ScrollTrigger reveals. Static artwork and ordinary links remain available when the graphics context, scripts or motion preference prevent enhancement. See the QA evidence for candidate behavior. |
 | Quality and release | Exercise the production build, verify same-origin page assets and native navigation, archive the inspected output and keep the previous working release for rollback. |
 
-The [sitemap](diagrams/sitemap.mmd) expands to 18 main routes: six per locale. For English, the four project detail routes are `/projects/almatynest/`, `/projects/nir/`, `/projects/university-management-system/` and `/projects/online-chess-platform/`. Add the selected prefix to each for RU and KK. Privacy follows the same prefix. Use a static accessible 404 when the host supports a custom error page, with a way back to a valid locale home. Unknown URL handling stays with the host.
+The [sitemap](diagrams/sitemap.mmd) expands to 18 main routes: six per locale. For English, the four project detail routes are `/projects/almatynest/`, `/projects/nir/`, `/projects/university-management-system/` and `/projects/online-chess-platform/`. Add the selected prefix to each for RU and KK. Privacy follows the same prefix. The build also emits `/404.html`, `/ru/404/` and `/kk/404/` with a way back to the appropriate homepage. Unknown URL handling stays with the host.
 
 ## Navigation and localization
 

@@ -1,7 +1,9 @@
 # ADR 001 · Static output
 
-Status: accepted for local implementation. Public deployment is a separate owner action.
+Status: accepted and verified for local implementation. Public deployment remains an owner action.
 
-The assignment requires ordinary static hosting on an InfinityFree subdomain and direct project URLs. Build static directory indexes and upload the complete production output to `htdocs`. Use the offline Node 26 builder with one escaped TypeScript view layer because this session cannot resolve the npm registry. The intended Astro adapter shares the route data and view layer. Installing its dependencies and verifying its build remain outstanding.
+The assignment calls for ordinary static hosting on an InfinityFree subdomain and direct project URLs. Astro now builds static directory indexes from one escaped TypeScript view layer. The project preserves an earlier dependency-free Node prototype from the period when registry DNS was unavailable. Once access returned, Astro used the same route descriptors and page parts, and the restored build produced 21 HTML documents in `dist/`.
 
-A server runtime could personalize results or process submissions, but the approved scope is an informational site with no user data handling. A static artifact is simple to inspect, archive and roll back. It duplicates layout markup between generated pages and requires a rebuild to change content. Verify direct URLs, case-sensitive paths, HTML and asset responses on the actual host when it becomes available.
+The deployment unit is the full generated tree under `dist/`. An Astro build hook copies the local CSS and bundles browser scripts with esbuild. Node and npm stay on the build machine.
+
+A server runtime could personalize results or process submissions. The approved informational site needs neither behavior. A static artifact is simple to inspect, archive and roll back. It duplicates layout markup between generated pages and requires a rebuild to change published content. Verify direct URLs, filename case, HTML and asset responses on the actual host before marking hosting checks complete. [Astro static output](https://docs.astro.build/en/reference/configuration-reference/#output) · [Deployment](../DEPLOYMENT.md)

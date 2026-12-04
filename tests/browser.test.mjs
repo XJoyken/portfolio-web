@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { locales, content, projects } from '../src/content/index.ts';
 import { entries, href } from '../src/i18n/routes.ts';
 import { previewResponse } from './preview-fixture.mjs';
@@ -12,8 +12,9 @@ const origin = 'https://portfolio.example.test';
 const machineModule = process.env.PLAYWRIGHT_MODULE;
 const moduleSpecifier = machineModule ? pathToFileURL(resolve(machineModule)).href : 'playwright';
 const engines = (process.env.BROWSER_ENGINES ?? 'chromium,firefox,webkit').split(',').map((engine) => engine.trim());
-const screenshotDir = process.env.PLAYWRIGHT_SCREENSHOTS ? 'evidence/screenshots/browser' : undefined;
-const axeScript = process.env.AXE_CORE_PATH;
+const screenshotDir = process.env.PLAYWRIGHT_SCREENSHOT_DIR
+  ?? (process.env.PLAYWRIGHT_SCREENSHOTS ? 'evidence/screenshots/browser' : undefined);
+const axeScript = process.env.AXE_CORE_PATH ?? fileURLToPath(import.meta.resolve('axe-core/axe.min.js'));
 const widths = [320, 390, 768, 1024, 1440, 1920];
 const projectRoute = { page: 'project', slug: 'nir' };
 const playwright = await import(moduleSpecifier).catch((error) => ({ importError: error }));
@@ -54,7 +55,7 @@ async function inPage(browser, options, run) {
   }
 }
 
-async function assertWithinViewport(page) {
+async function assertWithinViewport(page, width, path) {
   const measurements = await page.evaluate(() => {
     const max = document.documentElement.clientWidth;
     const selectors = 'main h1, main h2, main h3, main p, .tags li, header a, footer a';
@@ -64,16 +65,38 @@ async function assertWithinViewport(page) {
     }).map((node) => node.textContent.trim().slice(0, 60));
     return { max, htmlWidth: document.documentElement.scrollWidth, offenders };
   });
-  assert.ok(measurements.htmlWidth <= measurements.max + 1, JSON.stringify(measurements));
-  assert.deepEqual(measurements.offenders, [], JSON.stringify(measurements));
+  const context = `${width}px ${path} ${JSON.stringify(measurements)}`;
+  assert.ok(measurements.htmlWidth <= measurements.max + 1, context);
+  assert.deepEqual(measurements.offenders, [], context);
 }
 
 async function assertVisible(page, selector) {
   await page.locator(selector).first().waitFor({ state: 'visible', timeout: 6000 });
 }
 
-async function canvasFrame(page) {
-  return page.locator('[data-neural] canvas').evaluate((canvas) => canvas.toDataURL());
+function observeGraphics(page) {
+  return page.addInitScript(() => {
+    const activity = { attempted: false, webgl2: false, draws: 0 };
+    Object.defineProperty(window, '__qaGraphics', { value: activity });
+    const originalContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      const context = originalContext.call(this, type, ...args);
+      if (type === 'webgl2' && this.closest('[data-neural]')) {
+        activity.attempted = true;
+        activity.webgl2 = Boolean(context);
+      }
+      return context;
+    };
+    const prototype = window.WebGL2RenderingContext?.prototype;
+    for (const method of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+      if (!prototype?.[method]) continue;
+      const original = prototype[method];
+      prototype[method] = function (...args) {
+        if (this.canvas.closest('[data-neural]')) activity.draws += 1;
+        return original.apply(this, args);
+      };
+    }
+  });
 }
 
 async function expectButtonLabel(button, label) {
@@ -103,7 +126,8 @@ for (const engine of engines) {
           if (route.page === 'home') assert.equal(await page.locator('h1').innerText(), content[locale].name);
           for (const language of locales) {
             const target = page.locator('a[data-locale][hreflang="' + language + '"]');
-            assert.equal(await target.getAttribute('href'), href(language, route));
+            const destination = new URL(await target.getAttribute('href'), origin);
+            assert.equal(destination.href, origin + href(language, route));
           }
         }
         await page.goto(origin + '/');
@@ -123,8 +147,12 @@ for (const engine of engines) {
     await t.test('T08 T10 focused skip link and narrow menu keyboard behavior', async () => {
       await inPage(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async ({ page }) => {
         await page.goto(origin + '/kk/');
-        await page.keyboard.press('Tab');
-        assert.equal(await page.evaluate(() => document.activeElement.className), 'skip-link');
+        const tab = engine === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+        await page.keyboard.press(tab);
+        await page.waitForFunction(() => {
+          const skip = document.querySelector('.skip-link');
+          return skip === document.activeElement && skip.getBoundingClientRect().top >= 0;
+        }, undefined, { timeout: 5000 });
         const focusStyle = await page.locator('.skip-link').evaluate((node) => {
           const style = getComputedStyle(node);
           const box = node.getBoundingClientRect();
@@ -138,20 +166,21 @@ for (const engine of engines) {
         await summary.focus();
         await page.keyboard.press('Enter');
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), true);
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tab);
         assert.equal(await page.evaluate(() => document.activeElement.closest('details')?.id), 'mobile-menu');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
         assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
         await summary.press('Enter');
         await page.locator('#mobile-menu nav a').last().focus();
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tab);
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
         await summary.press('Enter');
-        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Shift+' + tab);
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
         await summary.press('Enter');
         await page.locator('#mobile-menu a[href="#stack"]').click();
+        await page.waitForURL(origin + '/kk/#stack', { timeout: 5000 });
         assert.equal(new URL(page.url()).hash, '#stack');
         assert.equal(await page.locator('#mobile-menu').evaluate((node) => node.open), false);
       });
@@ -164,12 +193,16 @@ for (const engine of engines) {
           await page.setViewportSize({ width, height: width <= 390 ? 844 : 900 });
           for (const locale of locales) {
             for (const route of [{ page: 'home' }, { page: 'privacy' }, ...projects.map(({ slug }) => ({ page: 'project', slug }))]) {
-              await page.goto(origin + href(locale, route));
-              await assertWithinViewport(page);
+              const path = href(locale, route);
+              await page.goto(origin + path);
+              await assertWithinViewport(page, width, path);
               if (screenshotDir && engine === 'chromium' &&
                   (route.page === 'home' || (route.slug === 'nir' && [390, 1440].includes(width)))) {
                 const name = locale + '-' + (route.slug ?? route.page) + '-' + width + '.png';
                 await page.screenshot({ path: join(screenshotDir, name), fullPage: true, animations: 'disabled' });
+                if (route.page === 'home' && [390, 1440].includes(width)) {
+                  await page.screenshot({ path: join(screenshotDir, `${locale}-hero-${width}.png`), animations: 'disabled' });
+                }
               }
             }
           }
@@ -177,7 +210,7 @@ for (const engine of engines) {
       });
     });
 
-    await t.test('T11 axe-core critical and serious issue scan', { skip: !axeScript && 'AXE_CORE_PATH was not supplied' }, async () => {
+    await t.test('T11 axe-core critical and serious issue scan', async () => {
       await inPage(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async ({ page }) => {
         for (const { path } of entries) {
           await page.goto(origin + path);
@@ -192,26 +225,42 @@ for (const engine of engines) {
       });
     });
 
-    await t.test('T12 T17 localized pause/resume, reduced preference and offscreen frame suspension', async () => {
+    await t.test('T12 T17 WebGL2 pause/resume, reduced preference and offscreen frame suspension', async (motionTest) => {
       await inPage(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' }, async ({ page }) => {
+        await observeGraphics(page);
         await page.goto(origin + '/kk/');
+        const scene = page.locator('[data-neural]');
+        await scene.locator('canvas').waitFor({ state: 'attached' });
+        await page.waitForFunction(() => window.__qaGraphics.attempted, undefined, { timeout: 6000 });
+        const graphics = await page.evaluate(() => window.__qaGraphics);
+        assert.ok(graphics.attempted, 'Motion initialization did not request WebGL2');
+        if (!graphics.webgl2) {
+          await page.locator('[data-neural][data-scene="static"]').waitFor({ state: 'attached', timeout: 6000 });
+          await assertVisible(page, '[data-neural] img');
+          motionTest.diagnostic('Native WebGL2 context unavailable. Static fallback rendered.');
+          return;
+        }
         const button = page.locator('[data-motion-toggle]');
         await button.waitFor({ state: 'visible' });
+        await page.waitForFunction(() => window.__qaGraphics.draws > 0);
+        if (screenshotDir && engine === 'chromium') {
+          await page.screenshot({ path: join(screenshotDir, 'kk-hero-webgl2-1440.png'), animations: 'disabled' });
+        }
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
         await button.click();
         await expectButtonLabel(button, content.kk.ui.playMotion);
-        const paused = await canvasFrame(page);
+        assert.equal(await scene.getAttribute('data-scene'), 'paused');
+        const paused = await page.evaluate(() => window.__qaGraphics.draws);
         await delay(180);
-        assert.equal(await canvasFrame(page), paused);
+        assert.equal(await page.evaluate(() => window.__qaGraphics.draws), paused);
         await button.click();
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
-        await delay(220);
-        assert.notEqual(await canvasFrame(page), paused);
+        await page.waitForFunction((draws) => window.__qaGraphics.draws > draws, paused);
         await page.locator('#contact').scrollIntoViewIfNeeded();
         await page.locator('[data-neural][data-scene="suspended"]').waitFor({ state: 'attached' });
-        const offscreen = await canvasFrame(page);
+        const offscreen = await page.evaluate(() => window.__qaGraphics.draws);
         await delay(200);
-        assert.equal(await canvasFrame(page), offscreen);
+        assert.equal(await page.evaluate(() => window.__qaGraphics.draws), offscreen);
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await button.waitFor({ state: 'hidden' });
         await assertVisible(page, '[data-neural] img');
@@ -222,6 +271,22 @@ for (const engine of engines) {
         await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
         await assertVisible(page, '[data-neural] img');
         await assertVisible(page, 'main h1');
+      });
+      await inPage(browser, { viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'no-preference' }, async ({ page, requests }) => {
+        await observeGraphics(page);
+        await page.goto(origin + '/kk/', { waitUntil: 'networkidle' });
+        await page.locator('[data-neural][data-scene="static"]').waitFor({ state: 'attached', timeout: 6000 });
+        await assertVisible(page, '[data-neural] img');
+        assert.equal(await page.locator('[data-neural] img').evaluate((img) => getComputedStyle(img).opacity), '1');
+        await page.locator('[data-neural] canvas').waitFor({ state: 'hidden' });
+        await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
+        assert.ok(requests.every((url) => !url.includes('/gsap-reveals-')), 'Editorial motion must wait for scrolling on mobile');
+        await Promise.all([
+          page.waitForRequest((request) => request.url().includes('/gsap-reveals-'), { timeout: 6000 }),
+          page.locator('#education').scrollIntoViewIfNeeded(),
+        ]);
+        assert.equal(await page.evaluate(() => window.__qaGraphics.attempted), false);
+        assert.ok(requests.every((url) => !url.includes('/webgl-')), 'Mobile must not request the WebGL module');
       });
     });
 
@@ -239,9 +304,14 @@ for (const engine of engines) {
       });
       await inPage(browser, {}, async ({ page }) => {
         await page.addInitScript(() => {
-          HTMLCanvasElement.prototype.getContext = () => null;
+          HTMLCanvasElement.prototype.getContext = () => {
+            window.__qaContextDenied = true;
+            return null;
+          };
         });
         await page.goto(origin + '/');
+        await page.waitForFunction(() => window.__qaContextDenied, undefined, { timeout: 6000 });
+        await page.locator('[data-neural][data-scene="static"]').waitFor({ state: 'attached' });
         await assertVisible(page, '[data-neural] img');
         await assertVisible(page, 'main h1');
         await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
@@ -250,10 +320,19 @@ for (const engine of engines) {
         await page.addInitScript(() => {
           const original = HTMLCanvasElement.prototype.getContext;
           HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-            return /webgl/i.test(type) ? null : original.call(this, type, ...args);
+            if (/webgl/i.test(type)) {
+              window.__qaContextDenied = true;
+              return null;
+            }
+            return original.call(this, type, ...args);
           };
         });
         await page.goto(origin + '/');
+        await page.waitForFunction(() => window.__qaContextDenied, undefined, { timeout: 6000 });
+        await page.locator('[data-neural][data-scene="static"]').waitFor({ state: 'attached' });
+        await assertVisible(page, '[data-neural] img');
+        await page.locator('[data-neural] canvas').waitFor({ state: 'hidden' });
+        await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
         await assertVisible(page, 'main h1');
         for (const project of projects) await assertVisible(page, 'a[data-project-link][href="' + href('en', { page: 'project', slug: project.slug }) + '"]');
       });
@@ -267,7 +346,12 @@ for (const engine of engines) {
           if (path === '/' || path === '/ru/' || path === '/kk/') {
             for (const image of await page.locator('#projects img').all()) {
               await image.scrollIntoViewIfNeeded();
-              await image.evaluate((node) => node.decode());
+              const element = await image.elementHandle();
+              try {
+                await page.waitForFunction((node) => node.complete && node.naturalWidth > 0, element, { timeout: 6000 });
+              } finally {
+                await element.dispose();
+              }
             }
           }
           assert.equal(await page.locator('form').count(), 0);

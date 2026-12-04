@@ -4,17 +4,18 @@ Status: local release preparation. The public subdomain, upload, HTTPS and smoke
 
 ## Prepare the exact static release
 
-1. Start from the candidate recorded in `submission/04_Demo.txt`. Use `git --git-dir=.portfolio-git --work-tree=. rev-parse HEAD` from the project root to inspect the local commit in this workspace. In a clone with ordinary Git storage, use `git rev-parse HEAD`.
+1. Start from the candidate recorded in `submission/04_Demo.txt`. Run `git rev-parse HEAD` from the project root and compare it with that source commit.
 2. Sign in to the [InfinityFree client area](https://dash.infinityfree.com/) in your own browser, create a free hosting account if needed and select an available free subdomain. Use the exact assigned host without a `www.` prefix. Direct InfinityFree subdomains have a provider-managed TLS certificate. [Free hosting setup](https://www.infinityfree.com/) · [Free subdomain TLS](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209/1)
 3. From the source root, run the commands below with the assigned origin in place of the reserved example value. The origin supplies absolute canonical, Open Graph and alternate URLs. Build the matching upload archive after adding any owner-approved content changes and rerunning checks.
 
 ```sh
 npm ci
 PORTFOLIO_URL='https://portfolio.example.invalid' npm run build
+npm run check
 npm test
 ```
 
-4. Run the compiler and browser checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. The upload contains only the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
+4. Run the browser and local lab checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. For upload, take the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
 
 ## Upload to the site's document root
 

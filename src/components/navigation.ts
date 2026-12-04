@@ -10,7 +10,7 @@ export function header(locale: Locale, route: Route) {
     [ui.learning, 'education'], [ui.projects, 'projects'], [ui.stack, 'stack'], [ui.contact, 'contact'],
   ].map(([label, section]) => `<a href="${base}#${section}">${e(label)}</a>`).join('');
   const switcher = locales.map((language) => `
-    <a data-locale href="${href(language, route)}" hreflang="${language}" lang="${language}" aria-label="${languageNames[language]}"${locale === language ? ' aria-current="page"' : ''}>${language.toUpperCase()}</a>`).join('');
+    <a data-locale href="${href(language, route)}" hreflang="${language}" lang="${language}" aria-label="${language.toUpperCase()} · ${languageNames[language]}"${locale === language ? ' aria-current="page"' : ''}>${language.toUpperCase()}</a>`).join('');
   return `
     <a class="skip-link" href="#main">${e(ui.skip)}</a>
     <header class="masthead">

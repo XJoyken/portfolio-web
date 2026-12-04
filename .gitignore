@@ -9,8 +9,3 @@ submission/
 *.local
 .env*
 .DS_Store
-.portfolio-git/
-dist-astro/
-.dist-build-lock/
-.dist-building-*/
-.dist-previous-*/

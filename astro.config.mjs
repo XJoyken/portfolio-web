@@ -3,7 +3,6 @@ import { writeAssets } from './scripts/site-assets.mjs';
 
 export default {
   output: 'static',
-  outDir: './dist-astro',
   trailingSlash: 'always',
   compressHTML: false,
   build: { format: 'directory' },

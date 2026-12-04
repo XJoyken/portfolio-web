@@ -7,13 +7,25 @@
     "node": ">=24.3.0"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:astro": "astro build",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "astro build",
+    "dev": "astro build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
     "check": "node scripts/typecheck.mjs && node --test tests/static.test.mjs",
     "test": "node --test tests/static.test.mjs",
     "test:browser": "node --test tests/browser.test.mjs",
-    "check:types": "node scripts/typecheck.mjs"
+    "check:types": "node scripts/typecheck.mjs",
+    "test:performance": "node scripts/lab-performance.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "astro": "7.4.14",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "lighthouse": "13.7.0",
+    "playwright": "1.65.2",
+    "typescript": "6.0.3"
   }
 }

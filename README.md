@@ -1,43 +1,46 @@
 # Personal portfolio · TSIS 01
 
-Даниел Абдурахманов’s engineering portfolio. The build generates English, Russian, and Kazakh homepages, four project details per locale, privacy pages, and error documents.
+Даниел Абдурахманов’s engineering portfolio. Astro builds 21 static documents for the English, Russian and Kazakh homepages, project details, privacy pages and error routes.
 
 ## Run locally
 
-Use Node.js 24.3 or newer. The baseline was checked with Node 26.8.2 and requires no registry packages.
+Use Node.js 24.3 or newer. The release build was verified with Node 26.8.2. Install from the lockfile and serve the built site on loopback.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:4321/`. Use `npm run build` to generate `dist/`, `npm test` for static and component checks, and `npm run preview` to serve an existing build. The preview server binds to loopback.
+Open `http://127.0.0.1:4321/`. The command builds once and serves the result. Rebuild after editing sources. Use `npm run preview` to serve an existing `dist/`.
+
+## Verify the build
 
 ```sh
 npm run build
+npm run check
 npm test
-npm run test:browser
 ```
 
-The browser suite needs Playwright and its engines. `npm run check` additionally runs the TypeScript compiler. Install `typescript@6.0.3` with `npm install --no-save --package-lock=false typescript@6.0.3` in a connected environment or set `TYPESCRIPT_MODULE` to the path of an installed compiler entry. Setup, checks and local limitations are in [the test plan](docs/TEST_PLAN.md). An offline file preview prepared for visual inspection is under `evidence/preview/index.html`; its file links and static presentation are adapted for local opening.
+`npm run check` includes strict TypeScript and the static regression suite. For browser checks, install the Playwright engines once, then run the suite with the local axe-core script. [Playwright browser installation](https://playwright.dev/docs/browsers#install-browsers)
+
+```sh
+npx playwright install chromium firefox webkit
+AXE_CORE_PATH="$PWD/node_modules/axe-core/axe.min.js" PLAYWRIGHT_SCREENSHOTS=1 npm run test:browser
+npm run test:performance
+```
+
+The Lighthouse command needs a local Chrome installation and an environment that supports a loopback server. Record actual browser, accessibility and performance results in the [test plan](docs/TEST_PLAN.md) and [traceability matrix](docs/TRACEABILITY.md). [Lighthouse CLI](https://github.com/GoogleChrome/lighthouse#using-the-node-cli)
 
 ## Working tree
 
 | Path | Contents |
 |---|---|
-| `src/content/` and `src/i18n/` | Typed EN/RU/KK copy, public contacts, project stacks and locale route mapping. |
-| `src/components/`, `src/layouts/`, `src/styles/` | Shared escaped HTML templates, semantic layout and responsive styles. |
-| `src/scripts/` and `public/art/` | Browser enhancements, neural artwork and original conceptual project illustrations. |
-| `scripts/`, `tests/` | Static build and loopback preview, reproducible artwork, Node test suite and Playwright checks. |
-| `docs/` and `references/` | [Master brief](docs/MASTER_BRIEF.md), requirements, stories, editable diagrams, decisions, test traceability and release instructions. |
-| `evidence/` and `submission/` | Local evidence and draft hand-in artifacts, excluded from the build and Git. |
+| `src/pages/`, `src/layouts/`, `src/components/` | Astro route entry points, the shared page shell and semantic markup. |
+| `src/content/`, `src/i18n/` | Typed EN/RU/KK copy, public contacts, project stacks and locale route mapping. |
+| `src/styles/`, `src/scripts/`, `public/art/` | Responsive CSS, browser enhancements and original conceptual artwork. |
+| `scripts/`, `tests/` | Build integration, loopback preview, asset generation and verification tools. |
+| `docs/`, `references/` | [Master brief](docs/MASTER_BRIEF.md), requirements, editable diagrams, decisions and release documentation. |
+| `.codex/`, `.agents/` | Project-scoped configuration, role definitions and workflow skills. |
+| `evidence/`, `submission/` | Local verification records and hand-in drafts, kept outside Git and the deployable build. |
 
-The verified build uses Node to produce the release locally. The optional Astro pages use the same static route map, renderer and assets. npm access was unavailable in this session. To evaluate the real Astro builder on a connected machine, run `npm install --no-save --package-lock=false astro@7.4.14` and `npm run build:astro`. It writes `dist-astro/`. Verify that output with `PORTFOLIO_DIST_DIR=dist-astro npm test` before using it for release. Built-in browser APIs provide the implemented motion. [Environment](docs/ENVIRONMENT.md) · [Architecture](docs/ARCHITECTURE.md)
-
-The sandbox reserves `.git`, so this workspace has actual commits under separate Git metadata. For example:
-
-```sh
-git --git-dir=.portfolio-git --work-tree=. log --oneline --decorate
-```
-
-The source bundle can be cloned into a fresh standard Git working tree. Use the [deployment instructions](docs/DEPLOYMENT.md) for InfinityFree and the [human actions](docs/HUMAN_ACTIONS.md) for the owner and submission gates.
+`npm run build` writes `dist/`. Use the [InfinityFree runbook](docs/DEPLOYMENT.md) to build for an assigned HTTPS origin and upload only its contents. See [environment and capability checks](docs/ENVIRONMENT.md), [architecture](docs/ARCHITECTURE.md) and [outstanding owner actions](docs/HUMAN_ACTIONS.md).

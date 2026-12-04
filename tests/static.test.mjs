@@ -126,6 +126,7 @@ test('T05 every route has three matching locale links and one current locale', a
       assert.ok(link, path);
       assert.equal(attribute(link, 'href'), href(language, route), path);
       assert.equal(attribute(link, 'lang'), language, path);
+      assert.ok(attribute(link, 'aria-label')?.startsWith(language.toUpperCase() + ' '), path);
       assert.equal(attribute(link, 'aria-current'), locale === language ? 'page' : undefined, path);
     }
   }
@@ -317,6 +318,7 @@ test('T16 production tree excludes private materials and nondeployable formats',
   for (const file of files) {
     const relative = join(file.parentPath, file.name).slice(root.length);
     assert.doesNotMatch(relative, /(^|\/)(?:docs|evidence|submission|node_modules|\.git|\.agents|\.codex)(\/|$)/i);
+    if (relative === 'assets/third-party-licenses.txt') continue;
     assert.match(file.name, /\.(?:html|css|js|svg|woff2|png|webp|avif|ico)$|^\.htaccess$/);
   }
 });
@@ -338,7 +340,13 @@ test('T20 typed locale content has complete key parity and dependency lock match
   assert.equal(lock.name, manifest.name);
   assert.deepEqual(lock.packages[''].dependencies, manifest.dependencies);
   assert.deepEqual(lock.packages[''].devDependencies, manifest.devDependencies);
-  assert.equal(Object.keys(lock.packages).length, 1);
+  for (const [name, expectedVersion] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
+    const dependency = lock.packages[`node_modules/${name}`];
+    assert.ok(dependency, `Missing locked package ${name}`);
+    assert.equal(dependency.version, expectedVersion, `Direct dependency ${name} must be pinned`);
+    assert.match(dependency.resolved, /^https:\/\//, name);
+    assert.match(dependency.integrity, /^sha(?:1|256|512)-/, name);
+  }
 });
 
 test('T20 copy escaping protects text and attribute insertion', () => {

@@ -1,7 +1,7 @@
 # ADR 003 · Progressive motion
 
-Status: accepted for local implementation after the static MVP is verified.
+Status: accepted after the static MVP. Candidate browser results belong in the test evidence.
 
-Use original static SVG as the baseline for the decorative hero and project imagery. Enhance the hero with a single Canvas 2D scene, projecting a sparse 3D point set. Use Web Animations and IntersectionObserver for selected editorial transitions. Registry DNS prevents installation of the proposed Three.js and GSAP stack in this session, so those alternatives remain unverified. Respect the visitor's motion preference and support manual pause where ongoing motion runs.
+Original static SVG provides the decorative hero and project imagery. The offline iteration used Canvas 2D and native Web Animations while the package registry was unavailable. After access returned, the candidate adopted a single homepage-only Three.js WebGL2 scene and selected GSAP/ScrollTrigger reveals. Browser scripts remain enhancements. Reduced-motion preferences and a failed graphics context retain the SVG, and users can pause a running scene.
 
-A full WebGL experience could coordinate more visuals, but would increase device load and broaden lifecycle risk to otherwise static content. Progressive motion adds client code and requires both enhanced and fallback verification. Keep it isolated to its intended elements and preserve ordinary navigation. If an effect prevents the main content or controls from working, keep the static path and fix or omit that effect before local release.
+A broader WebGL experience could coordinate more visuals and would increase device load and the lifecycle burden for static content. The selected scope keeps graphics out of detail and privacy pages, loads the renderer when needed, suspends drawing offscreen and keeps navigation on standard links. Progressive motion still requires enhanced and fallback verification on the actual candidate. [Motion design](../MOTION_DESIGN.md) · [Three.js documentation](https://threejs.org/docs/) · [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
