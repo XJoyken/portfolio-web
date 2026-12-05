@@ -181,7 +181,7 @@ export function createWebGL(canvas, context) {
     draw(progress, elapsed, pointerX, pointerY, output) {
       const lattice = phase(progress, 0.15, 0.32);
       const sheets = phase(progress, 0.23, 0.39);
-      const gather = phase(progress, 0.35, 0.57);
+      const gather = 1 - (1 - phase(progress, 0.35, 0.56)) ** 1.6;
       const settle = 1 - phase(progress, 0.38, 0.55);
       const idle = 1 - phase(progress, 0.15, 0.33);
       const morph = uniforms.morph.value;
@@ -193,7 +193,7 @@ export function createWebGL(canvas, context) {
       // Sweep the highlighted connections back toward the output side of the sheets.
       uniforms.signalHead.value = mix(1.06, 0.12, phase(progress, 0.22, 0.52));
       uniforms.signalPower.value = phase(progress, 0.21, 0.32) * (1 - phase(progress, 0.46, 0.56));
-      uniforms.focus.value = phase(progress, 0.41, 0.55);
+      uniforms.focus.value = phase(progress, 0.385, 0.55);
       uniforms.residue.value = 1 - phase(progress, 0.43, 0.58);
       uniforms.outputInk.value = 1 - (output?.blend ?? 0);
 

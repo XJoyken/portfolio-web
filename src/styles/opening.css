@@ -13,13 +13,13 @@
   border: 0;
 }
 .opening .hero h1 {
-  font-size: clamp(2.85rem, 6.3vw, 7.05rem);
+  font-size: clamp(2.85rem, 6.3vw, 6.65rem);
   line-height: .94;
   overflow-wrap: normal;
 }
 .opening .hero-copy { width: 100%; }
 .opening .hero-visual {
-  width: calc(100% + min(4vw, 4rem));
+  width: calc(100% + min(3vw, 3rem));
   margin: 0 0 0 calc(-1 * min(1vw, 1rem));
 }
 .opening .visual-field {
@@ -49,7 +49,8 @@
 [data-opening-mode="desktop"][data-opening-paused] .hero-stage { position: relative; top: auto; }
 [data-opening-mode="desktop"][data-opening-paused] .hero-region { min-height: 0; }
 [data-opening-paused] .visual-field img { opacity: 1 !important; }
-[data-opening-paused] .visual-field canvas { visibility: hidden; }
+[data-opening-paused] .visual-field canvas,
+[data-neural-extracted] .visual-field canvas { visibility: hidden; }
 .mobile-neural {
   position: absolute;
   inset: 0;

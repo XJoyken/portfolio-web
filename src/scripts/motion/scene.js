@@ -94,7 +94,7 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
       dispose();
       return;
     }
-    if (progress < 0.61 || Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.002) schedule();
+    if (progress < 0.61) schedule();
   }
 
   function schedule() {
@@ -175,7 +175,7 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
     sync();
   }, listener);
   field.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    if (progress >= .61 || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
     const rect = field.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     targetX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
@@ -185,7 +185,7 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
   field.addEventListener('pointerleave', () => {
     targetX = 0;
     targetY = 0;
-    schedule();
+    if (progress < .61) schedule();
   }, listener);
   canvas.hidden = true;
   document.addEventListener('visibilitychange', sync, listener);

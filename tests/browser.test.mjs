@@ -152,6 +152,27 @@ for (const engine of engines) {
         ]);
         assert.equal(page.url(), origin + '/ru/#subjects');
       });
+      await inPage(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' }, async ({ page }) => {
+        await page.goto(origin + '/kk/#education');
+        const anchorOffset = (node) => node.getBoundingClientRect().top -
+          Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        assert.ok(Math.abs(await page.locator('#education').evaluate(anchorOffset)) < 2);
+        await page.route('**/opening-*.js', async (route) => {
+          await delay(240);
+          await route.fallback();
+        });
+        await page.goto(origin + '/');
+        await page.evaluate(() => {
+          window.__qaScrollPositions = new Set();
+          window.addEventListener('scroll', () => window.__qaScrollPositions.add(scrollY), { passive: true });
+        });
+        await page.locator('.hero a[href="#projects"]').click();
+        await page.waitForFunction(() => {
+          const padding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+          return Math.abs(document.querySelector('#projects').getBoundingClientRect().top - padding) < 2;
+        }, undefined, { timeout: 5000 });
+        assert.ok(await page.evaluate(() => window.__qaScrollPositions.size) > 2, 'A same-page anchor should move through intermediate positions');
+      });
     });
 
     await t.test('T08 T10 focused skip link and narrow menu keyboard behavior', async () => {
@@ -260,6 +281,38 @@ for (const engine of engines) {
           const progress = Number(document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress'));
           return progress > .25 && progress < .9;
         });
+        const handoff = await page.evaluate(() => {
+          const start = document.querySelector('[data-opening]').getBoundingClientRect().top + scrollY;
+          const secondNode = document.querySelector('.education-entry:last-child [data-signal-point]');
+          const end = secondNode.getBoundingClientRect().top + scrollY - innerHeight * .65;
+          scrollTo(0, start + (end - start) * .58);
+          return end;
+        });
+        await page.waitForFunction(() => {
+          const p = Number(document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress'));
+          return p > .57 && p < .59 && document.querySelector('.signal-bridge').hasAttribute('d');
+        });
+        const seam = await page.evaluate(() => {
+          const field = document.querySelector('.visual-field').getBoundingClientRect();
+          const head = document.querySelector('.signal-head').transform.baseVal.getItem(0).matrix;
+          return Math.hypot(head.e - field.left - field.width * .38, head.f - scrollY - field.top - field.height * .62);
+        });
+        assert.ok(seam < 2, `SVG head must coincide with the neuron's projected outlet (error: ${seam}px)`);
+        assert.deepEqual(await page.locator('.education-entry').evaluateAll(
+          (entries) => entries.map((entry) => entry.style.getPropertyValue('--signal-arrival')),
+        ), ['0', '0']);
+        await page.evaluate((end) => scrollTo(0, end + 2), handoff);
+        await page.waitForFunction(() => {
+          const opening = document.querySelector('[data-opening]');
+          return opening.hasAttribute('data-neural-extracted') &&
+            !document.querySelector('.signal-bridge').hasAttribute('d') &&
+            document.querySelector('.education-entry:last-child').style.getPropertyValue('--signal-arrival') === '1';
+        });
+        await delay(80);
+        const extracted = await page.evaluate(() => window.__qaGraphics.draws);
+        await page.mouse.move(1100, 180, { steps: 8 });
+        await delay(120);
+        assert.equal(await page.evaluate(() => window.__qaGraphics.draws), extracted);
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForFunction(() => {
           const value = document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress');

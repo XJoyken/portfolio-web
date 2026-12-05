@@ -80,7 +80,7 @@ export function mountSignal(gsap, ScrollTrigger, compact = false, opening) {
     base.setAttribute('d', path);
     trace.setAttribute('d', path);
     arrivals = stops.slice(0, -1).map(({ y }, index) => ({
-      at: y, lead: index < 2 ? 0 : 10, spread: index < 2 ? 18 : 42,
+      at: y, lead: index < 2 ? 14 : 10, spread: index < 2 ? 14 : 42,
     }));
     arrivals.push({ at: route.at(-1).time, lead: 65, spread: 65 });
     stackGroups.forEach((group) => {
@@ -101,7 +101,7 @@ export function mountSignal(gsap, ScrollTrigger, compact = false, opening) {
     if (bridgeY !== y) {
       const turn = Math.min(67, (band - y) * .67);
       const shoulder = x - turn;
-      const path = `M${x} ${y} C${x} ${band - turn} ${shoulder + 20} ${band} ${shoulder} ${band}
+      const path = `M${x} ${y} C${x - turn * .2} ${y + (band - y) * .65} ${shoulder + 28} ${band} ${shoulder} ${band}
         H${gutter + 20} Q${gutter} ${band} ${gutter} ${band + 20}
         V${first.y - 17} Q${gutter} ${first.y} ${first.x} ${first.y}`;
       bridge.setAttribute('d', path);
@@ -109,7 +109,8 @@ export function mountSignal(gsap, ScrollTrigger, compact = false, opening) {
       bridgeLength = bridge.getTotalLength();
       bridgeY = y;
     }
-    const distance = clamp((progress - .61) / .23);
+    const fraction = clamp((progress - .61) / .23);
+    const distance = fraction * fraction * (3 - 2 * fraction + .18 * (fraction - 1));
     const tail = Math.min(distance, 34 / Math.max(1, bridgeLength));
     const fade = 1 - clamp((progress - .84) / .16);
     const point = bridge.getPointAtLength(bridgeLength * distance);
@@ -148,17 +149,18 @@ export function mountSignal(gsap, ScrollTrigger, compact = false, opening) {
         if (progress <= .84) ({ x, y } = point);
       }
     }
-    if (!handingOff || progress < .55) {
-      if (bridgeY !== undefined) {
-        bridge.removeAttribute('d');
-        wake.removeAttribute('d');
-        bridgeY = undefined;
-      }
+    if ((!handingOff || progress < .55) && bridge.hasAttribute('d')) {
+      bridge.removeAttribute('d');
+      wake.removeAttribute('d');
+      bridgeY = undefined;
     }
     head.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
     head.style.opacity = String(opacity);
+    const arrivalTime = handingOff && progress < .84
+      ? first.time - (opacity ? Math.hypot(first.x - x, first.y - y) : arrivals[0].spread)
+      : time;
     arrivals.forEach(({ at, lead, spread }, i) => {
-      const value = Math.round(clamp((time - at + lead) / spread) * 100);
+      const value = Math.round(clamp((arrivalTime - at + lead) / spread) * 100);
       if (value === lastValues[i]) return;
       lastValues[i] = value;
       targets[i].style.setProperty('--signal-arrival', value / 100);
@@ -176,7 +178,7 @@ export function mountSignal(gsap, ScrollTrigger, compact = false, opening) {
     tween = gsap.to(state, {
       progress: 1, ease: 'none', onUpdate: paint,
       scrollTrigger: {
-        start: () => Math.max(0, exit ? opening.end : stops[0].y - innerHeight * .65),
+        start: () => Math.max(0, (exit ? stops[1] : stops[0]).y - innerHeight * .65),
         end: () => Math.min(ScrollTrigger.maxScroll(window), stops.at(-1).y - innerHeight * .65),
         scrub: compact ? true : .24,
         onRefreshInit: measure,

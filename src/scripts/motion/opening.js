@@ -63,6 +63,7 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
     connection.progress = progress;
     output.blend = phase(progress, .55, .61);
     if (desktop) {
+      opening.toggleAttribute('data-neural-extracted', progress >= .61);
       render(progress, output);
     } else {
       const activate = phase(progress, .12, .29);
@@ -100,7 +101,7 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
       scrollTrigger: {
         id: 'neural-opening',
         trigger: desktop ? opening : field,
-        start: desktop ? 'top top' : 'top 70%',
+        start: desktop ? 'top top' : 'clamp(top 70%)',
         endTrigger: second,
         end: 'top 65%',
         scrub: desktop ? .8 : .3,
@@ -119,7 +120,8 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
     timeline.to(state, { progress: 1, duration: 1, ease: 'none' }, 0);
     if (desktop) timeline.to(departure, { y: -30, duration: .44, ease: 'sine.inOut' }, .15);
   }, opening);
-  ScrollTrigger.refresh();
+  if (preference?.paused) syncPause();
+  else ScrollTrigger.refresh();
   document.fonts?.ready.then(() => { if (active) ScrollTrigger.refresh(); });
 
   return {
@@ -129,6 +131,7 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
       scope.revert();
       delete opening.dataset.openingMode;
       opening.removeAttribute('data-opening-paused');
+      opening.removeAttribute('data-neural-extracted');
       opening.style.removeProperty('--opening-progress');
       delete connection.output;
       delete connection.end;

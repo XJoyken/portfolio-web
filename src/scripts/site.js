@@ -27,6 +27,18 @@ mobileMenu?.querySelectorAll('nav a').forEach((link) => {
 });
 
 if (document.documentElement.dataset.page === 'home') {
+  let anchorScrollTimer;
+  document.addEventListener('click', (event) => {
+    const anchor = event.target.closest?.('a[href^="#"]:not(.skip-link)');
+    if (!anchor || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Scope CSS smoothing to the native anchor action. Initial deep links and
+    // history restoration must position the document before the hero measures it.
+    document.documentElement.dataset.smoothAnchor = '';
+    clearTimeout(anchorScrollTimer);
+    anchorScrollTimer = setTimeout(() => delete document.documentElement.dataset.smoothAnchor, 900);
+  });
+
   const languageLinks = [...document.querySelectorAll('[data-locale]')];
   let anchorChangedAt = -Infinity;
   const syncAnchors = () => {

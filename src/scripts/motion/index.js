@@ -20,6 +20,23 @@ export function initMotion() {
   let stopReveals;
   let stopDeferred;
 
+  function afterAnchor(mount) {
+    const html = document.documentElement;
+    if (!html.hasAttribute('data-smooth-anchor')) {
+      mount();
+      return;
+    }
+    // A refresh or a taller Hero can interrupt a native fragment scroll
+    // if the animation modules happen to finish loading during the click.
+    const observer = new MutationObserver(() => {
+      if (html.hasAttribute('data-smooth-anchor')) return;
+      observer.disconnect();
+      mount();
+    });
+    observer.observe(html, { attributeFilter: ['data-smooth-anchor'] });
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
+
   function suspend() {
     generation += 1;
     stopDeferred?.();
@@ -44,7 +61,9 @@ export function initMotion() {
 
     const startEditorial = () => {
       import('./gsap-reveals.js').then(({ mountEditorialMotion }) => {
-        if (mountGeneration === generation) stopReveals = mountEditorialMotion(connection);
+        afterAnchor(() => {
+          if (mountGeneration === generation) stopReveals = mountEditorialMotion(connection);
+        });
       }).catch(() => { /* The rendered editorial content remains visible. */ });
     };
     if (!compact.matches) {
@@ -53,14 +72,30 @@ export function initMotion() {
         onReady(render) {
           sceneReady = true;
           import('./opening.js').then(({ mountOpening }) => {
-            if (mountGeneration !== generation || !sceneReady) return;
-            const sceneScroll = mountOpening(opening, connection, { render, preference });
-            stopOpening = sceneScroll.dispose;
-            resumeOpening = sceneScroll.syncPause;
+            afterAnchor(() => {
+              if (mountGeneration !== generation || !sceneReady) return;
+              const activate = () => {
+                const sceneScroll = mountOpening(opening, connection, { render, preference });
+                stopOpening = sceneScroll.dispose;
+                resumeOpening = sceneScroll.syncPause;
+              };
+              if (location.hash && scrollY > innerHeight * .3) {
+                const deferred = new AbortController();
+                stopDeferred = () => deferred.abort();
+                window.addEventListener('scroll', () => {
+                  if (scrollY > innerHeight * .3) return;
+                  deferred.abort();
+                  activate();
+                }, { signal: deferred.signal, passive: true });
+              } else {
+                activate();
+              }
+            });
           }).catch(() => { /* The rendered art remains available. */ });
         },
         onDispose() {
           sceneReady = false;
+          stopDeferred?.();
           stopOpening?.();
           stopOpening = undefined;
           resumeOpening = undefined;
@@ -75,7 +110,9 @@ export function initMotion() {
     const startMobile = () => {
       startEditorial();
       import('./opening.js').then(({ mountOpening }) => {
-        if (mountGeneration === generation) stopOpening = mountOpening(opening, connection).dispose;
+        afterAnchor(() => {
+          if (mountGeneration === generation) stopOpening = mountOpening(opening, connection).dispose;
+        });
       }).catch(() => { /* The rendered SVG remains available. */ });
     };
     if (window.scrollY > 32) {
