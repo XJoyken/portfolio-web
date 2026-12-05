@@ -28,11 +28,13 @@ export async function writeAssets(output) {
     }),
   ]);
   const dependency = (name, file) => readFile(join(root, 'node_modules', name, file), 'utf8');
-  const [three, gsap, threeLicense] = await Promise.all([
+  const [three, gsap, lenis, threeLicense, lenisLicense] = await Promise.all([
     dependency('three', 'package.json').then(JSON.parse),
     dependency('gsap', 'package.json').then(JSON.parse),
+    dependency('lenis', 'package.json').then(JSON.parse),
     dependency('three', 'LICENSE'),
+    dependency('lenis', 'LICENSE'),
   ]);
-  const notices = `three ${three.version}\n${threeLicense.trimEnd()}\n\ngsap ${gsap.version}\n${gsap.license}\n`;
+  const notices = `three ${three.version}\n${threeLicense.trimEnd()}\n\ngsap ${gsap.version}\n${gsap.license}\n\nlenis ${lenis.version}\n${lenisLicense.trimEnd()}\n`;
   await writeFile(join(assets, 'third-party-licenses.txt'), notices);
 }

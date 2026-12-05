@@ -104,7 +104,7 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
         start: desktop ? 'top top' : 'clamp(top 70%)',
         endTrigger: second,
         end: 'top 65%',
-        scrub: desktop ? .8 : .3,
+        scrub: desktop ? .24 : .3,
         refreshPriority: 2,
         onRefresh(trigger) {
           connection.end = trigger.end;

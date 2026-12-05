@@ -1,6 +1,8 @@
-import { initSmoothWheel } from './smooth-wheel.js';
-
-initSmoothWheel();
+if (typeof window !== 'undefined' && matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) {
+  import('./motion/inertial-scroll.js')
+    .then(({ initInertialScroll }) => initInertialScroll())
+    .catch(() => {});
+}
 
 const mobileMenu = document.querySelector('#mobile-menu');
 mobileMenu?.addEventListener('keydown', (event) => {
