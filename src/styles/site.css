@@ -95,6 +95,8 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
   font: 500 .78rem/1.35 system-ui, sans-serif; cursor: pointer;
 }
 .motion-toggle:hover { color: var(--text); border-color: var(--accent); }
+/* Retain the control and its behavior for a future interface decision. */
+.motion-toggle { display: none !important; }
 
 .section { margin-block: var(--section); }
 .section-heading { display: flex; gap: clamp(1rem, 3vw, 3rem); align-items: center; margin-block-end: clamp(1.65rem, 3.5vw, 3rem); }

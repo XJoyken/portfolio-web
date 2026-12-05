@@ -251,7 +251,7 @@ for (const engine of engines) {
           return;
         }
         const button = page.locator('[data-motion-toggle]');
-        await button.waitFor({ state: 'visible' });
+        await button.waitFor({ state: 'hidden' });
         await page.waitForFunction(() => window.__qaGraphics.draws > 0);
         const opening = page.locator('[data-opening][data-opening-mode="desktop"]');
         await opening.waitFor({ state: 'attached' });
@@ -269,13 +269,13 @@ for (const engine of engines) {
           await page.screenshot({ path: join(screenshotDir, 'kk-hero-webgl2-1440.png'), animations: 'disabled' });
         }
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
-        await button.click();
+        await button.evaluate((node) => node.click());
         await expectButtonLabel(button, content.kk.ui.playMotion);
         assert.equal(await scene.getAttribute('data-scene'), 'paused');
         const paused = await page.evaluate(() => window.__qaGraphics.draws);
         await delay(180);
         assert.equal(await page.evaluate(() => window.__qaGraphics.draws), paused);
-        await button.click();
+        await button.evaluate((node) => node.click());
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
         await page.waitForFunction((draws) => window.__qaGraphics.draws > draws, paused);
         await page.locator('#contact').scrollIntoViewIfNeeded();
