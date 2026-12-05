@@ -6,16 +6,14 @@ export function mountSignal(gsap, ScrollTrigger, compact = false) {
   const base = svg.querySelector('.signal-base');
   const trace = svg.querySelector('.signal-trace');
   const head = svg.querySelector('.signal-head');
-  const stack = document.querySelector('#stack');
-  const targets = markers.map((marker) => {
-    if (stack?.contains(marker)) return stack;
-    if (marker.classList.contains('contact-inlet')) return marker;
-    return marker.parentElement;
-  });
-  const lastValues = new Array(markers.length);
+  const stackGroups = [...document.querySelectorAll('.stack-group')];
+  const targets = markers.map((marker) => marker.classList.contains('contact-inlet') ? marker : marker.parentElement)
+    .concat(stackGroups);
+  const lastValues = new Array(targets.length);
   const state = { progress: 0 };
   let stops = [];
   let route = [];
+  let arrivals = [];
   let running = true;
 
   function measure() {
@@ -33,47 +31,55 @@ export function mountSignal(gsap, ScrollTrigger, compact = false) {
     const gutter = subjects.x;
     const step = Math.min(24, (subjects.y - second.y) / 4);
     const bend = Math.min(36, (terminal.y - inlet.y) * .65);
+    // Give the turn across the footer its own scroll distance.
+    const finale = compact ? 54 : 116;
     const vertices = [
       first, second,
       { x: second.x, y: second.y + step },
       { x: gutter, y: second.y + step + Math.abs(second.x - gutter) },
       ...stops.slice(2, -1),
-      { x: terminal.x - bend, y: inlet.y + 1 },
-      { x: terminal.x, y: inlet.y + bend + 1 },
-      terminal,
+      { x: terminal.x - bend, y: inlet.y, time: inlet.y + finale },
+      { x: terminal.x, y: inlet.y + bend, time: inlet.y + bend + finale },
+      { ...terminal, time: terminal.y + finale },
     ];
-    route = vertices.map(({ x, y }, index) => {
+    route = vertices.map(({ x, y, time = y }, index) => {
       const previous = vertices[index - 1];
       const length = previous ? Math.hypot(x - previous.x, y - previous.y) : 0;
-      return { x, y, length, distance: 0 };
+      return { x, y, time, length, distance: 0 };
     });
     for (let i = 1; i < route.length; i += 1) route[i].distance = route[i - 1].distance + route[i].length;
     const path = route.map(({ x, y }, index) => `${index ? 'L' : 'M'}${x},${y}`).join(' ');
     svg.setAttribute('viewBox', `0 0 ${body.width} ${body.height}`);
     base.setAttribute('d', path);
     trace.setAttribute('d', path);
+    arrivals = stops.slice(0, -1).map(({ y }) => ({ at: y, lead: 10, spread: 42 }));
+    arrivals.push({ at: route.at(-1).time, lead: 65, spread: 65 });
+    stackGroups.forEach((group) => {
+      const rect = group.getBoundingClientRect();
+      const offset = rect.left - body.left - gutter;
+      const stagger = Math.min(100, offset * .06);
+      arrivals.push({ at: rect.top - body.top + stagger, lead: 12, spread: 75 });
+    });
   }
 
   function paint() {
     if (!route.length) return;
     const first = route[0];
     const last = route.at(-1);
-    const y = first.y + (last.y - first.y) * state.progress;
-    const next = route.findIndex((point) => point.y >= y);
+    const time = first.time + (last.time - first.time) * state.progress;
+    const next = route.findIndex((point) => point.time >= time);
     const index = next < 0 ? route.length - 1 : Math.max(1, next);
     const start = route[index - 1];
     const end = route[index];
-    const ratio = (y - start.y) / (end.y - start.y || 1);
+    const ratio = (time - start.time) / (end.time - start.time);
     const x = start.x + (end.x - start.x) * ratio;
+    const y = start.y + (end.y - start.y) * ratio;
     const distance = start.distance + end.length * ratio;
     trace.style.strokeDashoffset = (1 - distance / last.distance).toFixed(5);
     head.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
     head.style.opacity = String(Math.min(1, state.progress * 500));
-    stops.forEach((stop, i) => {
-      const isTerminal = i === stops.length - 1;
-      const spread = isTerminal ? 55 : targets[i] === stack ? (compact ? 195 : 260) : 42;
-      const lead = isTerminal ? spread : 12;
-      const value = Math.round(Math.min(1, Math.max(0, (y - stop.y + lead) / spread)) * 100);
+    arrivals.forEach(({ at, lead, spread }, i) => {
+      const value = Math.round(Math.min(1, Math.max(0, (time - at + lead) / spread)) * 100);
       if (value === lastValues[i]) return;
       lastValues[i] = value;
       targets[i].style.setProperty('--signal-arrival', value / 100);
@@ -81,7 +87,7 @@ export function mountSignal(gsap, ScrollTrigger, compact = false) {
   }
 
   measure();
-    svg.removeAttribute('hidden');
+  svg.removeAttribute('hidden');
   document.body.dataset.signalReady = '';
   let observer;
   let tween;

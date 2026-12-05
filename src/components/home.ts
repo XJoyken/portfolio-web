@@ -27,7 +27,7 @@ export function homePage(locale: Locale) {
     const project = copy.projects[slug];
     const path = href(locale, { page: 'project', slug });
     const featured = index < 2;
-    const indexLabel = `<span class="project-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>`;
+    const indexLabel = `<span class="project-index" aria-hidden="true"><span class="project-number">${String(index + 1).padStart(2, '0')}</span></span>`;
     return `<article data-project="${slug}" class="project-card ${featured ? 'featured' : 'secondary'}">
       ${featured ? `<div class="project-track" aria-hidden="true">${signalMarker}${indexLabel}</div>` : ''}
       <figure class="project-figure">

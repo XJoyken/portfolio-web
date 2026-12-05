@@ -55,8 +55,8 @@
   inset: .92rem auto auto calc(100% + 1.15rem);
   width: clamp(5rem, 12vw, 12rem);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent) 68%, transparent);
-  opacity: calc(var(--branch-progress) * .53);
+  background: linear-gradient(90deg, transparent, var(--accent) 78%, transparent);
+  opacity: calc(var(--branch-progress) * .72);
   transform: scaleX(var(--branch-progress));
   transform-origin: right;
   pointer-events: none;
@@ -89,5 +89,5 @@
   .opening .hero h1 { font-size: clamp(2.15rem, 8.85vw, 5.35rem); }
   .opening .hero-visual { width: min(100%, 37rem); margin: 0 auto; }
   .opening .visual-field { height: auto; aspect-ratio: 360 / 270; }
-  .opening-education { padding: 2.65rem 0 0; min-height: auto; margin-bottom: var(--section); }
+  .opening-education { padding: 2.65rem 0 0; min-height: auto; margin-bottom: 0; }
 }

@@ -293,6 +293,7 @@ for (const engine of engines) {
         await page.locator('[data-motion-toggle]').waitFor({ state: 'hidden' });
         await assertVisible(page, '[data-neural] img');
         await assertVisible(page, 'main h1');
+        await assertVisible(page, '[data-signal]:not([data-flowing])');
       });
       await inPage(browser, { viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'no-preference' }, async ({ page, requests }) => {
         await observeGraphics(page);
@@ -309,6 +310,11 @@ for (const engine of engines) {
         ]);
         assert.equal(await page.evaluate(() => window.__qaGraphics.attempted), false);
         assert.ok(requests.every((url) => !url.includes('/webgl-')), 'Mobile must not request the WebGL module');
+        await assertVisible(page, '[data-signal][data-flowing]');
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        await page.waitForFunction(() => parseFloat(document.querySelector('.signal-trace').style.strokeDashoffset) < 0.01);
+        await page.evaluate(() => document.querySelector('#stack').scrollIntoView());
+        await page.waitForFunction(() => parseFloat(document.querySelector('.signal-trace').style.strokeDashoffset) > 0.1);
       });
     });
 
