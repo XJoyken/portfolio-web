@@ -37,6 +37,14 @@ export function contactFooter(locale: Locale, route: Route) {
     <footer id="contact" class="footer">
       <div class="wrap">
         <div class="footer-main">
+          ${route.page === 'home' ? `
+          <i class="signal-marker contact-inlet" data-signal-point aria-hidden="true"></i>
+          <svg class="contact-terminal" viewBox="0 0 172 172" aria-hidden="true" focusable="false">
+            <path class="terminal-orbit" d="M86 5 167 86 86 167 5 86Z M86 21 151 86 86 151 21 86Z"/>
+            <path class="terminal-ticks" d="M86 0v10m0 152v10M0 86h10m152 0h10 M86 40v20m0 52v20M40 86h20m52 0h20"/>
+            <path class="terminal-core" d="M86 55 117 86 86 117 55 86Z M86 69 103 86 86 103 69 86Z"/>
+          </svg>
+          <i class="contact-signal-end" data-signal-point aria-hidden="true"></i>` : ''}
           <h2>${e(ui.contact)}</h2>
           <div class="contact-links">${links}</div>
         </div>

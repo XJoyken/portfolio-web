@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { mountSignal } from './signal.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -22,61 +23,35 @@ function playEntrance() {
     }, .23);
 }
 
-function drawEducation() {
-  const list = document.querySelector('.education-list');
-  const entries = list.querySelectorAll('.education-entry');
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: list, start: 'top 91%', end: 'top 43%', scrub: .38 },
-  })
-    .fromTo(list, { '--education-line': 1 }, { '--education-line': 0, duration: .85 }, .12)
-    .fromTo(entries[0], { '--education-dot': 0, '--education-nudge': '-10px' },
-      { '--education-dot': 1, '--education-nudge': '0px', duration: .36, ease: 'power2.out' }, 0)
-    .fromTo(entries[1], { '--education-dot': 0, '--education-nudge': '-13px' },
-      { '--education-dot': 1, '--education-nudge': '0px', duration: .45, ease: 'power2.out' }, .52);
-}
-
-function openSubjects() {
-  const subjectList = document.querySelector('.subjects');
-  const items = [...subjectList.children].slice(0, 4);
-  gsap.timeline({
-    scrollTrigger: { trigger: subjectList, start: 'top 94%', end: 'top 58%', scrub: .32 },
-  })
-    .fromTo(subjectList, { '--subjects-rule': 0 }, { '--subjects-rule': 1, duration: .7, ease: 'power2.out' }, 0)
-    .fromTo(items, { '--subject-shutter': 24, y: 22 }, {
-      '--subject-shutter': 0, y: 0, ease: 'power2.out', duration: .74, stagger: .07,
-    }, .08);
-}
-
 function revealProject(card, compact) {
   const feature = card.classList.contains('featured');
   const media = card.querySelector('.project-window');
   const image = media.querySelector('img');
-  const wipe = compact ? 21 : feature ? 63 : 26;
+  const wipe = compact ? 14 : feature ? 39 : 21;
   gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: card,
       start: 'top 96%',
-      end: compact ? 'top 60%' : feature ? 'top 19%' : 'top 39%',
-      scrub: compact ? .18 : .55,
+      end: compact ? 'top 61%' : 'top 45%',
+      scrub: compact ? true : .24,
     },
   })
-    .fromTo(card, { '--project-wipe': wipe },
-      { '--project-wipe': 0, duration: 1, ease: feature && !compact ? 'power1.inOut' : 'power2.out' }, 0)
-    .fromTo(card, { '--project-shutter': compact ? 15 : 55 },
-      { '--project-shutter': 0, duration: .76, ease: 'power2.out' }, .12)
-    .fromTo(image, { scale: compact ? 1.035 : 1.14, xPercent: feature && !compact ? 4 : 0 },
+    .fromTo(card, { '--project-wipe': wipe, '--project-reveal': 0 },
+      { '--project-wipe': 0, '--project-reveal': 1, duration: 1, ease: 'power2.out' }, 0)
+    .fromTo(image, { scale: compact ? 1.015 : 1.08, xPercent: feature && !compact ? 2 : 0 },
       { scale: 1, xPercent: 0, duration: 1 }, 0);
 }
 
 export function mountEditorialMotion({ entrance }) {
   const compact = matchMedia('(max-width: 51rem), (pointer: coarse)').matches;
+  const stopSignal = mountSignal(gsap, ScrollTrigger, compact);
   const scope = gsap.context(() => {
     if (entrance && !compact && !location.hash && scrollY < 24 && performance.now() < 1150) playEntrance();
-    drawEducation();
-    openSubjects();
     for (const card of document.querySelectorAll('.project-card')) revealProject(card, compact);
   });
-  return () => scope.revert();
+  return () => {
+    stopSignal();
+    scope.revert();
+  };
 }

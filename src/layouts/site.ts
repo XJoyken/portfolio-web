@@ -49,7 +49,11 @@ export function pageParts(locale: Locale, route: Route) {
     <main id="main" tabindex="-1">
       ${route.page === 'home' ? homePage(locale) : detailBody(locale, route)}
     </main>
-    ${contactFooter(locale, route)}`;
+    ${contactFooter(locale, route)}
+    ${route.page === 'home' ? `<svg class="site-signal" data-signal hidden aria-hidden="true" focusable="false">
+      <path class="signal-base"/><path class="signal-trace" pathLength="1"/>
+      <g class="signal-head"><circle r="8"/><circle r="2.6"/></g>
+    </svg>` : ''}`;
   return { head, body };
 }
 

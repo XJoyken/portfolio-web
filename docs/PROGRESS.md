@@ -10,3 +10,5 @@
 | P6 Refactoring | DONE locally | Shared Astro layout and locked build. Corrected accessible names and WebKit disclosure activation. Trimmed obsolete prototype rendering code. |
 | P7 Review | DONE locally | Two independent motion critiques and a final touch regression are preserved in `evidence/motion-overhaul/`. Owner dispositions, teacher feedback and a human visitor test are pending. |
 | P8 Local packaging | DONE locally | Updated source and website archives, verification evidence and PDF drafts. Hosting and academic approvals remain pending. [Deployment](DEPLOYMENT.md) · [Human actions](HUMAN_ACTIONS.md) |
+
+Signal Flow refinement: implementation uses the original opening renderer and a single SVG route from Education to Contact. Native scrolling and hidden pause UI are in place. Next checkpoint: inspect the production build in motion, refine once, then record browser and regression evidence in `evidence/motion-overhaul/signal-flow/`.

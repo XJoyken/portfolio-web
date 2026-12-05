@@ -1,4 +1,5 @@
 import { mountScene } from './scene.js';
+import { mountSignal } from './signal.js';
 
 export function initMotion() {
   const opening = document.querySelector('[data-opening]');
@@ -36,7 +37,11 @@ export function initMotion() {
   function start() {
     const entrance = !hasEntered;
     hasEntered = true;
-    if (media.matches || !pageActive) return;
+    if (!pageActive) return;
+    if (media.matches) {
+      stopReveals = mountSignal();
+      return;
+    }
     const mountGeneration = generation;
 
     const startEditorial = (showEntrance) => {
