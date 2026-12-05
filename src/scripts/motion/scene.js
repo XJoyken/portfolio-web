@@ -7,7 +7,7 @@ const contextOptions = {
   powerPreference: 'low-power',
 };
 
-export function mountScene(root, preference, { onReady, onDispose, onResume } = {}) {
+export function mountScene(root, preference, { onReady, onDispose, onPauseChange } = {}) {
   const field = root.querySelector('.visual-field');
   const initialCanvas = field?.querySelector('canvas');
   const toggle = root.querySelector('[data-motion-toggle]');
@@ -26,7 +26,7 @@ export function mountScene(root, preference, { onReady, onDispose, onResume } = 
   let frame = null;
   let lastTime = null;
   let progress = 0;
-  let handoff;
+  let output;
   let elapsed = 0;
   let pointerX = 0;
   let pointerY = 0;
@@ -70,7 +70,7 @@ export function mountScene(root, preference, { onReady, onDispose, onResume } = 
   }
 
   function draw() {
-    scene.draw(progress, elapsed, pointerX, pointerY, handoff);
+    scene.draw(progress, elapsed, pointerX, pointerY, output);
     if (!painted) {
       painted = true;
       canvas.hidden = false;
@@ -94,7 +94,7 @@ export function mountScene(root, preference, { onReady, onDispose, onResume } = 
       dispose();
       return;
     }
-    if (progress < 0.97 || Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.002) schedule();
+    if (progress < 0.61 || Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.002) schedule();
   }
 
   function schedule() {
@@ -103,10 +103,11 @@ export function mountScene(root, preference, { onReady, onDispose, onResume } = 
     }
   }
 
-  function setProgress(value, measuredHandoff) {
+  function setProgress(value, outlet) {
+    const canvasActive = progress < .61 || value < .61;
     progress = value;
-    handoff = measuredHandoff;
-    schedule();
+    output = outlet;
+    if (canvasActive) schedule();
   }
 
   function stopFrames() {
@@ -170,7 +171,7 @@ export function mountScene(root, preference, { onReady, onDispose, onResume } = 
 
   toggle.addEventListener('click', () => {
     preference.paused = !preference.paused;
-    if (!preference.paused) onResume?.();
+    onPauseChange?.();
     sync();
   }, listener);
   field.addEventListener('pointermove', (event) => {

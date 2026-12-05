@@ -4,7 +4,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const svgNS = 'http://www.w3.org/2000/svg';
-const openingStart = opening => `top top+=${getComputedStyle(opening).getPropertyValue('--header').trim()}`;
+export const phase = (value, start, end) => {
+  const fraction = Math.min(1, Math.max(0, (value - start) / (end - start)));
+  return fraction * fraction * (3 - 2 * fraction);
+};
 
 function svgElement(name, attributes) {
   const element = document.createElementNS(svgNS, name);
@@ -14,138 +17,128 @@ function svgElement(name, attributes) {
 
 function createMobileSheets() {
   const svg = svgElement('svg', {
-    viewBox: '0 0 360 310', 'aria-hidden': 'true', focusable: 'false', class: 'mobile-neural',
+    viewBox: '0 0 360 270', 'aria-hidden': 'true', focusable: 'false', class: 'mobile-neural',
   });
-  const sheets = [];
-  const rows = [0, 1, 2, 3, 4];
-  const columns = [0, 1, 2, 3, 4];
-  for (let plane = 0; plane < 3; plane += 1) {
+  const sheets = [0, 1, 2].map((plane) => {
     const group = svgElement('g', {});
-    const x = 34 + plane * 103;
-    const y = 98 - plane * 16;
-    const location = (column, row) => [x + 14.5 * column, y + 26 * row - 6.6 * column];
+    const location = (column, row) => [67 + plane * 82 + 12 * column, 72 - plane * 8 + 24 * row - 5 * column];
     let lines = '';
-    for (const row of rows) {
-      for (const column of columns) {
+    for (let row = 0; row < 5; row += 1) {
+      for (let column = 0; column < 5; column += 1) {
         const at = location(column, row);
         if (row > 0) lines += `M${at}L${location(column, row - 1)}`;
         if (column > 0) lines += `M${at}L${location(column - 1, row)}`;
-        if (row > 0 && column > 0 && (row + column) % 2 === 0) {
-          lines += `M${at}L${location(column - 1, row - 1)}`;
-        }
         if ((row + column + plane) % 3 === 0) {
-          group.append(svgElement('circle', { cx: at[0], cy: at[1], r: row % 2 ? 1.8 : 2.5 }));
+          group.append(svgElement('circle', { cx: at[0], cy: at[1], r: row % 2 ? 1.5 : 2.15 }));
         }
       }
     }
-    group.prepend(svgElement('path', { d: lines, class: 'mobile-neural-mesh' }));
-    sheets.push(group);
+    group.prepend(svgElement('path', { d: lines, fill: 'none', stroke: '#7598f2', 'stroke-width': '.75' }));
     svg.append(group);
-  }
-  const signal = svgElement('path', {
-    d: 'M16 173 C43 171 65 133 94 142 S135 164 175 140 S216 103 248 114 S287 135 342 84',
-    class: 'mobile-neural-signal', pathLength: 1,
+    return group;
   });
-  svg.append(signal);
-  return { svg, sheets, signal };
+  const core = svgElement('circle', { r: 2.6, fill: '#c2d2ff', opacity: 0 });
+  svg.append(core);
+  return { svg, sheets, core };
 }
 
-function watchGeometry(refresh) {
-  let available = true;
-  document.fonts?.ready.then(() => { if (available) refresh(); });
-  return () => { available = false; };
-}
-
-function restoreOpening(opening, scope) {
-  scope.revert();
-  delete opening.dataset.openingMode;
-  opening.style.removeProperty('--opening-progress');
-}
-
-export function mountDesktopOpening(opening, render, preference) {
-  const education = opening.querySelector('#education');
-  const departure = opening.querySelector('[data-hero-departure]');
+export function mountOpening(opening, connection, { render, preference } = {}) {
+  const desktop = Boolean(render);
   const field = opening.querySelector('.visual-field');
-  const entries = [...education.querySelectorAll('.education-entry')];
-  let handoff;
-  function alignEducation(trigger) {
-    if (entries.length !== 2) return;
-    const height = field.clientHeight;
-    if (!height) return;
-    // At the handoff the sticky art may already be moving with the wrapper's end.
-    const stickyTop = Number.parseFloat(getComputedStyle(field.parentElement).top);
-    const boundary = opening.getBoundingClientRect().bottom + scrollY - trigger.end - height;
-    const fieldTop = Math.min(stickyTop, boundary);
-    const [first, second] = entries.map(entry => {
-      const dot = getComputedStyle(entry, '::before');
-      const center = Number.parseFloat(dot.top) + Number.parseFloat(dot.height) / 2;
-      return entry.getBoundingClientRect().top + scrollY - trigger.end + center;
-    });
-    handoff = { center: (fieldTop + height / 2 - (first + second) / 2) / height, span: (second - first) / height };
-  }
-  opening.dataset.openingMode = 'desktop';
+  const art = field.querySelector('img');
+  const departure = opening.querySelector('[data-hero-departure]');
+  const second = opening.querySelector('.education-entry:last-child [data-signal-point]');
+  const mobile = desktop ? null : createMobileSheets();
+  if (mobile) field.append(mobile.svg);
+  opening.dataset.openingMode = desktop ? 'desktop' : 'mobile';
+
+  const output = { x: desktop ? .38 : .5, y: desktop ? .62 : .63, blend: 0 };
+  connection.output = output;
+  connection.progress = 0;
   const state = { progress: 0 };
+  let active = true;
+
   function submit() {
-    if (preference.paused) return;
-    render(state.progress, handoff);
-    opening.style.setProperty('--opening-progress', state.progress.toFixed(4));
+    const progress = state.progress;
+    connection.progress = progress;
+    output.blend = phase(progress, .55, .61);
+    if (desktop) {
+      render(progress, output);
+    } else {
+      const activate = phase(progress, .12, .29);
+      const residual = activate * (1 - phase(progress, .39, .55));
+      const coreX = output.x * 360;
+      const coreY = output.y * 270;
+      art.style.opacity = 1 - phase(progress, .12, .36);
+      art.style.transform = `scale(${1 + activate * .058})`;
+      mobile.sheets.forEach((sheet, index) => {
+        const scale = 1 - phase(progress, .32 + index * .023, .58);
+        const offset = (index - 1) * 18 * activate * scale;
+        sheet.setAttribute('opacity', residual);
+        sheet.setAttribute('transform', `translate(${coreX * (1 - scale) + offset} ${coreY * (1 - scale)}) scale(${scale})`);
+      });
+      mobile.core.setAttribute('cx', coreX);
+      mobile.core.setAttribute('cy', coreY);
+      mobile.core.setAttribute('opacity', phase(progress, .39, .55) * (1 - output.blend));
+    }
+    opening.style.setProperty('--opening-progress', progress.toFixed(4));
+    connection.paint?.();
+  }
+
+  function syncPause() {
+    const paused = preference?.paused ?? false;
+    if (connection.paused === paused) return;
+    connection.paused = paused;
+    opening.toggleAttribute('data-opening-paused', paused);
+    ScrollTrigger.refresh();
+    if (!paused) submit();
   }
 
   const scope = gsap.context(() => {
     const timeline = gsap.timeline({
       onUpdate: submit,
       scrollTrigger: {
-        trigger: opening,
-        start: () => openingStart(opening),
-        endTrigger: education,
-        end: 'top 18%',
-        scrub: 0.65,
+        id: 'neural-opening',
+        trigger: desktop ? opening : field,
+        start: desktop ? 'top top' : 'top 70%',
+        endTrigger: second,
+        end: 'top 65%',
+        scrub: desktop ? .8 : .3,
         refreshPriority: 2,
-        invalidateOnRefresh: true,
         onRefresh(trigger) {
-          alignEducation(trigger);
+          connection.end = trigger.end;
           submit();
+        },
+        onUpdate(trigger) {
+          // Direct links and fast jumps can land well outside the opening.
+          const distance = Math.max(trigger.start - trigger.scroll(), trigger.scroll() - trigger.end);
+          if (distance > innerHeight * .35) trigger.getTween()?.progress(1);
         },
       },
     });
     timeline.to(state, { progress: 1, duration: 1, ease: 'none' }, 0);
-    if (departure) timeline.to(departure, { y: -42, duration: 0.46, ease: 'power1.inOut' }, 0.04);
-    submit();
+    if (desktop) timeline.to(departure, { y: -30, duration: .44, ease: 'sine.inOut' }, .15);
   }, opening);
-  const stopRefresh = watchGeometry(() => ScrollTrigger.refresh());
-  return {
-    submit,
-    dispose() {
-      stopRefresh();
-      restoreOpening(opening, scope);
-    },
-  };
-}
+  ScrollTrigger.refresh();
+  document.fonts?.ready.then(() => { if (active) ScrollTrigger.refresh(); });
 
-export function mountMobileOpening(opening) {
-  const field = opening.querySelector('.visual-field');
-  const firstShape = field?.querySelector('img');
-  if (!firstShape) return;
-  const { svg, sheets, signal } = createMobileSheets();
-  field.append(svg);
-  opening.dataset.openingMode = 'mobile';
-  const state = { progress: 0 };
-  const scope = gsap.context(() => {
-    const timeline = gsap.timeline({
-      onUpdate: () => opening.style.setProperty('--opening-progress', state.progress.toFixed(4)),
-      scrollTrigger: { trigger: opening, start: () => openingStart(opening), endTrigger: field, end: 'top 12%', scrub: 0.28 },
-    });
-    timeline
-      .to(state, { progress: 1, duration: 1, ease: 'none' }, 0)
-      .fromTo(svg, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.76, ease: 'power1.inOut' }, 0)
-      .to(firstShape, { opacity: 0.12, scale: 0.91, duration: 0.76, ease: 'power1.inOut' }, 0)
-      .fromTo(sheets, { x: 28, scaleX: 0.68 }, { x: 0, scaleX: 1, stagger: 0.09, duration: 0.7, ease: 'power2.out' }, 0.04)
-      .fromTo(signal, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.63, ease: 'none' }, 0.35);
-  }, opening);
-  const stopRefresh = watchGeometry(() => ScrollTrigger.refresh());
-  return () => {
-    stopRefresh();
-    restoreOpening(opening, scope);
-    svg.remove();
+  return {
+    syncPause,
+    dispose() {
+      active = false;
+      scope.revert();
+      delete opening.dataset.openingMode;
+      opening.removeAttribute('data-opening-paused');
+      opening.style.removeProperty('--opening-progress');
+      delete connection.output;
+      delete connection.end;
+      connection.paused = false;
+      if (mobile) {
+        mobile.svg.remove();
+        art.style.removeProperty('opacity');
+        art.style.removeProperty('transform');
+      }
+      ScrollTrigger.refresh();
+    },
   };
 }

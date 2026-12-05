@@ -18,7 +18,6 @@ export function homePage(locale: Locale) {
         <path data-education-rail d="M1 0v100" vector-effect="non-scaling-stroke" pathLength="1"/>
       </svg>` : ''}
       <i class="education-signal-point" data-signal-point aria-hidden="true"></i>
-      <span class="education-branch" aria-hidden="true"></span>
       <p class="education-note">${e(note)}</p><h3>${e(title)}</h3><p>${e(description)}</p>
     </li>`).join('');
   const subjects = copy.subjects.map(({ title, description }) => `
@@ -50,6 +49,8 @@ export function homePage(locale: Locale) {
 
   return `
     <div class="opening wrap" data-opening>
+    <div class="hero-region">
+    <div class="hero-stage">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy" data-hero-departure>
         <h1 id="hero-heading" data-hero-title>${e(copy.name)}</h1>
@@ -66,6 +67,8 @@ export function homePage(locale: Locale) {
           <canvas hidden aria-hidden="true"></canvas>
         </div>
         <button type="button" class="motion-toggle" data-motion-toggle data-pause="${e(ui.pauseMotion)}" data-play="${e(ui.playMotion)}" hidden>${e(ui.pauseMotion)}</button>
+    </div>
+    </div>
     </div>
     <section id="education" class="opening-education section" aria-labelledby="education-heading">
       ${ruleHeading('education', ui.education)}

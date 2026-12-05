@@ -11,7 +11,7 @@ export function initMotion() {
   const preference = { paused: false };
   const controller = new AbortController();
   const { signal } = controller;
-  let hasEntered = false;
+  const connection = {};
   let pageActive = true;
   let generation = 0;
   let stopScene;
@@ -35,8 +35,6 @@ export function initMotion() {
   }
 
   function start() {
-    const entrance = !hasEntered;
-    hasEntered = true;
     if (!pageActive) return;
     if (media.matches) {
       stopReveals = mountSignal();
@@ -44,9 +42,9 @@ export function initMotion() {
     }
     const mountGeneration = generation;
 
-    const startEditorial = (showEntrance) => {
+    const startEditorial = () => {
       import('./gsap-reveals.js').then(({ mountEditorialMotion }) => {
-        if (mountGeneration === generation) stopReveals = mountEditorialMotion({ entrance: showEntrance });
+        if (mountGeneration === generation) stopReveals = mountEditorialMotion(connection);
       }).catch(() => { /* The rendered editorial content remains visible. */ });
     };
     if (!compact.matches) {
@@ -54,11 +52,11 @@ export function initMotion() {
       stopScene = mountScene(root, preference, {
         onReady(render) {
           sceneReady = true;
-          import('./opening.js').then(({ mountDesktopOpening }) => {
+          import('./opening.js').then(({ mountOpening }) => {
             if (mountGeneration !== generation || !sceneReady) return;
-            const sceneScroll = mountDesktopOpening(opening, render, preference);
+            const sceneScroll = mountOpening(opening, connection, { render, preference });
             stopOpening = sceneScroll.dispose;
-            resumeOpening = sceneScroll.submit;
+            resumeOpening = sceneScroll.syncPause;
           }).catch(() => { /* The rendered art remains available. */ });
         },
         onDispose() {
@@ -67,17 +65,17 @@ export function initMotion() {
           stopOpening = undefined;
           resumeOpening = undefined;
         },
-        onResume() {
+        onPauseChange() {
           resumeOpening?.();
         },
       });
-      startEditorial(entrance);
+      startEditorial();
       return;
     }
     const startMobile = () => {
-      startEditorial(false);
-      import('./opening.js').then(({ mountMobileOpening }) => {
-        if (mountGeneration === generation) stopOpening = mountMobileOpening(opening);
+      startEditorial();
+      import('./opening.js').then(({ mountOpening }) => {
+        if (mountGeneration === generation) stopOpening = mountOpening(opening, connection).dispose;
       }).catch(() => { /* The rendered SVG remains available. */ });
     };
     if (window.scrollY > 32) {

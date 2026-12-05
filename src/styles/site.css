@@ -218,6 +218,9 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
 .site-signal { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
 .site-signal .signal-base { stroke: #334360; stroke-width: 1; }
 .signal-trace { stroke: #8da8ff; stroke-width: 1.35; stroke-opacity: .76; stroke-dasharray: 1; }
+.signal-bridge, .signal-wake { stroke: #8da8ff; stroke-width: 1.35; stroke-linecap: round; }
+.signal-wake { stroke: #bfd0ff; stroke-width: 1.8; }
+.site-signal :is(.signal-bridge, .signal-wake):not([d]) { display: none; }
 .signal-head { fill: #c2d2ff; }
 .signal-head circle:first-child { fill: #93afff; opacity: .15; }
 .site-signal:not([data-flowing]) :is(.signal-trace, .signal-head) { display: none; }
@@ -371,7 +374,6 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
 .repository-link:hover { color: var(--text); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-line-mask { overflow: clip; overflow-clip-margin: .04em; }
   .project-card {
     --project-cut: calc(var(--project-wipe, 0) * 1%);
     --project-bias: calc(var(--project-wipe, 0) * .72%);
