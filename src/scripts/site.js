@@ -1,3 +1,7 @@
+import { initSmoothWheel } from './smooth-wheel.js';
+
+initSmoothWheel();
+
 const mobileMenu = document.querySelector('#mobile-menu');
 mobileMenu?.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && mobileMenu.open) {
