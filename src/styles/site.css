@@ -215,3 +215,15 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
   ::view-transition-group(portfolio-project-art),
   ::view-transition-group(portfolio-project-title) { animation-duration: .55s; }
 }
+
+.repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin-block-start: .65rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.repository-link:hover { color: var(--text); }

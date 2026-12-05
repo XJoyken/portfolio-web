@@ -281,11 +281,13 @@ test('T13 preview handler normalizes direct paths, supports HEAD and rejects mal
   assert.equal((await preview('/%zz')).status, 400);
 });
 
-test('T14 supplied contacts are the only outbound links and locale privacy is present', async () => {
-  for (const { path, locale } of entries) {
+test('T14 supplied contacts and project repositories use the approved destinations', async () => {
+  for (const { path, locale, route } of entries) {
     const html = await read(path);
     const external = navPaths(html).filter((link) => /^[a-z]+:/i.test(link));
-    assert.deepEqual(external.sort(), [...approvedContactLinks].sort(), path);
+    const repositories = route.page === 'home' ? projects.map((project) => project.repository) :
+      route.page === 'project' ? [projects.find((project) => project.slug === route.slug).repository] : [];
+    assert.deepEqual(external.sort(), [...approvedContactLinks, ...repositories].sort(), path);
     assert.equal(tags(html, 'form').length, 0, path);
     assert.ok(navPaths(html).includes(href(locale, { page: 'privacy' })), path);
     includesText(await readEntry(locale, { page: 'privacy' }), content[locale].privacy);

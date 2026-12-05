@@ -1,6 +1,6 @@
 import { content, projects, stackGroups, type Locale, type StackGroup } from '../content/index.ts';
 import { href } from '../i18n/routes.ts';
-import { arrow, escape as e, techList } from './html.ts';
+import { arrow, diagonal, escape as e, techList } from './html.ts';
 
 function ruleHeading(id: string, heading: string) {
   return `<div class="section-heading"><h2 id="${id}-heading" data-reveal>${e(heading)}</h2><span aria-hidden="true"></span></div>`;
@@ -13,7 +13,7 @@ export function homePage(locale: Locale) {
     <li class="education-entry" data-reveal><p class="education-note">${e(note)}</p><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
   const subjects = copy.subjects.map(({ title, description }) => `
     <li class="subject"><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
-  const cards = projects.map(({ slug, title, stack }, index) => {
+  const cards = projects.map(({ slug, title, stack, repository }, index) => {
     const project = copy.projects[slug];
     const path = href(locale, { page: 'project', slug });
     return `<article data-project="${slug}" class="project-card ${index < 2 ? 'featured' : 'secondary'}">
@@ -25,6 +25,7 @@ export function homePage(locale: Locale) {
         <h3 data-project-title><a href="${path}" data-project-link>${e(title)} ${arrow}</a></h3>
         <p>${e(project.description)}</p>
         ${techList(stack)}
+        <a class="repository-link" href="${e(repository)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · ${e(title)}">GitHub ${diagonal}</a>
       </div>
     </article>`;
   }).join('');

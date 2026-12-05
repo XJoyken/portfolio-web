@@ -2,10 +2,10 @@ export const locales = ['en', 'ru', 'kk'] as const;
 export type Locale = (typeof locales)[number];
 
 export const projects = [
-  { slug: 'almatynest', title: 'AlmatyNest', stack: ['Python', 'LightGBM', 'FastAPI', 'Next.js'] },
-  { slug: 'nir', title: 'NPC Intent Router (NIR)', stack: ['Python', 'NLP', 'Unreal Engine'] },
-  { slug: 'university-management-system', title: 'University Management System', stack: ['Java'] },
-  { slug: 'online-chess-platform', title: 'Online Chess Platform', stack: ['Python', 'Django', 'WebSockets', 'Angular'] },
+  { slug: 'almatynest', title: 'AlmatyNest', repository: 'https://github.com/XJoyken/ML-Project', stack: ['Python', 'LightGBM', 'FastAPI', 'Next.js'] },
+  { slug: 'nir', title: 'NPC Intent Router (NIR)', repository: 'https://github.com/XJoyken/NIR', stack: ['Python', 'NLP', 'Unreal Engine'] },
+  { slug: 'university-management-system', title: 'University Management System', repository: 'https://github.com/XJoyken/OOP-Project', stack: ['Java'] },
+  { slug: 'online-chess-platform', title: 'Online Chess Platform', repository: 'https://github.com/sayenooo/chess', stack: ['Python', 'Django', 'WebSockets', 'Angular'] },
 ] as const;
 export type ProjectSlug = (typeof projects)[number]['slug'];
 

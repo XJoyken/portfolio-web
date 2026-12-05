@@ -1,6 +1,6 @@
 import { content, projects, type Locale } from '../content/index.ts';
 import { href, type Route } from '../i18n/routes.ts';
-import { arrow, escape as e, techList } from './html.ts';
+import { arrow, diagonal, escape as e, techList } from './html.ts';
 
 export function detailBody(locale: Locale, route: Exclude<Route, { page: 'home' }>) {
   const copy = content[locale];
@@ -22,7 +22,7 @@ export function detailBody(locale: Locale, route: Exclude<Route, { page: 'home' 
           <figcaption>${e(ui.conceptArt)}</figcaption>
         </figure>
         <div class="detail-content">
-          <p class="detail-description">${e(description)}</p>
+          <div><p class="detail-description">${e(description)}</p><a class="repository-link" href="${e(project.repository)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · ${e(project.title)}">GitHub ${diagonal}</a></div>
           <div data-project-stack><h2>${e(ui.projectStack)}</h2>${techList(project.stack)}</div>
         </div>
         <a class="next-project" href="${href(locale, { page: 'project', slug: next.slug })}">
