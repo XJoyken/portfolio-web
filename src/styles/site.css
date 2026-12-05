@@ -27,6 +27,9 @@ p { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { color: var(--paper); background: var(--accent); }
 html { scroll-padding-block-start: calc(var(--header) + 1rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
 .wrap { width: min(calc(100% - var(--gutter) * 2), 90rem); margin-inline: auto; }
 .skip-link {
   position: fixed; inset: .75rem auto auto .75rem; z-index: 10;
