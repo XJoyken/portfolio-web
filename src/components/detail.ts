@@ -18,7 +18,9 @@ export function detailBody(locale: Locale, route: Exclude<Route, { page: 'home' 
         </nav>
         <h1 data-project-title>${e(project.title)}</h1>
         <figure class="project-figure detail-art">
-          <img data-project-art src="/art/${project.slug}.svg" alt="${e(artAlt)}" width="800" height="480" fetchpriority="high">
+          <div class="project-window" data-project-art>
+            <img src="/art/${project.slug}.svg" alt="${e(artAlt)}" width="800" height="480" fetchpriority="high">
+          </div>
           <figcaption>${e(ui.conceptArt)}</figcaption>
         </figure>
         <div class="detail-content">

@@ -10,6 +10,7 @@ struct Block: Decodable {
 struct Draft: Decodable {
     let title: String
     let subtitle: String
+    let date: String?
     let blocks: [Block]
 }
 
@@ -116,7 +117,7 @@ for body in pages {
         context.addLine(to: CGPoint(x: pageBox.width - 56, y: 48))
         context.strokePath()
         label(context, "SOFTWARE ENGINEERING / TSIS 01", x: 56, y: 801, tint: accent)
-        label(context, "LOCAL DRAFT / 2026-12-04", x: 56, y: 32, tint: secondary)
+        label(context, "LOCAL DRAFT / " + (draft.date ?? "2026-12-04"), x: 56, y: 32, tint: secondary)
         label(context, String(format: "%02d", number), x: pageBox.width - 70, y: 32, tint: accent)
         CTFrameDraw(frame, context)
         context.endPDFPage()

@@ -7,7 +7,7 @@ const contextOptions = {
   powerPreference: 'low-power',
 };
 
-export function mountScene(root, preference) {
+export function mountScene(root, preference, { onReady, onDispose, onResume } = {}) {
   const field = root.querySelector('.visual-field');
   const initialCanvas = field?.querySelector('canvas');
   const toggle = root.querySelector('[data-motion-toggle]');
@@ -25,9 +25,11 @@ export function mountScene(root, preference) {
   let painted = false;
   let frame = null;
   let lastTime = null;
-  let angle = 0.2;
-  let sway = 0;
-  let pitch = -0.12;
+  let progress = 0;
+  let handoff;
+  let elapsed = 0;
+  let pointerX = 0;
+  let pointerY = 0;
   let targetX = 0;
   let targetY = 0;
   let size;
@@ -68,33 +70,43 @@ export function mountScene(root, preference) {
   }
 
   function draw() {
-    scene.draw(angle + sway, pitch);
+    scene.draw(progress, elapsed, pointerX, pointerY, handoff);
     if (!painted) {
       painted = true;
       canvas.hidden = false;
       toggle.hidden = false;
+      onReady?.(setProgress);
     }
   }
 
   function tick(time) {
     frame = null;
     if (signal.aborted || !visible || document.hidden || preference.paused) return;
-    const elapsed = lastTime === null ? 16 : time - lastTime;
-    if (lastTime === null || elapsed >= 14) {
-      lastTime = time;
-      const delta = Math.min(elapsed, 50);
-      const smoothing = Math.min(1, delta / 450);
-      angle = (angle + delta * 0.00013) % (Math.PI * 2);
-      sway += (targetX - sway) * smoothing;
-      pitch += (targetY - 0.12 - pitch) * smoothing;
-      try {
-        draw();
-      } catch {
-        dispose();
-        return;
-      }
+    const delta = lastTime === null ? 16 : Math.min(time - lastTime, 50);
+    lastTime = time;
+    elapsed += delta;
+    const smoothing = 1 - Math.exp(-delta / 230);
+    pointerX += (targetX - pointerX) * smoothing;
+    pointerY += (targetY - pointerY) * smoothing;
+    try {
+      draw();
+    } catch {
+      dispose();
+      return;
     }
-    frame = requestAnimationFrame(tick);
+    if (progress < 0.97 || Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.002) schedule();
+  }
+
+  function schedule() {
+    if (scene && frame === null && visible && !document.hidden && !preference.paused) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function setProgress(value, measuredHandoff) {
+    progress = value;
+    handoff = measuredHandoff;
+    schedule();
   }
 
   function stopFrames() {
@@ -121,7 +133,7 @@ export function mountScene(root, preference) {
     root.dataset.scene = preference.paused ? 'paused' : running ? 'running' : 'suspended';
     toggle.textContent = preference.paused ? toggle.dataset.play : toggle.dataset.pause;
     if (running) {
-      if (frame === null) frame = requestAnimationFrame(tick);
+      schedule();
     } else {
       stopFrames();
     }
@@ -140,6 +152,7 @@ export function mountScene(root, preference) {
     resizer.disconnect();
     stopFrames();
     root.dataset.scene = 'static';
+    onDispose?.();
     canvas.hidden = true;
     toggle.hidden = true;
     const activeScene = scene;
@@ -157,18 +170,21 @@ export function mountScene(root, preference) {
 
   toggle.addEventListener('click', () => {
     preference.paused = !preference.paused;
+    if (!preference.paused) onResume?.();
     sync();
   }, listener);
   field.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
     const rect = field.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.48;
-    targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.32;
+    targetX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    targetY = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    schedule();
   }, { signal, passive: true });
   field.addEventListener('pointerleave', () => {
     targetX = 0;
     targetY = 0;
+    schedule();
   }, listener);
   canvas.hidden = true;
   document.addEventListener('visibilitychange', sync, listener);

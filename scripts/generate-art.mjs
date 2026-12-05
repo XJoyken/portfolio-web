@@ -1,13 +1,7 @@
 import { writeFile } from 'node:fs/promises';
+import { createTopology } from '../src/scripts/motion/topology.js';
 
 const out = new URL('../public/art/', import.meta.url);
-
-function random(seed) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  };
-}
 
 function project(content) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
@@ -55,24 +49,48 @@ ${Array.from({length:64}, (_,index) => tile(index%8,Math.floor(index/8))).join('
 <path d="M305 301v-41m190 20v-41" stroke="#c1cfff" stroke-width="3"/>
 <g fill="#bdceff"><circle cx="305" cy="255" r="9"/><circle cx="495" cy="234" r="9"/></g>`);
 
-const rng = random(79221);
-const count = 182;
-const nodes = Array.from({length: count}, (_,index) => {
-  const y = 1 - 2 * (index+.5)/count;
-  const radius = Math.sqrt(1-y*y);
-  const theta = index * 2.399963 + rng()*.38;
-  const z = radius * Math.sin(theta);
-  const zoom = 1 + z*.17;
-  return [360 + radius*Math.cos(theta)*198*zoom, 318+y*196*zoom, z];
+const topology = createTopology();
+const round = value => Number(value.toFixed(2));
+// Project the shared opening cloud with the same oblique bias as the desktop scene.
+const yaw = -0.29;
+const pitch = 0.02;
+const roll = -0.04;
+const nodes = topology.nodes.map(index => {
+  const [x, y, z] = topology.cloud.slice(index * 3, index * 3 + 3);
+  const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
+  const yawDepth = z * Math.cos(yaw) - x * Math.sin(yaw);
+  const vertical = y * Math.cos(pitch) - yawDepth * Math.sin(pitch);
+  const depth = y * Math.sin(pitch) + yawDepth * Math.cos(pitch);
+  const perspective = 164 / (1 - depth / 6.4);
+  return {
+    depth,
+    x: round(360 + (horizontal * Math.cos(roll) - vertical * Math.sin(roll)) * perspective),
+    y: round(310 - (vertical * Math.cos(roll) + horizontal * Math.sin(roll)) * perspective),
+    accent: topology.accents[index],
+  };
 });
-const edgePaths = nodes.flatMap(([x,y,z], index) => nodes.slice(index+1).filter(([u,v,w]) => Math.hypot(x-u,y-v,(z-w)*160)<61).map(([u,v]) => `M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}`));
+
+const paths = ['', '', ''];
+for (const { a, b, cloud } of topology.connections) {
+  if (!cloud) continue;
+  const first = nodes[a];
+  const second = nodes[b];
+  const depth = (first.depth + second.depth) / 2;
+  const tone = depth > 0.29 ? 2 : depth > -0.22 ? 1 : 0;
+  paths[tone] += `M${first.x} ${first.y}L${second.x} ${second.y}`;
+}
+const edgeStyle = [[0.25, '#5476bb'], [0.43, '#7998e2'], [0.68, '#a6baff']];
 const neural = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" fill="none">
-<defs><radialGradient id="field"><stop stop-color="#27345a" stop-opacity=".48"/><stop offset="1" stop-color="#090b13" stop-opacity="0"/></radialGradient></defs>
-<circle cx="360" cy="316" r="300" fill="url(#field)"/>
-<g stroke="#7893da" stroke-opacity=".23"><circle cx="360" cy="318" r="257"/><circle cx="360" cy="318" r="225" stroke-dasharray="1 7"/><ellipse cx="360" cy="318" rx="294" ry="111" transform="rotate(-24 360 318)"/><ellipse cx="360" cy="318" rx="291" ry="108" transform="rotate(29 360 318)"/><path d="M54 318h612M360 46v538M108 136h48m-24-24v48m434 336h48m-24-24v48"/></g>
-<g stroke="#c2d0ff" stroke-opacity=".53"><path d="M360 52v22m0 487v22M94 318h22m488 0h22"/><circle cx="600" cy="239" r="4"/><circle cx="132" cy="403" r="4"/></g>
-<path d="${edgePaths.join(' ')}" stroke="#7797ff" stroke-opacity=".25"/>
-${nodes.sort((a,b)=>a[2]-b[2]).map(([x,y,z],index)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${index%17===0 ? 3.4 : (1.1+(z+1)*.55).toFixed(2)}" fill="${index%17===0 ? '#edf1ff' : '#91aaff'}" fill-opacity="${(.39+(z+1)*.28).toFixed(2)}"/>`).join('')}
+${paths.map((d, index) => {
+  const [opacity, color] = edgeStyle[index];
+  return `<path d="${d}" stroke="${color}" stroke-width="1.35" stroke-opacity="${opacity}"/>`;
+}).join('\n')}
+${[...nodes].sort((a, b) => a.depth - b.depth).map(({ x, y, depth, accent }) => {
+  const near = Math.min(1, Math.max(0, (depth + 1.1) / 2.2));
+  const radius = round(1.7 + near * 1.2 + accent * 3.0);
+  const opacity = round(0.48 + near * 0.35 + accent * 0.17);
+  return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${accent ? '#ccdaff' : '#91aaff'}" fill-opacity="${opacity}"/>`;
+}).join('')}
 </svg>`;
 
 for (const [name, svg] of Object.entries({ almatynest:city, nir:router, 'university-management-system':modules, 'online-chess-platform':chess, neural })) {

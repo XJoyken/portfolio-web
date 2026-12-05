@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createGraph } from '../src/scripts/motion/graph.js';
 import { mountScene } from '../src/scripts/motion/scene.js';
+import { createTopology } from '../src/scripts/motion/topology.js';
 
 test('T12 seeded neural graph uses finite positions and sparse unique links', () => {
   const count = 180;
@@ -12,6 +13,27 @@ test('T12 seeded neural graph uses finite positions and sparse unique links', ()
   assert.ok(graph.edges.length >= count && graph.edges.length < count * 3);
   assert.equal(new Set(graph.edges.map((pair) => pair.join(':'))).size, graph.edges.length);
   assert.ok(graph.edges.every(([first, second]) => first >= 0 && first < second && second < count));
+});
+
+test('T12 scroll morph has four distinct shapes with stable indexed connections', () => {
+  const topology = createTopology();
+  const { nodes, cloud, lattice, sheets, rail, anchors, connections } = topology;
+  assert.deepEqual(topology, createTopology());
+  assert.equal(nodes.length, 168);
+  for (const shape of [cloud, lattice, sheets, rail]) {
+    assert.equal(shape.length, nodes.length * 3);
+    assert.ok(shape.every(Number.isFinite));
+  }
+  const xSpan = (shape) => {
+    const x = shape.filter((_, index) => index % 3 === 0);
+    return Math.max(...x) - Math.min(...x);
+  };
+  assert.ok(xSpan(rail) < xSpan(cloud) / 4);
+  assert.notDeepEqual(lattice, sheets);
+  assert.equal(anchors.filter(Boolean).length, 2);
+  assert.ok(connections.every(({ a, b }) => a >= 0 && a < b && b < nodes.length));
+  assert.equal(new Set(connections.map(({ a, b }) => `${a}:${b}`)).size, connections.length);
+  assert.ok(connections.some(({ signal }) => signal));
 });
 
 test('T12 T13 actual scene mount keeps the static fallback on WebGL2 failure', (t) => {

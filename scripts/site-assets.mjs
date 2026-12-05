@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -8,8 +8,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 export async function writeAssets(output) {
   const assets = join(output, 'assets');
   await mkdir(assets, { recursive: true });
+  const styles = await Promise.all(['site.css', 'opening.css'].map((file) =>
+    readFile(join(root, 'src/styles', file), 'utf8')));
   await Promise.all([
-    cp(join(root, 'src/styles/site.css'), join(assets, 'site.css')),
+    writeFile(join(assets, 'site.css'), styles.join('\n')),
     build({
       absWorkingDir: root,
       entryPoints: ['src/scripts/site.js', 'src/scripts/project-transition.js'],

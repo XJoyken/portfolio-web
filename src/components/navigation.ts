@@ -19,7 +19,7 @@ export function header(locale: Locale, route: Route) {
         <nav class="desktop-nav" aria-label="${e(ui.navigation)}">${items}</nav>
         <nav class="language-nav" aria-label="${e(ui.language)}">${switcher}</nav>
         <details class="mobile-menu" id="mobile-menu">
-          <summary aria-label="${e(ui.menu)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <summary aria-label="${e(ui.menu)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary>
           <nav aria-label="${e(ui.navigation)}">${items}</nav>
         </details>
       </div>

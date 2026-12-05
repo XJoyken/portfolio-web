@@ -3,26 +3,36 @@ import { href } from '../i18n/routes.ts';
 import { arrow, diagonal, escape as e, techList } from './html.ts';
 
 function ruleHeading(id: string, heading: string) {
-  return `<div class="section-heading"><h2 id="${id}-heading" data-reveal>${e(heading)}</h2><span aria-hidden="true"></span></div>`;
+  return `<div class="section-heading"><h2 id="${id}-heading">${e(heading)}</h2><span aria-hidden="true"></span></div>`;
 }
 
 export function homePage(locale: Locale) {
   const copy = content[locale];
   const { ui } = copy;
-  const education = copy.education.map(({ title, note, description }) => `
-    <li class="education-entry" data-reveal><p class="education-note">${e(note)}</p><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
+  const education = copy.education.map(({ title, note, description }, index) => `
+    <li class="education-entry">
+      ${index === 0 ? `<svg class="education-rail" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M1 0v100" vector-effect="non-scaling-stroke" pathLength="1"/>
+        <path data-education-rail d="M1 0v100" vector-effect="non-scaling-stroke" pathLength="1"/>
+      </svg>` : ''}
+      <span class="education-branch" aria-hidden="true"></span>
+      <p class="education-note">${e(note)}</p><h3>${e(title)}</h3><p>${e(description)}</p>
+    </li>`).join('');
   const subjects = copy.subjects.map(({ title, description }) => `
     <li class="subject"><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('');
   const cards = projects.map(({ slug, title, stack, repository }, index) => {
     const project = copy.projects[slug];
     const path = href(locale, { page: 'project', slug });
     return `<article data-project="${slug}" class="project-card ${index < 2 ? 'featured' : 'secondary'}">
-      <figure class="project-figure" data-reveal>
-        <img data-project-art src="/art/${slug}.svg" alt="${e(project.artAlt)}" width="800" height="480" loading="lazy" decoding="async">
+      <figure class="project-figure">
+        <div class="project-window" data-project-art>
+          <img src="/art/${slug}.svg" alt="${e(project.artAlt)}" width="800" height="480" loading="lazy" decoding="async">
+        </div>
         <figcaption>${e(ui.conceptArt)}</figcaption>
       </figure>
       <div class="project-copy">
-        <h3 data-project-title><a href="${path}" data-project-link>${e(title)} ${arrow}</a></h3>
+        <span class="project-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <h3 data-project-title><a href="${path}" data-project-link><span data-project-label>${e(title)}</span> ${arrow}</a></h3>
         <p>${e(project.description)}</p>
         ${techList(stack)}
         <a class="repository-link" href="${e(repository)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · ${e(title)}">GitHub ${diagonal}</a>
@@ -33,8 +43,9 @@ export function homePage(locale: Locale) {
     `<div class="stack-group"><h3>${e(ui.stackGroups[group])}</h3>${techList(tags)}</div>`).join('');
 
   return `
-    <section class="hero wrap" aria-labelledby="hero-heading">
-      <div class="hero-copy">
+    <div class="opening wrap" data-opening>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy" data-hero-departure>
         <h1 id="hero-heading" data-hero-title>${e(copy.name)}</h1>
         <p class="intro" data-hero-intro>${e(copy.intro)}</p>
         <div class="hero-actions">
@@ -42,18 +53,19 @@ export function homePage(locale: Locale) {
           <a class="quiet-link" href="#contact">${e(ui.contact)}</a>
         </div>
       </div>
-      <div class="hero-visual" data-neural>
+    </section>
+    <div class="hero-visual" data-neural>
         <div class="visual-field">
           <img src="/art/neural.svg" width="720" height="620" alt="" fetchpriority="high" decoding="async">
           <canvas hidden aria-hidden="true"></canvas>
         </div>
         <button type="button" class="motion-toggle" data-motion-toggle data-pause="${e(ui.pauseMotion)}" data-play="${e(ui.playMotion)}" hidden>${e(ui.pauseMotion)}</button>
-      </div>
-    </section>
-    <section id="education" class="wrap section" aria-labelledby="education-heading">
+    </div>
+    <section id="education" class="opening-education section" aria-labelledby="education-heading">
       ${ruleHeading('education', ui.education)}
       <ol class="education-list" role="list">${education}</ol>
     </section>
+    </div>
     <section id="subjects" class="wrap section" aria-labelledby="subjects-heading">
       ${ruleHeading('subjects', ui.subjects)}
       <ul class="subjects" role="list">${subjects}</ul>

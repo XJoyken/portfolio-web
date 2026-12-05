@@ -19,11 +19,11 @@ Text on canvas has 17.18:1 contrast. Secondary on canvas has 7.23:1 and accent o
 
 ## Layout and reading order
 
-- Build on a 12-column desktop grid with a content width around 1440px, 64–96px outer gutters and 104–144px between major sections. The half-width hero copy balances a dedicated illustration pane. The artwork can extend visually with its own edges while text stays aligned with the masthead and section headings.
+- Build around a content width of up to 1440px with viewport-relative outer gutters. Set the large name against an illustration pane that extends past its column. Keep the visual field beside the introduction and Education while both sections follow ordinary document flow.
 - Near tablet widths, use roughly 32px gutters and let the header and project rows wrap before titles or controls compress. At mobile widths use 20–24px gutters and 64–88px section spacing. Stack project summaries, controls and illustrations in reading order. Keep actual content usable at 320 CSS pixels and at a 200% zoom test.
 - Use a locally hosted, licensed, verified Cyrillic-compatible sans when available or a system sans. Display type starts around 36–52px on mobile and can grow with the desktop viewport. Body copy uses 16–18px with comfortable line height. Limit long body lines to about 65 characters, permit long words to wrap, and let localized headings decide their line breaks.
 - Keep introductory links clear, section titles consistent, and typical touch targets at least 44px. Verify the focus declaration on both canvas and surface. Place the language selector where it remains discoverable in the mobile masthead. Give every visible control an understandable label in the current language.
-- Use the education line as a visual reading guide, a text-first subject grid, two editorial featured project rows, and a quieter two-up secondary pair. Group technologies in a definition list or comparable semantic structure with no proficiency scale.
+- Use the two education markers as the final alignment for the network. Give Subjects one coordinated opening. Compose the two featured projects around dominant opposite-side images and indexed copy columns, followed by a quieter secondary pair. The detail template brings the wide cover close to the title and preserves the illustration caption. Group technologies in a definition list or comparable semantic structure with no proficiency scale.
 - Compact paired text sections cover participation and hobbies. The future section gives the supplied career direction its own space, followed by the three supplied contact links and the privacy route. Avoid extra badges, personal metadata and filler copy.
 
 ## Artwork and visual QA

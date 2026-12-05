@@ -47,3 +47,12 @@ These results cover the local Astro candidate. The hosting and independent parti
 | T19 | Manual test by independent participant | NOT RUN · participant required |
 | T20 | Type/parity, pinned lock, audit, source and archive integrity | PASS · strict TypeScript, npm audit, clean build and archive comparison |
 | T21 | Approved participation, hobbies and future direction | PASS · all locales |
+
+## Motion overhaul evidence
+
+| Acceptance | Production result | Private evidence |
+| --- | --- | --- |
+| AC-03, AC-04, AC-05, AC-09, AC-13, AC-14 | The scope remains 21 HTML documents and all four project detail paths per locale. Keyboard disclosure, 320–1920 px overflow, scoped accessibility and same-origin assets passed. | `evidence/motion-overhaul/after/final/browser.log` and `matrix/` |
+| AC-06, AC-08, AC-12, AC-15, AC-18 | The scene morphs and reverses. Pause, compact SVG, reduced motion, and graphics/JS fallback retain readable content. Project routing uses native snapshots or the entry wipe. | `evidence/motion-overhaul/after/cycle-2/`, `after/final/routes.json`, and `performance.json` |
+| AC-16 | Type check, static build, archive comparison and clean source rebuild are recorded for the overhaul. | `evidence/motion-overhaul/after/final/` and `submission/SHA256SUMS.txt` |
+| AC-17, AC-19 | Public URL and human visitor checks are pending. Two independent AI critiques are local evidence, alongside still-pending owner approval and teacher feedback. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |

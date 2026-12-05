@@ -1,8 +1,12 @@
 ---
 name: portfolio-motion
-description: Work on portfolio motion, projected neural scene, fallback, and cleanup.
+description: Implement or maintain portfolio motion, deterministic network morphing, scroll choreography, fallbacks and graphics lifecycle.
 ---
 
-Use the canonical `docs/MASTER_BRIEF.md` and `docs/MOTION_DESIGN.md` from the project root.
+Use `docs/MASTER_BRIEF.md`, `CODEX_MOTION_OVERHAUL.md` and `docs/MOTION_DESIGN.md`.
 
-Verify static fallback first. Check reduced motion before initialization, then exercise pause, menu and visibility, and verify canceled frames and retained content.
+Start with visible server-rendered content and the procedural SVG. Check reduced motion before importing animation modules. Keep desktop morph states deterministic, use stable particle identifiers and upload fixed coordinate buffers once. Use sparse reusable line geometry and a shared reversible ScrollTrigger timeline. Keep interpolation and pointer damping independent. Reserve layout reads for initialization, refresh, resize and pointer events.
+
+Mount one renderer only when the graphic intersects the viewport. Stop draw requests on manual pause, page hide and offscreen. Release observers, tweens, geometry, materials and context when disposals occur. An unavailable or lost WebGL context must restore the local SVG and remove the desktop sticky treatment. Confirm a restored document mounts at most one scene and keeps the intended pause state. Keep the compact scroll effect free of WebGL imports.
+
+Test forward and reverse geometry, pointer leave, pause and resume, resize, visibility, navigation and reduced motion on the production preview. Use the visual-review skill for critique and evidence.

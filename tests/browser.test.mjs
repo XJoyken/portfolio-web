@@ -141,6 +141,16 @@ for (const engine of engines) {
         assert.equal(page.url(), origin + href('kk', projectRoute));
         await page.locator('a[data-locale][hreflang="ru"]').click();
         assert.equal(page.url(), origin + href('ru', projectRoute));
+        await page.goto(origin + '/');
+        await page.locator('#subjects').evaluate((section) => section.scrollIntoView());
+        // Locator clicks scroll the sticky header's source position in some engines.
+        // Use the onscreen coordinates so this exercises the visitor's reading position.
+        const readingLocale = await page.locator('a[data-locale][hreflang="ru"]').boundingBox();
+        await Promise.all([
+          page.waitForURL(origin + '/ru/#subjects'),
+          page.mouse.click(readingLocale.x + readingLocale.width / 2, readingLocale.y + readingLocale.height / 2),
+        ]);
+        assert.equal(page.url(), origin + '/ru/#subjects');
       });
     });
 
@@ -243,6 +253,18 @@ for (const engine of engines) {
         const button = page.locator('[data-motion-toggle]');
         await button.waitFor({ state: 'visible' });
         await page.waitForFunction(() => window.__qaGraphics.draws > 0);
+        const opening = page.locator('[data-opening][data-opening-mode="desktop"]');
+        await opening.waitFor({ state: 'attached' });
+        await page.evaluate(() => scrollTo(0, Math.round(innerHeight * .45)));
+        await page.waitForFunction(() => {
+          const progress = Number(document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress'));
+          return progress > .25 && progress < .9;
+        });
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.waitForFunction(() => {
+          const value = document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress');
+          return value && Number(value) < .012;
+        });
         if (screenshotDir && engine === 'chromium') {
           await page.screenshot({ path: join(screenshotDir, 'kk-hero-webgl2-1440.png'), animations: 'disabled' });
         }

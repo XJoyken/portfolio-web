@@ -1,19 +1,21 @@
 import { mountScene } from './scene.js';
 
 export function initMotion() {
-  const root = document.querySelector('[data-neural]');
+  const opening = document.querySelector('[data-opening]');
+  const root = opening?.querySelector('[data-neural]');
   if (!root) return;
 
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = window.matchMedia('(max-width: 640px), (pointer: coarse)');
+  const compact = window.matchMedia('(max-width: 760px), (pointer: coarse)');
   const preference = { paused: false };
   const controller = new AbortController();
   const { signal } = controller;
-  const revealed = new WeakSet();
   let hasEntered = false;
   let pageActive = true;
   let generation = 0;
   let stopScene;
+  let stopOpening;
+  let resumeOpening;
   let stopReveals;
   let stopDeferred;
 
@@ -21,10 +23,13 @@ export function initMotion() {
     generation += 1;
     stopDeferred?.();
     stopScene?.();
+    stopOpening?.();
     stopReveals?.();
     stopDeferred = undefined;
     stopScene = undefined;
     stopReveals = undefined;
+    stopOpening = undefined;
+    resumeOpening = undefined;
     root.dataset.scene = 'static';
   }
 
@@ -36,16 +41,42 @@ export function initMotion() {
 
     const startEditorial = (showEntrance) => {
       import('./gsap-reveals.js').then(({ mountEditorialMotion }) => {
-        if (mountGeneration === generation) stopReveals = mountEditorialMotion({ entrance: showEntrance, revealed });
+        if (mountGeneration === generation) stopReveals = mountEditorialMotion({ entrance: showEntrance });
       }).catch(() => { /* The rendered editorial content remains visible. */ });
     };
     if (!compact.matches) {
-      stopScene = mountScene(root, preference);
+      let sceneReady = false;
+      stopScene = mountScene(root, preference, {
+        onReady(render) {
+          sceneReady = true;
+          import('./opening.js').then(({ mountDesktopOpening }) => {
+            if (mountGeneration !== generation || !sceneReady) return;
+            const sceneScroll = mountDesktopOpening(opening, render, preference);
+            stopOpening = sceneScroll.dispose;
+            resumeOpening = sceneScroll.submit;
+          }).catch(() => { /* The rendered art remains available. */ });
+        },
+        onDispose() {
+          sceneReady = false;
+          stopOpening?.();
+          stopOpening = undefined;
+          resumeOpening = undefined;
+        },
+        onResume() {
+          resumeOpening?.();
+        },
+      });
       startEditorial(entrance);
       return;
     }
-    if (window.scrollY > 32) {
+    const startMobile = () => {
       startEditorial(false);
+      import('./opening.js').then(({ mountMobileOpening }) => {
+        if (mountGeneration === generation) stopOpening = mountMobileOpening(opening);
+      }).catch(() => { /* The rendered SVG remains available. */ });
+    };
+    if (window.scrollY > 32) {
+      startMobile();
       return;
     }
 
@@ -53,7 +84,7 @@ export function initMotion() {
     stopDeferred = () => deferred.abort();
     const onNearContent = () => {
       deferred.abort();
-      startEditorial(false);
+      startMobile();
     };
     window.addEventListener('scroll', () => {
       if (window.scrollY > 32) onNearContent();

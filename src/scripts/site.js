@@ -28,6 +28,7 @@ mobileMenu?.querySelectorAll('nav a').forEach((link) => {
 
 if (document.documentElement.dataset.page === 'home') {
   const languageLinks = [...document.querySelectorAll('[data-locale]')];
+  let anchorChangedAt = -Infinity;
   const syncAnchors = () => {
     const hash = window.location.hash;
     const target = document.getElementById(hash.slice(1));
@@ -35,7 +36,34 @@ if (document.documentElement.dataset.page === 'home') {
     for (const link of languageLinks) link.hash = safeHash;
   };
   syncAnchors();
-  window.addEventListener('hashchange', syncAnchors);
+  window.addEventListener('hashchange', () => {
+    anchorChangedAt = performance.now();
+    syncAnchors();
+  });
+  const sections = [...document.querySelectorAll('main section[id], #contact')];
+  for (const link of languageLinks) {
+    link.addEventListener('click', () => {
+      if (link.hasAttribute('aria-current')) return;
+      const headerBottom = document.querySelector('.masthead').getBoundingClientRect().bottom;
+      const anchor = sections.find((section) => `#${section.id}` === link.hash)?.getBoundingClientRect();
+      if (anchor && (performance.now() - anchorChangedAt < 400 ||
+        (anchor.top < headerBottom + innerHeight * .4 && anchor.bottom > headerBottom + 8))) return;
+      const readingLine = headerBottom + (innerHeight - headerBottom) * .29;
+      const reading = sections.findLast((section) => section.getBoundingClientRect().top <= readingLine);
+      // In a long, manually scrolled page the old hash may refer to an earlier section.
+      link.hash = reading?.id ?? (window.scrollY < 32 ? '' : link.hash);
+    });
+  }
+  for (const link of document.querySelectorAll('[data-project-link]')) {
+    link.addEventListener('click', (event) => {
+      if (!('onpagereveal' in window) || !window.navigation || location.hash !== '#projects' ||
+        event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // Some engines reapply the hash on Back instead of restoring the position within it.
+      history.replaceState({ ...history.state, projectOverviewScroll: window.scrollY }, '');
+      history.scrollRestoration = 'manual';
+    });
+  }
 }
 
 if (document.documentElement.dataset.page === 'home') {
