@@ -20,7 +20,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PASS locally · safe copy and allowed links, no external requests or browser storage |
 | AC-15 | NFR-06 | T12, T17 | PASS in lab · performance threshold, LCP and CLS plus offscreen draw checks |
 | AC-16 | NFR-05, NFR-07 | T16, T20 | PASS locally · pinned Astro build, strict TypeScript and current dependency audit; current candidate archive verified separately |
-| AC-17 | NFR-05, NFR-08 | T18, T20 | NOT RUN · hosting and HTTPS required |
+| AC-17 | NFR-05, NFR-08 | T18, T20 | PASS for focused production scope · HTTPS, HTTP 301, direct routes and custom 404 verified; actual hosting configuration backup remains pending |
 | AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
 | AC-19 | NFR-02 | T19 | PASS as owner-reported independent test · Alexandr, Windows/Firefox and mobile access; mobile device/browser and test time unrecorded |
 
@@ -43,7 +43,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | T15 | Chromium, Firefox and WebKit | PASS · locked Playwright engines |
 | T16 | Built assets, console, network and storage | PASS · no missing assets, errors, remote requests or site storage |
 | T17 | Lighthouse mobile lab and offscreen frame scheduling | PASS · three mobile lab runs and actual offscreen draw counters |
-| T18 | Hosted HTTPS, redirects and smoke tests | NOT RUN · hosting required |
+| T18 | Hosted HTTPS, redirects and smoke tests | PASS for focused scope · HTTP 301, EN/RU/KK routes, representative projects and custom 404 status 404; RU/KK missing routes show the English error page |
 | T19 | Manual test by independent participant | PASS as owner-reported independent test · see `evidence/manual-testing/alexandr-owner-report.md` |
 | T20 | Type/parity, pinned lock, audit, source and archive integrity | PASS · strict TypeScript, npm audit, clean build and archive comparison |
 | T21 | Approved participation, hobbies and future direction | PASS · all locales |
@@ -75,4 +75,8 @@ The owner reports an InfinityFree upload on 2026-12-06. Browser-tested public or
 
 ## Owner-reported manual test
 
-T19 / AC-19: Alexandr reported PASS for desktop access, homepage, all three languages, project details, motion control, navigation, mobile access, readability and defect reporting. Original feedback: “Ничего такого не было замечено”. Windows/Firefox was specified for desktop; mobile device/browser and test timestamp were not provided. See `evidence/manual-testing/alexandr-owner-report.md`. T18 remains partial until the hosting configuration is uploaded and verified.
+T19 / AC-19: Alexandr reported PASS for desktop access, homepage, all three languages, project details, motion control, navigation, mobile access, readability and defect reporting. Original feedback: “Ничего такого не было замечено”. Windows/Firefox was specified for desktop; mobile device/browser and test timestamp were not provided. See `evidence/manual-testing/alexandr-owner-report.md`. The owner subsequently uploaded a hosting configuration and the focused retest is recorded below.
+
+## Hosting configuration retest — 6 December 2026
+
+T18 / AC-17: the owner confirmed the configuration upload. In a fresh Chromium browser, HTTP home reached the HTTPS site after the provider challenge and a 301 redirect; an HTTP NIR URL returned 301 to HTTPS with its path and query intact. EN/RU/KK home pages and three representative localized projects returned 200. Missing paths at root, /ru/ and /kk/ returned the website's own English error page with status 404 at the original URL. No redirect loop or page-level JS error occurred in these checks. See `evidence/launch/hosting-retest/results.json`. RU and KK errors currently use the English 404. The exact deployed .htaccess contents remain unverified and require a backup copy from the hosting account; the local proposal specified 302, but production returned 301.

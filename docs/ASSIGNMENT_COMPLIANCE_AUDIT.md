@@ -71,3 +71,7 @@ See `evidence/launch/STATUS.md` for the owner-reported deployment, evidence-matc
 ## Owner-reported user test update
 
 T6 independent user testing and the participant component of T8 now have owner-reported production evidence from Alexandr on Windows/Firefox, plus reported mobile access. Specific mobile device/browser and test time were not supplied. The exact tasks and feedback are preserved in `evidence/manual-testing/alexandr-owner-report.md`. Formal instructor approvals remain absent. HTTP redirection and custom 404 still await configuration upload and a genuine retest.
+
+## Hosting retest after owner upload
+
+The owner confirmed the hosting configuration was uploaded. A focused browser retest observed the actual 301 HTTPS redirect, 200 for EN/RU/KK home and representative project routes, and the website's English 404 with HTTP 404 for missing paths at all three prefixes. No redirect loop or page-level JavaScript errors were observed. The result is in `evidence/launch/hosting-retest/results.json`. The root 404 is English for RU and KK paths. The actual remote .htaccess has not been retrieved: the earlier local 302 proposal must not be treated as the exact deployed 301 configuration. Instructor supervision records and owner review decisions remain unresolved.

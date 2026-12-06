@@ -1,6 +1,6 @@
 # InfinityFree release runbook
 
-Status: local release preparation. The public subdomain, upload, HTTPS and smoke results are pending. The [human actions](HUMAN_ACTIONS.md) cover publication and submission.
+Status: hosted at https://xjoyken.xo.je/ and retested after the owner uploaded hosting configuration. The historical release instructions and observations below are followed by the latest retest. The [human actions](HUMAN_ACTIONS.md) cover remaining evidence and submission.
 
 ## Prepare the exact static release
 
@@ -63,3 +63,7 @@ Keep a dated copy of the previous verified `htdocs` tree, including its site-lev
 ## Current hosted observation — 6 December 2026
 
 The owner reports deployment at https://xjoyken.xo.je/ on 2026-12-06. A real Chromium session passed the provider challenge and compared served files to `5dc72cf`; details and limitations are in `evidence/launch/STATUS.md`. HTTP returned the site without redirecting, and unknown localized URLs led to InfinityFree's English 404. To correct these, inspect and back up the existing `htdocs/.htaccess`, then apply the HTTPS and optional 404 instructions above while preserving provider rules. Verify both redirect and error status in a fresh browser. No hosting configuration was changed by this audit.
+
+## Hosting retest after owner upload — 6 December 2026
+
+The owner confirmed upload of the hosting configuration. A subsequent browser test observed 301 redirection to HTTPS, preserved a project path and query, and received 200 for the three locale homes and three representative project routes. Missing URLs in all three prefixes returned the website's own English 404 with status 404. See `evidence/launch/hosting-retest/results.json`. The earlier local proposal uses 302 and has not been proven identical to the remote file; download and preserve the actual `htdocs/.htaccess` for reproducible release records.
