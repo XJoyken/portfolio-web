@@ -142,7 +142,8 @@ tbody tr:nth-child(even){background:#f4f6f9}
 .exchange{break-after:avoid;page-break-after:avoid}
 `;
 
-const cover = `<div class="cover"><div><div class="institution">KAZAKHSTAN-BRITISH TECHNICAL UNIVERSITY</div><div class="program">Software Engineering</div></div><div><p class="subtitle">TSIS 01</p><p class="project">AI Workflow and<br>Engineering Evidence</p><p class="subtitle">Personal Portfolio Website</p></div><div class="student">Daniel Abdurakhmanov<br>Information Systems, Year 3<br><br>Platform: OpenAI Codex (gpt sol 6.2 high · terra 6.1 high)<br>Final Audit: Antigravity<br><br>Almaty, 2026<br>6 December 2026</div></div>`;
+const studentIdLine = process.env.STUDENT_ID ? `Student ID: ${esc(process.env.STUDENT_ID)}<br>` : '';
+const cover = `<div class="cover"><div><div class="institution">KAZAKHSTAN-BRITISH TECHNICAL UNIVERSITY</div><div class="program">Software Engineering</div></div><div><p class="subtitle">TSIS 01</p><p class="project">AI Workflow and<br>Engineering Evidence</p><p class="subtitle">Personal Portfolio Website</p></div><div class="student">Daniyel Abdurakhmanov<br>${studentIdLine}Information Systems, Year 3<br><br>Platform: OpenAI Codex (gpt sol 6.2 high · terra 6.1 high)<br>Final Audit: Antigravity<br><br>Almaty, 2026<br>6 December 2026</div></div>`;
 
 const titles = [
   'AI workflow platform, models and AI-use record',

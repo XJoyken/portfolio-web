@@ -4,7 +4,7 @@ Appendix A of [the master brief](MASTER_BRIEF.md) supplies all personal facts. [
 
 | Review item | Draft decision | Status |
 | --- | --- | --- |
-| English name | `Daniel Abdurakhmanov` is the spelling proposed by Appendix A. | Owner confirmed |
+| English name | `Daniel Abdurakhmanov` is intentionally used on the public portfolio per Appendix A and owner preference (official university document spelling: `Daniyel Abdurakhmanov`). | Owner confirmed |
 | Kazakh name | `Даниел Абдурахманов` uses the supplied Cyrillic spelling, which the owner confirmed. | Owner confirmed |
 | Education names | EN uses `Shokan Ualikhanov Gymnasium No. 2 (Konaev)` and KK uses `Шоқан Уәлиханов атындағы №2 гимназия (Қонаев қаласы)`. The owner confirmed the school spelling and complete translations. | Owner confirmed |
 | Terms and claims | Course names read naturally in each locale. Project names and technology names remain shared. The NIR latency wording is the supplied description. Participation verbs preserve the competition claim. | Owner confirmed |

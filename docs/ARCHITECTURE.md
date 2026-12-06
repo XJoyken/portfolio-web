@@ -1,6 +1,6 @@
 # Portfolio architecture
 
-The [master brief](MASTER_BRIEF.md) defines the route contract and the data allowed in a public build. `npm run build` uses Astro to produce directory-index HTML using one escaped TypeScript view layer. Each locale has a complete page tree, and ordinary anchors work with client scripts disabled when the static files are served directly. On InfinityFree, the separate provider browser challenge may require JavaScript before the HTML is served. Node, npm, Playwright and the source repository remain development tools. [Hosted behavior](DEPLOYMENT.md#hosted-smoke-test-and-evidence)
+The [master brief](MASTER_BRIEF.md) defines the route contract and the data allowed in a public build. `npm run build` uses Astro to produce directory-index HTML using one escaped TypeScript view layer. Each locale has a complete page tree, and ordinary anchors work with client scripts disabled when the static files are served directly. On InfinityFree, the separate provider browser challenge may require JavaScript before the HTML is served. Node, npm, Playwright and the source repository remain development tools (see `docs/DEPLOYMENT.md` for hosted behavior).
 
 ## Build and route boundaries
 
@@ -19,7 +19,7 @@ The [sitemap](diagrams/sitemap.mmd) expands to 18 main routes: six per locale. F
 
 ## Navigation and localization
 
-The route descriptor drives each visible language link, so switching from a project or privacy page retains its page kind and project ID. On the homepage, the switcher updates the destination fragment to the current section when activated. Language links stay valid without that enhancement. Use stable locale-independent section IDs and EN, RU and KK labels, with `kk` as the document and link language code. [Navigation sequence](diagrams/navigation-sequence.mmd)
+The route descriptor drives each visible language link, so switching from a project or privacy page retains its page kind and project ID. On the homepage, the switcher updates the destination fragment to the current section when activated. Language links stay valid without that enhancement. Use stable locale-independent section IDs and EN, RU and KK labels, with `kk` as the document and link language code (see Figure 2 for the navigation sequence).
 
 Global section links point to the same locale homepage and section when opened from a detail or privacy page. Each project offers a link back to the localized project collection and a forward link to the next project. The view-transition path records the current position in the browser's existing history entry when leaving an anchored project overview. Back restores that position before the incoming snapshot and after the browser finishes its fragment handling.
 

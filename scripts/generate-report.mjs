@@ -124,7 +124,8 @@ img{max-width:100%;height:auto;break-inside:avoid;border:0.5pt solid #d4dce6}
 .release-box{background:#f4f6f9;border-left:3pt solid #2c568c;padding:8pt 10pt;margin:8pt 0 12pt;overflow-wrap:anywhere}
 `;
 
-const cover = `<div class="cover"><div><div class="institution">KAZAKHSTAN-BRITISH TECHNICAL UNIVERSITY</div><div class="program">Software Engineering</div></div><div><p class="subtitle">TSIS 01</p><p class="project">Personal Portfolio Website</p><p class="subtitle">Software Engineering Project Report</p></div><div class="student">Daniel Abdurakhmanov<br>Information Systems, Year 3<br><br>Public URL: https://xjoyken.xo.je/<br>Repository: https://github.com/XJoyken/portfolio-web<br><br>Almaty, 2026<br>6 December 2026</div></div>`;
+const studentIdLine = process.env.STUDENT_ID ? `Student ID: ${esc(process.env.STUDENT_ID)}<br>` : '';
+const cover = `<div class="cover"><div><div class="institution">KAZAKHSTAN-BRITISH TECHNICAL UNIVERSITY</div><div class="program">Software Engineering</div></div><div><p class="subtitle">TSIS 01</p><p class="project">Personal Portfolio Website</p><p class="subtitle">Software Engineering Project Report</p></div><div class="student">Daniyel Abdurakhmanov<br>${studentIdLine}Information Systems, Year 3<br><br>Public URL: https://xjoyken.xo.je/<br>Repository: https://github.com/XJoyken/portfolio-web<br><br>Almaty, 2026<br>6 December 2026</div></div>`;
 
 const contents = [
   ['T1', 'T1 · Requirements, stories and backlog'],
