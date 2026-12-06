@@ -1,6 +1,6 @@
 # Content and asset inventory
 
-[Appendix A](MASTER_BRIEF.md#appendix-a--approved-source-content-russian-verbatim-in-substance) supplies the approved facts. The EN and KK headings below are proposed inventory labels. The typed website dictionaries hold the full prose and UI translations. Owner verification remains pending for English and Kazakh wording and name spelling.
+[Appendix A](MASTER_BRIEF.md#appendix-a--approved-source-content-russian-verbatim-in-substance) supplies the approved facts. The headings below are inventory labels; typed website dictionaries hold the full prose and interface translations. The owner confirmed all three language versions, name spellings, school name, facts, descriptions and project links; see `docs/OWNER_CONFIRMATIONS.md`.
 
 | ID | EN | RU | KK | Placement and parity |
 | --- | --- | --- | --- | --- |
@@ -18,8 +18,8 @@
 
 | Item | Source and rights | Classification |
 | --- | --- | --- |
-| Personal text and contact channels | Portfolio owner via Appendix A, supplied for this site and pending release approval. | Public after approval |
-| Translated prose and UI | Original wording based on C01–C11. Name, English and Kazakh text subject to owner review. | Public after approval |
+| Personal text and contact channels | Portfolio owner via Appendix A; publication approved and deployed. | Public |
+| Translated prose and UI | Original wording based on C01–C11; all three language versions and name spellings confirmed by the owner. | Public |
 | Neural artwork and fallback | Project-authored decorative visual code. Review actual third-party notices if packaged. | Public |
 | City, branching network, modular blocks and chess artwork | Project-authored decorative concepts. No asset or performance claims. | Public |
 | Typography | System fonts or locally bundled glyph-capable typeface. Record actual typeface license if files are distributed. | Public font files only if used |

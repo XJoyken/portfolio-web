@@ -1,6 +1,6 @@
 # Prioritized backlog
 
-P0 enables the first usable checkpoint. P1 enables the polished release candidate. P2 depends on human or hosting activity. Consult [progress](PROGRESS.md) for execution status.
+This historical prioritization separates the first usable site (P0), release refinement (P1), and owner/hosting activities (P2). The baseline was implemented, reviewed and deployed. Owner content confirmation, independent user testing, review dispositions and hosted checks are documented below; instructor supervision and final submission remain distinct from those completed activities.
 
 | ID | Priority | Iteration | Deliverable | Acceptance |
 | --- | --- | --- | --- | --- |
@@ -17,4 +17,4 @@ P0 enables the first usable checkpoint. P1 enables the polished release candidat
 | BL-11 | P2 | Owner | Verify translations and names, obtain teacher and visitor feedback, and decide actual reviewer findings. | AC-19, T7 owner decisions, checkpoint records |
 | BL-12 | P2 | Owner/host | Approve publication, deploy, run public HTTPS smoke tests, complete reflection and submit. | AC-17, T8 artifacts |
 
-For each requirements, design, prototype, quality and launch checkpoint, record date, phase, artifact/version, reviewer role, actual feedback, resulting change and retest. Retain local engineering and teacher supervision status separately. The planned I2 improvements carry no implied supervision attribution.
+Five development milestones and their actual artifacts, dates, decisions and checks are recorded in [Development Milestones and Review Records](DEVELOPMENT_MILESTONES.md). They are student-led engineering milestones; formal instructor approval is not claimed. The owner confirmed the content, approved the release, reported Alexandr’s independent test, and recorded dispositions for the reviewer findings. Submission and the corrected-recommendation criterion remain open.

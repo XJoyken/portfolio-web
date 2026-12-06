@@ -1,6 +1,6 @@
 # ADR 001 · Static output
 
-Status: accepted and verified for local implementation. Public deployment remains an owner action.
+Status: accepted and verified locally; the owner subsequently deployed the static output to InfinityFree on 2026-12-06. See `docs/DEPLOYMENT.md` for hosted evidence and the two release revisions.
 
 The assignment calls for ordinary static hosting on an InfinityFree subdomain and direct project URLs. Astro now builds static directory indexes from one escaped TypeScript view layer. The project preserves an earlier dependency-free Node prototype from the period when registry DNS was unavailable. Once access returned, Astro used the same route descriptors and page parts, and the restored build produced 21 HTML documents in `dist/`.
 

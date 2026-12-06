@@ -18,7 +18,7 @@ These results cover the local Astro candidate and the focused hosted and owner-r
 | AC-12 | FR-10, NFR-02 | T07, T08, T10, T13 | PASS · anchors, focus restoration and no-JS links in all three engines |
 | AC-13 | NFR-03 | T10, T11 | PASS for measured scope · visible skip focus, sampled contrast and zero serious or critical axe violations |
 | AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PASS locally · safe copy and allowed links, no external requests or browser storage |
-| AC-15 | NFR-06 | T12, T17 | PASS in lab · performance threshold, LCP and CLS plus offscreen draw checks |
+| AC-15 | NFR-06 | T12, T17 | PARTIAL for final release · earlier local lab met performance, LCP and CLS targets and checked offscreen drawing, but predates Lenis; final-release performance compliance is not established |
 | AC-16 | NFR-05, NFR-07 | T16, T20 | PASS locally · pinned Astro build, strict TypeScript and current dependency audit; current candidate archive verified separately |
 | AC-17 | NFR-05, NFR-08 | T18, T20 | PASS for focused production scope · HTTPS, HTTP 301, direct routes and custom 404 verified; owner-identified local configuration preserved; remote bytes unverified |
 | AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
@@ -42,7 +42,7 @@ These results cover the local Astro candidate and the focused hosted and owner-r
 | T14 | Exact public contacts, privacy and forms | PASS · approved targets and privacy. Form submission N/A. |
 | T15 | Chromium, Firefox and WebKit | PASS · locked Playwright engines |
 | T16 | Built assets, console, network and storage | PASS · no missing assets, errors, remote requests or site storage |
-| T17 | Lighthouse mobile lab and offscreen frame scheduling | PASS · three mobile lab runs and actual offscreen draw counters |
+| T17 | Lighthouse mobile lab and offscreen frame scheduling | Historical local PASS · three mobile lab runs and offscreen draw counters predate Lenis; final-release performance was not established by those runs |
 | T18 | Hosted HTTPS, redirects and smoke tests | PASS for focused scope · HTTP 301, EN/RU/KK routes, representative projects and custom 404 status 404; RU/KK missing routes show the English error page |
 | T19 | Manual test by independent participant | PASS as owner-reported independent test · see `evidence/manual-testing/alexandr-owner-report.md` |
 | T20 | Type/parity, pinned lock, audit, source and archive integrity | PASS · strict TypeScript, npm audit, clean build and archive comparison |
@@ -55,17 +55,17 @@ These results cover the local Astro candidate and the focused hosted and owner-r
 | AC-03, AC-04, AC-05, AC-09, AC-13, AC-14 | The scope remains 21 HTML documents and all four project detail paths per locale. Keyboard disclosure, 320–1920 px overflow, scoped accessibility and same-origin assets passed. | `evidence/motion-overhaul/after/final/browser.log` and `matrix/` |
 | AC-06, AC-08, AC-12, AC-15, AC-18 | The scene morphs and reverses. Pause, compact SVG, reduced motion, and graphics/JS fallback retain readable content. Project routing uses native snapshots or the entry wipe. | `evidence/motion-overhaul/after/cycle-2/`, `after/final/routes.json`, and `performance.json` |
 | AC-16 | Type check, static build, archive comparison and clean source rebuild are recorded for the overhaul. | `evidence/motion-overhaul/after/final/` and `submission/SHA256SUMS.txt` |
-| AC-17, AC-19 | Historical snapshot: the public URL and participant test were pending at that time. Two independent AI critiques are local evidence, alongside still-pending owner approval and teacher feedback. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |
+| AC-17, AC-19 | Historical snapshot: the public URL and participant test were pending at that time. Two independent AI critiques are local evidence, at a time when owner approval had not yet been recorded; the owner later approved the release. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |
 
 ## Approved release candidate 5dc72cf
 
 The header motion control and its paused scroll behavior passed the Chromium, Firefox and WebKit browser suite recorded in `evidence/motion-overhaul/header-motion-control/browser.log` (24 tests). A clean local production build, type/static checks and tests ran again for this candidate, with logs in `evidence/release-candidate/`. The new archive was compared byte for byte against `dist/`. This paragraph records the pre-deployment candidate check. Hosted HTTPS and the owner-reported independent participant test are recorded below; formal instructor checkpoints did not occur. The local performance evidence predates Lenis and must not be described as a measurement of this candidate.
 
-## Hosted verification — 6 December 2026
+## Initial hosted verification — before the hosting correction, 6 December 2026
 
 The owner reports an InfinityFree upload on 2026-12-06. Browser-tested public origin: https://xjoyken.xo.je/. Evidence: `evidence/launch/production-2026-12-06/results.json`, `extra.json`, screenshots and video. Browser output corresponds to candidate `5dc72cf` as detailed in `evidence/launch/STATUS.md`.
 
-- T18 / AC-17: **PARTIAL**. HTTPS certificate was browser-accepted, all 18 main localized routes and all 12 localized project reloads returned 200, and 37/38 candidate files matched byte-for-byte with equivalent license text in the remaining file. HTTP stays HTTP, and missing pages use the provider's English 404. Hosting behavior remains to be corrected and retested by the owner.
+- T18 / AC-17: **PARTIAL**. HTTPS certificate was browser-accepted, all 18 main localized routes and all 12 localized project reloads returned 200, and 37/38 candidate files matched byte-for-byte with equivalent license text in the remaining file. At this initial check HTTP stayed HTTP and missing pages used the provider's English 404. The owner later uploaded configuration; the retest below verified 301 and custom HTTP 404.
 - T01–T06 and T13: production Chromium direct routes, charset, language tags and titles passed. One actual KK→RU project switch retained NIR; EN/RU/KK equivalents and glyphs were inspected. All 12 project detail pages were reloaded successfully.
 - T07, T08, T10 and T11: production desktop skip link/focus, a mobile-emulated menu and homepage axe serious/critical scan passed within the tested scope. A physical device and assistive-technology review remain untested.
 - T12 and T17: live desktop WebGL scene reported running; keyboard paused and resumed it; scroll while paused progressed through extraction; wheel position progressed over successive frames. Reduced motion displayed the static fallback. Pointer screenshots changed during movement, but independent isolation from idle motion was not measured. The earlier local multi-engine suite and inertial emulation remain separately recorded.

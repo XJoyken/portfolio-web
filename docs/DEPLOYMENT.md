@@ -14,7 +14,7 @@ git show 6fe7510178c5cbadb56920a6574eb24511bf354e:deployment/infinityfree/.htacc
 shasum -a 256 dist/.htaccess
 ```
 
-Expected SHA-256: `5f88a956b6a39ab5fc7de9f33332616e0f06bafb7e9af43f44b8c980df64d2ff`. The configuration matches the owner-identified local file; the remote bytes were not retrieved. The steps describe a reproducible procedure, but no fresh clean checkout was executed for this documentation correction.
+Expected SHA-256: `5f88a956b6a39ab5fc7de9f33332616e0f06bafb7e9af43f44b8c980df64d2ff`. The configuration matches the owner-identified local file; the remote bytes were not retrieved. A subsequent clean checkout reproduced the build and retrieved the configuration; see `evidence/clean-checkout/RESULTS.md` and its supporting logs.
 
 ## Prepare the exact static release
 

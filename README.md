@@ -44,3 +44,9 @@ The Lighthouse command needs a local Chrome installation and an environment that
 | `evidence/`, `submission/` | Local verification records and hand-in drafts, kept outside Git and the deployable build. |
 
 `npm run build` writes `dist/`. Use the [InfinityFree runbook](docs/DEPLOYMENT.md) to build for an assigned HTTPS origin and upload only its contents. See [environment and capability checks](docs/ENVIRONMENT.md), [architecture](docs/ARCHITECTURE.md) and [outstanding owner actions](docs/HUMAN_ACTIONS.md).
+
+## Final submission reproducibility
+
+The deployed application source is `5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45`; the owner-identified local hosting configuration was preserved at `6fe7510178c5cbadb56920a6574eb24511bf354e`. The separate `portfolio-tsis01-final-submission` tag identifies later documentation and submission sources, not a new application deployment. The source archive includes a Git bundle and a curated evidence collection outside Git; see `evidence/MANIFEST.md` in the archive.
+
+After building, copy `deployment/infinityfree/.htaccess` into `dist/.htaccess` because a build can clear `dist/`. Upload the contents of `dist/`, including that hidden file, into InfinityFree `htdocs/`. The remote file was not independently retrieved for byte comparison. See `docs/DEPLOYMENT.md` for the exact two-revision procedure. A clean-checkout build, tests and configuration retrieval are recorded in `evidence/clean-checkout/RESULTS.md`. PDF generation scripts require macOS PDFKit, Arial Unicode and a Playwright browser in addition to npm dependencies.

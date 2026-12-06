@@ -1,6 +1,6 @@
 # AI evidence selection for owner review
 
-These files are the authentic records available in the workspace. “Exact task/final response” means the preserved dispatch and final response explicitly labeled in the record, not a claim that every intermediate message or hidden reasoning is captured. Tool/model identifiers are reported only when actually visible. All listed exchanges were delegated Codex agent work; ask the instructor whether that form qualifies and whether owner-to-assistant exports are additionally required.
+These files are the authentic records available in the workspace. “Exact task/final response” means the preserved dispatch and final response explicitly labeled in the record, not a claim that every intermediate message or hidden reasoning is captured. Tool/model identifiers are reported only when actually visible. The first table lists delegated Codex agent records; eight recovered direct owner-to-Codex prompt/final-response pairs are listed separately below. Whether particular delegated records meet the instructor’s interpretation remains an open assessment.
 
 | Workflow | Record | Completeness and supporting evidence |
 |---|---|---|
@@ -8,7 +8,7 @@ These files are the authentic records available in the workspace. “Exact task/
 | Design / context | `evidence/ai-exchanges/02-design.md` | Exact task and steering plus full final response; 2026-12-04, native Codex, model unavailable. Shows requirements, constraints and file boundaries. |
 | Implementation | `evidence/ai-exchanges/04-motion.md` | Exact implementation task, recovery instruction, actual checks and exact final response. Native motion agent; no inferred model ID. |
 | Testing / debugging | `evidence/ai-exchanges/05-qa.md` | Actual lead task, follow-up and QA final response, test-output references. Date 2026-12-04, native QA agent; model unavailable. |
-| Refactoring / optimization | `evidence/ai-exchanges/11-restore-motion.md` | Exact task and follow-up for adapting the previous motion architecture and mobile performance, actual check output and exact final response. This documents an implementation/optimization exchange; confirm with the instructor whether it satisfies the specific refactoring category. |
+| Refactoring / optimization | `evidence/ai-exchanges/11-restore-motion.md` | Exact task and follow-up for adapting the previous motion architecture and mobile performance, actual check output and exact final response. This documents an implementation/optimization exchange; whether it satisfies the specific refactoring category remains an instructor interpretation. |
 | Independent review | `evidence/ai-exchanges/08-review.md` | Actual delegated review task and reviewer final response; complete findings and reproduction in `evidence/code-review/01-independent.md`. Date 2026-12-04, native Codex, exact model unavailable. |
 | Release | `evidence/ai-exchanges/06-release-prep.md` | Verbatim task and final response, tool/evaluation notes; 2026-12-04, native release agent, model unavailable. |
 
@@ -29,4 +29,4 @@ The project's original Codex rollout was accessible locally. Eight records were 
 | header_control | Owner specified the localized neural motion control; the final response reports implementation. | Git `5dc72cf`, `evidence/motion-overhaul/header-motion-control/browser.log`. A later owner instruction approved the button. |
 | production_qa | Owner reported the InfinityFree upload and requested verification; the final response records checks and then-observed hosting defects. | `evidence/launch/production-2026-12-06/`, later `evidence/launch/hosting-retest/`. The next owner instruction accepted the verification report. |
 
-For planning and independent agentic review, use the complete preserved delegated task/final-response records above together with these direct pairs. `11-restore-motion.md` contains an exact agent task/final response covering architectural adaptation and performance optimization. Whether it satisfies the assignment's refactoring category remains a teacher/owner interpretation. A retrospective implementation log is not itself an AI exchange.
+Planning and independent review are represented by the preserved delegated task/final-response records above alongside these direct pairs. `11-restore-motion.md` contains an exact agent task/final response covering architectural adaptation and performance optimization. Whether it satisfies the assignment's refactoring category remains a teacher/owner interpretation. A retrospective implementation log is not itself an AI exchange.

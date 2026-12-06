@@ -31,6 +31,6 @@ Candidate genuine records with preserved delegated prompts and final responses i
 
 ## Updated owner review documents
 
-Full aligned translations: `docs/OWNER_TRANSLATION_REVIEW.md`. Individual review findings and proposed decisions: `docs/AGENTIC_REVIEW_DECISIONS.md`. AI record completeness and category coverage: `docs/AI_EVIDENCE_SELECTION.md`. Five actual development milestones: `docs/DEVELOPMENT_MILESTONES.md`. The hosting configuration was owner-identified and locally preserved; its remote bytes were not compared. See `docs/HOSTING_CONFIGURATION_REVIEW.md`. Existing 561-word draft for personal review: `docs/REFLECTION_DRAFT.md`.
+Full aligned translations: `docs/OWNER_TRANSLATION_REVIEW.md`. Individual review findings and proposed decisions: `docs/AGENTIC_REVIEW_DECISIONS.md`. AI record completeness and category coverage: `docs/AI_EVIDENCE_SELECTION.md`. Five actual development milestones: `docs/DEVELOPMENT_MILESTONES.md`. The hosting configuration was owner-identified and locally preserved; its remote bytes were not compared. See `docs/HOSTING_CONFIGURATION_REVIEW.md`. Owner-approved 495-word reflection: `docs/REFLECTION_DRAFT.md`.
 
 Final independent review and actual hosted no-JavaScript limitation are documented in `evidence/code-review/06-final-independent-review.md`; all dispositions remain owner decisions. Direct owner/assistant prompt-final pairs have been recovered to `evidence/ai-exchanges/16-direct-owner-exchanges.json`.

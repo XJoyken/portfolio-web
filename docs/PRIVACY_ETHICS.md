@@ -2,9 +2,9 @@
 
 ## Public data and visitor activity
 
-The static site publishes the owner's Appendix A profile and links to the supplied professional contact channels. It has no visitor account, form, analytics, tracking library, database, upload or consent state. Ordinary browsing and local controls require no visit-identifying storage. Contact actions use GitHub, LinkedIn or a local email handler through regular links. Preserve the supplied website-level privacy statement and obtain owner confirmation of English and Kazakh wording.
+The static site publishes the owner's Appendix A profile and links to the supplied professional contact channels. It has no visitor account, form, analytics, tracking library, database, upload or consent state. Ordinary browsing and local controls require no visit-identifying storage. Contact actions use GitHub, LinkedIn or a local email handler through regular links. The owner confirmed the existing EN/RU/KK content and translations, including the website-level privacy wording.
 
-The host may process technical request data and linked services apply their own policies. Review actual InfinityFree behavior after hosting and submit any needed clarification to the owner before changing the approved statement. The supplied email is approved portfolio content and should be reviewed if the owner's release preference changes.
+The hosted InfinityFree verification layer was observed using JavaScript and a technical cookie; linked external services apply their own policies. The application-level privacy statement remains unchanged, and any provider-specific addition requires separate owner approval. The supplied email is approved portfolio content.
 
 ## Claims and visual integrity
 

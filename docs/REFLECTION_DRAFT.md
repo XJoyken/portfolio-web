@@ -1,4 +1,4 @@
-# Final reflection draft — owner review required
+# Final reflection
 
 I began with a broad aim: to present my work clearly in three languages while treating the portfolio as a complete software engineering assignment. The Master Brief converted that aim into a requirements baseline, user stories, acceptance criteria and a prioritized backlog. I remained responsible for deciding what information could be published and for checking names, project descriptions, links and translations. Stable identifiers made it possible to connect those decisions to design, implementation and tests instead of treating the finished appearance as proof of correctness.
 

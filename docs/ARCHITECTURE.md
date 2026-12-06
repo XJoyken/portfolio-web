@@ -27,6 +27,6 @@ The [component diagram](diagrams/components.mmd) shows the split between source,
 
 ## Storage and failure policy
 
-Publication requires only static HTML, CSS, script assets and artwork. The application uses neither a database nor visitor storage and makes no external requests before a visitor chooses an external contact link. A manual motion toggle may live in page memory. Honor the system preference each time a page initializes. The privacy statement covers this application. Provider behavior belongs in the deployment check and any proposed public clarification goes through owner approval.
+Publication requires only static HTML, CSS, script assets and artwork. The application uses neither a database nor visitor storage and makes no external requests before a visitor chooses an external contact link. The motion control uses page memory and respects the system preference when the page initializes. The privacy statement covers this application. Provider behavior belongs in the deployment check and any proposed public clarification goes through owner approval.
 
 A failed enhancement leaves static content, graphics and native navigation available. Refreshing and directly opening directory-index routes works independently of previous visits when the hosting configuration is correct. Roll back by restoring the complete previously verified static archive, maintaining route shape and matching content-hashed assets.

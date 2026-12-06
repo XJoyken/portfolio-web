@@ -1,6 +1,6 @@
 # ADR 002 · Static locale routes
 
-Status: accepted for local implementation. Owner language review is pending.
+Status: accepted and implemented. The owner subsequently confirmed the EN/RU/KK content and name spellings; see `docs/OWNER_CONFIRMATIONS.md`.
 
 Use English at the root and explicit RU and KK prefixes. Keep slugs consistent and generate matching HTML from the typed content and route descriptor. Give each page real language links to its equivalent route and localize metadata during the build.
 
