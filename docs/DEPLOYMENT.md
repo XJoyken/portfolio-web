@@ -59,3 +59,7 @@ Once the smoke tests have run, record the URL, source commit, date/time and time
 ## Rollback
 
 Keep a dated copy of the previous verified `htdocs` tree, including its site-level `.htaccess`, plus its source commit and the newly uploaded archive. If the deployment fails, restore the previous tree and its redirect and error configuration. Remove files unique to the failed deployment after confirming the backups. Retest with a fresh browser, record which version is live, and keep both build archives local. For a first release with no prior portfolio, revert to the pre-upload site state or restore the local static candidate after fixing the upload or configuration. [InfinityFree backup guide](https://forum.infinityfree.com/t/how-to-backup-your-website/49304)
+
+## Current hosted observation — 6 December 2026
+
+The owner reports deployment at https://xjoyken.xo.je/ on 2026-12-06. A real Chromium session passed the provider challenge and compared served files to `5dc72cf`; details and limitations are in `evidence/launch/STATUS.md`. HTTP returned the site without redirecting, and unknown localized URLs led to InfinityFree's English 404. To correct these, inspect and back up the existing `htdocs/.htaccess`, then apply the HTTPS and optional 404 instructions above while preserving provider rules. Verify both redirect and error status in a fresh browser. No hosting configuration was changed by this audit.

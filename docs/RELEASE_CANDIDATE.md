@@ -28,3 +28,7 @@ Ask another person to complete these tasks without coaching. Record consent, dev
 - Note unclear text, broken paths, layout issues and what was actually corrected.
 
 Owner actions still required include teacher checkpoint evidence, translation/name and privacy review, real reviewer-finding dispositions, participant testing, InfinityFree account/subdomain and upload, hosted HTTPS verification, actual launch evidence and final submission preparation. Earlier PDFs and archives in `submission/` refer to `d4a7326` and remain drafts.
+
+## Public deployment observation
+
+The owner reported upload to https://xjoyken.xo.je/ on 6 December 2026. The served files correspond to this candidate, with only license-file line endings differing. See `evidence/launch/STATUS.md` for actual checks and remaining HTTP redirect and provider 404 limitations. No archive was re-uploaded during verification.

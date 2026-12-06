@@ -60,3 +60,15 @@ These results cover the local Astro candidate. The hosting and independent parti
 ## Approved release candidate 5dc72cf
 
 The header motion control and its paused scroll behavior passed the Chromium, Firefox and WebKit browser suite recorded in `evidence/motion-overhaul/header-motion-control/browser.log` (24 tests). A clean local production build, type/static checks and tests ran again for this candidate, with logs in `evidence/release-candidate/`. The new archive was compared byte for byte against `dist/`. Hosted HTTPS, independent participant testing and actual teacher checkpoints remain pending. The local performance evidence predates Lenis and must not be described as a measurement of this candidate.
+
+## Hosted verification — 6 December 2026
+
+The owner reports an InfinityFree upload on 2026-12-06. Browser-tested public origin: https://xjoyken.xo.je/. Evidence: `evidence/launch/production-2026-12-06/results.json`, `extra.json`, screenshots and video. Browser output corresponds to candidate `5dc72cf` as detailed in `evidence/launch/STATUS.md`.
+
+- T18 / AC-17: **PARTIAL**. HTTPS certificate was browser-accepted, all 18 main localized routes and all 12 localized project reloads returned 200, and 37/38 candidate files matched byte-for-byte with equivalent license text in the remaining file. HTTP stays HTTP, and missing pages use the provider's English 404. Hosting behavior remains to be corrected and retested by the owner.
+- T01–T06 and T13: production Chromium direct routes, charset, language tags and titles passed. One actual KK→RU project switch retained NIR; EN/RU/KK equivalents and glyphs were inspected. All 12 project detail pages were reloaded successfully.
+- T07, T08, T10 and T11: production desktop skip link/focus, a mobile-emulated menu and homepage axe serious/critical scan passed within the tested scope. A physical device and assistive-technology review remain untested.
+- T12 and T17: live desktop WebGL scene reported running; keyboard paused and resumed it; scroll while paused progressed through extraction; wheel position progressed over successive frames. Reduced motion displayed the static fallback. Pointer screenshots changed during movement, but independent isolation from idle motion was not measured. The earlier local multi-engine suite and inertial emulation remain separately recorded.
+- T14 and T16: project and contact targets were checked in page markup and homepage images loaded. Provider security challenge and provider-owned 404 requests are external hosting behavior. Do not describe the hosting layer as having no cookies or third-party requests. Pattern-based local source/secret and dependency review is `evidence/release-candidate/REVIEW.md`.
+- T19 / AC-19: **NOT RUN**. At least one other human participant is required.
+- T15: additional hosted Firefox and WebKit smoke checks loaded the page, operated the pause button and moved the page with wheel input. See `evidence/launch/production-2026-12-06/engines.json`. The broad hosted route matrix was run in Chromium.
