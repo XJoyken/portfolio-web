@@ -16,7 +16,6 @@ export function initMotion() {
   let generation = 0;
   let stopScene;
   let stopOpening;
-  let resumeOpening;
   let stopReveals;
   let stopDeferred;
 
@@ -47,7 +46,6 @@ export function initMotion() {
     stopScene = undefined;
     stopReveals = undefined;
     stopOpening = undefined;
-    resumeOpening = undefined;
     root.dataset.scene = 'static';
   }
 
@@ -75,9 +73,8 @@ export function initMotion() {
             afterAnchor(() => {
               if (mountGeneration !== generation || !sceneReady) return;
               const activate = () => {
-                const sceneScroll = mountOpening(opening, connection, { render, preference });
+                const sceneScroll = mountOpening(opening, connection, { render });
                 stopOpening = sceneScroll.dispose;
-                resumeOpening = sceneScroll.syncPause;
               };
               if (location.hash && scrollY > innerHeight * .3) {
                 const deferred = new AbortController();
@@ -98,10 +95,6 @@ export function initMotion() {
           stopDeferred?.();
           stopOpening?.();
           stopOpening = undefined;
-          resumeOpening = undefined;
-        },
-        onPauseChange() {
-          resumeOpening?.();
         },
       });
       startEditorial();

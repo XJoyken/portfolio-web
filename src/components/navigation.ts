@@ -18,6 +18,9 @@ export function header(locale: Locale, route: Route) {
         <a class="identity" href="${home}">${mark}<span>${e(name)}</span></a>
         <nav class="desktop-nav" aria-label="${e(ui.navigation)}">${items}</nav>
         <nav class="language-nav" aria-label="${e(ui.language)}">${switcher}</nav>
+        ${route.page === 'home' ? `<button type="button" class="motion-toggle" data-motion-toggle data-pause="${e(ui.pauseMotion)}" data-play="${e(ui.playMotion)}" aria-label="${e(ui.pauseMotion)}" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="currentColor"/><path class="motion-pause" d="M10 8.5v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="motion-play" d="M10 8.2 16 12l-6 3.8Z" fill="currentColor"/></svg><span class="motion-tooltip">${e(ui.pauseMotion)}</span>
+        </button>` : ''}
         <details class="mobile-menu" id="mobile-menu">
           <summary aria-label="${e(ui.menu)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary>
           <nav aria-label="${e(ui.navigation)}">${items}</nav>

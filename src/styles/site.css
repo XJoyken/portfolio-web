@@ -93,13 +93,23 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
 .visual-field { position: relative; aspect-ratio: 720 / 620; }
 .visual-field img, .visual-field canvas { width: 100%; height: 100%; position: absolute; inset: 0; }
 .motion-toggle {
-  position: absolute; inset: auto 4% 2% auto; min-height: 44px; padding: .35rem .65rem;
-  border: 1px solid var(--control-rule); border-radius: 3px; background: var(--paper); color: var(--muted);
-  font: 500 .78rem/1.35 system-ui, sans-serif; cursor: pointer;
+  position: relative; display: grid; place-items: center; flex: 0 0 44px;
+  width: 44px; height: 44px; padding: 10px; margin-inline-start: calc(.75rem - clamp(1rem, 3vw, 3.5rem));
+  border: 0; background: transparent; color: var(--accent); cursor: pointer;
 }
-.motion-toggle:hover { color: var(--text); border-color: var(--accent); }
-/* Retain the control and its behavior for a future interface decision. */
-.motion-toggle { display: none !important; }
+.motion-toggle:hover { color: #c2d2ff; }
+.motion-toggle .motion-play, .motion-toggle[data-paused] .motion-pause { display: none; }
+.motion-toggle[data-paused] .motion-play { display: block; }
+.motion-tooltip {
+  position: absolute; top: calc(100% + .3rem); right: 0; z-index: 5;
+  width: max-content; max-width: min(18rem, 80vw); padding: .35rem .6rem;
+  background: var(--surface); color: var(--text); border: 1px solid var(--rule);
+  font: 500 .78rem/1.35 system-ui, sans-serif; opacity: 0; visibility: hidden; pointer-events: none;
+}
+.motion-toggle:is(:hover, :focus-visible) .motion-tooltip { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-toggle, .motion-tooltip { transition: color 180ms ease, opacity 180ms ease; }
+}
 
 .section { margin-block: var(--section); }
 .section-heading { position: relative; display: flex; gap: clamp(1rem, 3vw, 3rem); align-items: center; margin-block-end: clamp(1.65rem, 3.5vw, 3rem); }
@@ -321,6 +331,7 @@ html { scroll-padding-block-start: calc(var(--header) + 1rem); }
   .masthead-inner { gap: .55rem; }
   .desktop-nav { display: none; }
   .language-nav { margin-inline-start: auto; }
+  .motion-toggle { margin-inline-start: 0; }
   .mobile-menu { display: block; }
 }
 @media (max-width: 51rem) {

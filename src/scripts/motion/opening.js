@@ -42,7 +42,7 @@ function createMobileSheets() {
   return { svg, sheets, core };
 }
 
-export function mountOpening(opening, connection, { render, preference } = {}) {
+export function mountOpening(opening, connection, { render } = {}) {
   const desktop = Boolean(render);
   const field = opening.querySelector('.visual-field');
   const art = field.querySelector('img');
@@ -86,15 +86,6 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
     connection.paint?.();
   }
 
-  function syncPause() {
-    const paused = preference?.paused ?? false;
-    if (connection.paused === paused) return;
-    connection.paused = paused;
-    opening.toggleAttribute('data-opening-paused', paused);
-    ScrollTrigger.refresh();
-    if (!paused) submit();
-  }
-
   const scope = gsap.context(() => {
     const timeline = gsap.timeline({
       onUpdate: submit,
@@ -120,17 +111,14 @@ export function mountOpening(opening, connection, { render, preference } = {}) {
     timeline.to(state, { progress: 1, duration: 1, ease: 'none' }, 0);
     if (desktop) timeline.to(departure, { y: -30, duration: .44, ease: 'sine.inOut' }, .15);
   }, opening);
-  if (preference?.paused) syncPause();
-  else ScrollTrigger.refresh();
+  ScrollTrigger.refresh();
   document.fonts?.ready.then(() => { if (active) ScrollTrigger.refresh(); });
 
   return {
-    syncPause,
     dispose() {
       active = false;
       scope.revert();
       delete opening.dataset.openingMode;
-      opening.removeAttribute('data-opening-paused');
       opening.removeAttribute('data-neural-extracted');
       opening.style.removeProperty('--opening-progress');
       delete connection.output;

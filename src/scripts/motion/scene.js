@@ -7,10 +7,10 @@ const contextOptions = {
   powerPreference: 'low-power',
 };
 
-export function mountScene(root, preference, { onReady, onDispose, onPauseChange } = {}) {
+export function mountScene(root, preference, { onReady, onDispose } = {}) {
   const field = root.querySelector('.visual-field');
   const initialCanvas = field?.querySelector('canvas');
-  const toggle = root.querySelector('[data-motion-toggle]');
+  const toggle = document.querySelector?.('[data-motion-toggle]') ?? root.querySelector('[data-motion-toggle]');
   if (!initialCanvas || !toggle || typeof IntersectionObserver !== 'function'
     || typeof ResizeObserver !== 'function') return;
 
@@ -107,7 +107,8 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
     const canvasActive = progress < .61 || value < .61;
     progress = value;
     output = outlet;
-    if (canvasActive) schedule();
+    if (canvasActive && preference.paused && visible && !document.hidden) draw();
+    else if (canvasActive) schedule();
   }
 
   function stopFrames() {
@@ -132,7 +133,10 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
     if (!painted) return;
     const running = onscreen && !preference.paused;
     root.dataset.scene = preference.paused ? 'paused' : running ? 'running' : 'suspended';
-    toggle.textContent = preference.paused ? toggle.dataset.play : toggle.dataset.pause;
+    const label = preference.paused ? toggle.dataset.play : toggle.dataset.pause;
+    toggle.setAttribute('aria-label', label);
+    toggle.querySelector('.motion-tooltip').textContent = label;
+    toggle.toggleAttribute('data-paused', preference.paused);
     if (running) {
       schedule();
     } else {
@@ -171,11 +175,10 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
 
   toggle.addEventListener('click', () => {
     preference.paused = !preference.paused;
-    onPauseChange?.();
     sync();
   }, listener);
   field.addEventListener('pointermove', (event) => {
-    if (progress >= .61 || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+    if (preference.paused || progress >= .61 || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
     const rect = field.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     targetX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
@@ -183,6 +186,7 @@ export function mountScene(root, preference, { onReady, onDispose, onPauseChange
     schedule();
   }, { signal, passive: true });
   field.addEventListener('pointerleave', () => {
+    if (preference.paused) return;
     targetX = 0;
     targetY = 0;
     if (progress < .61) schedule();

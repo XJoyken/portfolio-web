@@ -66,7 +66,6 @@ export function homePage(locale: Locale) {
           <img src="/art/neural.svg" width="720" height="620" alt="" fetchpriority="high" decoding="async">
           <canvas hidden aria-hidden="true"></canvas>
         </div>
-        <button type="button" class="motion-toggle" data-motion-toggle data-pause="${e(ui.pauseMotion)}" data-play="${e(ui.playMotion)}" hidden>${e(ui.pauseMotion)}</button>
     </div>
     </div>
     </div>

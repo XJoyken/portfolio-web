@@ -272,7 +272,7 @@ for (const engine of engines) {
           return;
         }
         const button = page.locator('[data-motion-toggle]');
-        await button.waitFor({ state: 'hidden' });
+        await button.waitFor({ state: 'visible' });
         await page.waitForFunction(() => window.__qaGraphics.draws > 0);
         const opening = page.locator('[data-opening][data-opening-mode="desktop"]');
         await opening.waitFor({ state: 'attached' });
@@ -322,13 +322,26 @@ for (const engine of engines) {
           await page.screenshot({ path: join(screenshotDir, 'kk-hero-webgl2-1440.png'), animations: 'disabled' });
         }
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
-        await button.evaluate((node) => node.click());
+        await button.focus();
+        await page.keyboard.press('Space');
         await expectButtonLabel(button, content.kk.ui.playMotion);
+        assert.equal(await button.getAttribute('aria-label'), content.kk.ui.playMotion);
         assert.equal(await scene.getAttribute('data-scene'), 'paused');
+        await delay(600);
         const paused = await page.evaluate(() => window.__qaGraphics.draws);
         await delay(180);
         assert.equal(await page.evaluate(() => window.__qaGraphics.draws), paused);
-        await button.evaluate((node) => node.click());
+        await page.mouse.move(1100, 400);
+        await delay(120);
+        assert.equal(await page.evaluate(() => window.__qaGraphics.draws), paused);
+        await page.evaluate(() => scrollTo(0, Math.round(innerHeight * .45)));
+        await page.waitForFunction((draws) => window.__qaGraphics.draws > draws, paused);
+        await page.waitForFunction(() => Number(document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress')) > .25);
+        assert.equal(await scene.getAttribute('data-scene'), 'paused');
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.waitForFunction(() => Number(document.querySelector('[data-opening]').style.getPropertyValue('--opening-progress')) < .012);
+        await button.focus();
+        await page.keyboard.press('Enter');
         await expectButtonLabel(button, content.kk.ui.pauseMotion);
         await page.waitForFunction((draws) => window.__qaGraphics.draws > draws, paused);
         await page.locator('#contact').scrollIntoViewIfNeeded();
