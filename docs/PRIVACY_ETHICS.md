@@ -16,3 +16,7 @@ The host may process technical request data and linked services apply their own 
 ## Evidence and release
 
 Inspect build and deployment archives for authorized website assets only. Keep transcripts, private evidence and project operations outside deployment. Inspect separate source and submission packages for secrets and unnecessary personal data. Mark real evidence redactions. Check resolved dependencies, safe static text rendering, exact external destinations and local browser requests. Require publication authorization, record real HTTPS and 404 behavior, and record consent and actual observations for human tests.
+
+## Observed provider behavior
+
+A production browser observed InfinityFree verification using JavaScript and a technical cookie. A fresh no-JavaScript Chromium visit returned a JavaScript-required challenge rather than application content, as recorded in `evidence/launch/production-2026-12-06/no-js-final-review.json`. The owner approved the existing translations; any addition about provider behavior remains a separate owner decision. The application-level privacy statement is unchanged.

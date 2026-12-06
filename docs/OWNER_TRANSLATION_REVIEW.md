@@ -1,8 +1,8 @@
 # Website text for owner translation review
 
-This document transcribes the frozen website dictionaries without changing them. Each identifier aligns the three languages. Project names, technology names, repository and contact destinations are shared. Approval of the overall website does not imply that a detailed language review has been recorded.
+This document transcribes the frozen website dictionaries without changing them. Each identifier aligns the three languages. Project names, technology names, repository and contact destinations are shared. The owner explicitly confirmed all EN/RU/KK content and translations, including name and school spellings; see `docs/OWNER_CONFIRMATIONS.md`.
 
-Potential points requiring owner review are the proposed English and Kazakh name and school spellings, and whether the privacy statement adequately distinguishes the application from InfinityFree’s verification cookie and externally hosted 404 page. The Kazakh pause/resume labels reproduce the owner-supplied wording. No text change is proposed or made here.
+The owner confirmed English and Kazakh name and school spellings. A possible additional clarification of InfinityFree’s verification cookie remains a separate privacy decision. The Kazakh pause/resume labels reproduce the owner-supplied wording. No text change is proposed or made here.
 
 ### Name
 

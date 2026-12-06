@@ -8,7 +8,7 @@ The owner reports that Alexandr tested the production site on Windows/Firefox an
 
 ## Translation review
 
-Review EN/RU/KK pages and metadata for accurate name and school spelling, degree, study year, subject descriptions, project claims, competition participation, future plans and privacy wording. Check Kazakh glyphs and the motion labels. Record approval or exact proposed corrections. The owner has approved the website generally; item-by-item translation and host privacy review are not separately evidenced.
+The owner explicitly approved all EN/RU/KK text, name and school spelling, project links and the NIR latency claim. See `docs/OWNER_CONFIRMATIONS.md`. Any further hosting-specific privacy wording is a separate decision.
 
 ## Review decisions for owner confirmation
 
@@ -31,4 +31,6 @@ Candidate genuine records with preserved delegated prompts and final responses i
 
 ## Updated owner review documents
 
-Full aligned translations: `docs/OWNER_TRANSLATION_REVIEW.md`. Individual review findings and proposed decisions: `docs/AGENTIC_REVIEW_DECISIONS.md`. AI record completeness and category coverage: `docs/AI_EVIDENCE_SELECTION.md`. Five actual development milestones: `docs/DEVELOPMENT_MILESTONES.md`. Hosting proposal awaiting upload: `docs/HOSTING_CONFIGURATION_REVIEW.md`. Existing 561-word draft for personal review: `docs/REFLECTION_DRAFT.md`.
+Full aligned translations: `docs/OWNER_TRANSLATION_REVIEW.md`. Individual review findings and proposed decisions: `docs/AGENTIC_REVIEW_DECISIONS.md`. AI record completeness and category coverage: `docs/AI_EVIDENCE_SELECTION.md`. Five actual development milestones: `docs/DEVELOPMENT_MILESTONES.md`. The hosting configuration was owner-identified and locally preserved; its remote bytes were not compared. See `docs/HOSTING_CONFIGURATION_REVIEW.md`. Existing 561-word draft for personal review: `docs/REFLECTION_DRAFT.md`.
+
+Final independent review and actual hosted no-JavaScript limitation are documented in `evidence/code-review/06-final-independent-review.md`; all dispositions remain owner decisions. Direct owner/assistant prompt-final pairs have been recovered to `evidence/ai-exchanges/16-direct-owner-exchanges.json`.

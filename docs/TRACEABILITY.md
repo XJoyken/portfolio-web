@@ -80,3 +80,7 @@ T19 / AC-19: Alexandr reported PASS for desktop access, homepage, all three lang
 ## Hosting configuration retest — 6 December 2026
 
 T18 / AC-17: the owner confirmed the configuration upload. In a fresh Chromium browser, HTTP home reached the HTTPS site after the provider challenge and a 301 redirect; an HTTP NIR URL returned 301 to HTTPS with its path and query intact. EN/RU/KK home pages and three representative localized projects returned 200. Missing paths at root, /ru/ and /kk/ returned the website's own English error page with status 404 at the original URL. No redirect loop or page-level JS error occurred in these checks. See `evidence/launch/hosting-retest/results.json`. RU and KK errors currently use the English 404. The owner later identified dist/.htaccess as the file used for deployment. Its exact local copy is tracked at deployment/infinityfree/.htaccess; the actual remote bytes remain unverified. The earlier 302 proposal is superseded.
+
+## Final independent review scope
+
+On a fresh production visit with JavaScript disabled, InfinityFree returned HTTP 200 with its JavaScript-required challenge rather than the site; raw reproduction: `evidence/launch/production-2026-12-06/no-js-final-review.json`. Thus AC-08 local fallback passed, but the hosted first-visit no-JavaScript case is a documented provider limitation. Final review and remaining owner decisions: `evidence/code-review/06-final-independent-review.md` and `docs/AGENTIC_REVIEW_DECISIONS.md`. No claim of full WCAG compliance or remote configuration byte identity is made.

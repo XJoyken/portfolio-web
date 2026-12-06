@@ -2,6 +2,10 @@
 
 Status: hosted at https://xjoyken.xo.je/ and retested after the owner uploaded hosting configuration. The historical release instructions and observations below are followed by the latest retest. The [human actions](HUMAN_ACTIONS.md) cover remaining evidence and submission.
 
+## Reproducibility issue pending owner decision
+
+The approved website source is commit `5dc72cf`; the owner-identified hosting configuration was added later in commit `6fe7510`. A clean checkout of `5dc72cf` alone does not contain `deployment/infinityfree/.htaccess`, so the copy step below cannot be followed from that checkout without also obtaining the later configuration. The independent review recommends pinning both revisions and providing a verified retrieval procedure. That recommendation awaits owner disposition.
+
 ## Prepare the exact static release
 
 1. Start from approved website candidate `5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45` (tag `portfolio-release-candidate-5dc72cf`). The historical `submission/04_Demo.txt` is an older draft.
