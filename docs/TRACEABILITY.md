@@ -1,6 +1,6 @@
 # Acceptance and evidence traceability
 
-These results cover the local Astro candidate. The hosting and independent participant rows record the outstanding verification. [Acceptance criteria](USER_STORIES.md) · [Test procedure](TEST_PLAN.md) · [Final browser log](../evidence/test-results/browser-final.txt) · [Mobile lab log](../evidence/test-results/lighthouse-final.txt)
+These results cover the local Astro candidate and the focused hosted and owner-reported participant checks. The hosted provider challenge and participant details are limited as stated below. [Acceptance criteria](USER_STORIES.md) · [Test procedure](TEST_PLAN.md) · [Final browser log](../evidence/test-results/browser-final.txt) · [Mobile lab log](../evidence/test-results/lighthouse-final.txt)
 
 | AC | Requirements | Tests | Observed acceptance |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-05 | FR-10, NFR-01, NFR-03 | T08, T09, T10 | PASS · six widths, visible keyboard focus and mobile link activation |
 | AC-06 | FR-11, NFR-03 | T12 | PASS locally · header control pauses ambient WebGL motion while scroll-driven motion continues; compact SVG and reduced motion fallback |
 | AC-07 | FR-08, NFR-04 | T14, T16 | PASS · approved contacts, privacy and local app resources |
-| AC-08 | FR-11, NFR-08 | T13, T15 | PASS · JavaScript-off reading and navigation, graphics fallback and history |
+| AC-08 | FR-11, NFR-08 | T13, T15 | PARTIAL · JavaScript-off reading and navigation pass locally; a fresh InfinityFree visit may be blocked by its JavaScript-dependent challenge. Graphics fallback and history tested locally |
 | AC-09 | FR-04 | T03, T13 | PASS · twelve detail documents, four slugs, artwork and valid back/next routes |
 | AC-10 | FR-06, FR-07 | T21 | PASS · approved participation, hobbies and career direction |
 | AC-11 | FR-09, NFR-07 | T06, T20 | PASS locally · type parity, metadata, code points and visual sample |

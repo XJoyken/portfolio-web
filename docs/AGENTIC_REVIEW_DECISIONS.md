@@ -1,3 +1,24 @@
+# Independent review: owner decisions — final submission
+
+The owner explicitly made the following decisions in the final submission instruction. Findings and exact recommendations remain unchanged in the preserved reviews.
+
+| Recommendation | Owner decision and evidence |
+| --- | --- |
+| IR-01 primary: restore locked Astro build | Accepted. Astro production build and route checks restored; `evidence/code-review/04-restored-resolution.md`. |
+| IR-02 mobile menu focus | Accepted. Focus exit and Escape behavior implemented and tested; same resolution evidence. |
+| IR-03 traceability | Accepted. Results linked to acceptance criteria in `docs/TRACEABILITY.md`. |
+| IR-04 TypeScript and route typing | Accepted. Strict compiler and route checks implemented. |
+| IR-05 progressive transitions | Accepted. Native links and reduced-motion fallback retained. |
+| FIR-02 two source revisions | Accepted. `docs/DEPLOYMENT.md` now pins both revisions and explains the post-build retrieval. Fresh-checkout execution remains unverified. |
+| IR-01 optional offline generator | Rejected as an optional conditional suggestion: a second output pipeline can diverge and adds maintenance. |
+| FIR-03 optional locale-specific 404 routing | Rejected for this release: shared English custom error page gives HTTP 404; added rules and retest complexity outweigh the edge-case benefit for now. The reviewer proposed it conditionally, not as a mandatory fix. |
+| FIR-01 local no-JS vs provider challenge | Owner chooses to preserve the static application fallback and document the provider layer. This is consistent with the original recommendation, not a corrected recommendation. |
+| FIR-04 possible stale pointer target | Unverified observation; no visual defect established and no change claimed. |
+
+**Corrected-recommendation criterion:** no unequivocal owner-approved corrected recommendation is supported by the records. The visual language-switch diagnostic was corrected after a better test, but a corrected diagnostic is not necessarily a corrected implementation recommendation. This criterion remains PARTIAL and requires instructor assessment; no invented disagreement is claimed. Formal instructor supervision did not occur.
+
+## Historical review context (proposals, not historical decisions)
+
 # Independent agent review — owner decisions requested
 
 The original reviewer independently reviewed historical candidate `1ade6ee`. Findings, reproduction and original recommendations are in `evidence/code-review/01-independent.md`; later technical status is in `evidence/code-review/04-restored-resolution.md` and current browser/build evidence. The classifications below are proposals only. They do not represent owner decisions.

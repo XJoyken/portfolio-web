@@ -2,9 +2,19 @@
 
 Status: hosted at https://xjoyken.xo.je/ and retested after the owner uploaded hosting configuration. The historical release instructions and observations below are followed by the latest retest. The [human actions](HUMAN_ACTIONS.md) cover remaining evidence and submission.
 
-## Reproducibility issue pending owner decision
+## Reproduce the two-revision release
 
-The approved website source is commit `5dc72cf`; the owner-identified hosting configuration was added later in commit `6fe7510`. A clean checkout of `5dc72cf` alone does not contain `deployment/infinityfree/.htaccess`, so the copy step below cannot be followed from that checkout without also obtaining the later configuration. The independent review recommends pinning both revisions and providing a verified retrieval procedure. That recommendation awaits owner disposition.
+The application source is `5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45`; the owner-identified local hosting configuration is preserved at revision `6fe7510178c5cbadb56920a6574eb24511bf354e`. The configuration does not exist in the source revision. In a clean clone, check out the source and retrieve the configuration after building (the build can clear `dist`):
+
+```sh
+git checkout --detach 5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45
+npm ci
+PORTFOLIO_URL='https://xjoyken.xo.je' npm run build
+git show 6fe7510178c5cbadb56920a6574eb24511bf354e:deployment/infinityfree/.htaccess > dist/.htaccess
+shasum -a 256 dist/.htaccess
+```
+
+Expected SHA-256: `5f88a956b6a39ab5fc7de9f33332616e0f06bafb7e9af43f44b8c980df64d2ff`. The configuration matches the owner-identified local file; the remote bytes were not retrieved. The steps describe a reproducible procedure, but no fresh clean checkout was executed for this documentation correction.
 
 ## Prepare the exact static release
 
@@ -15,12 +25,12 @@ The approved website source is commit `5dc72cf`; the owner-identified hosting co
 ```sh
 npm ci
 PORTFOLIO_URL='https://portfolio.example.invalid' npm run build
-cp deployment/infinityfree/.htaccess dist/.htaccess
+git show 6fe7510178c5cbadb56920a6574eb24511bf354e:deployment/infinityfree/.htaccess > dist/.htaccess
 npm run check
 npm test
 ```
 
-4. The build may remove `dist/.htaccess`. After every build, restore the tracked `deployment/infinityfree/.htaccess` to `dist/.htaccess` as shown above, verify it with `cmp deployment/infinityfree/.htaccess dist/.htaccess`, and include the hidden file when packaging or uploading. This file is an exact copy of the local file identified by the owner as used for deployment; remote byte-for-byte equality has not been checked. Back up existing remote rules before replacing them. Run the browser and local lab checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. For upload, take the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
+4. The build may remove `dist/.htaccess`. After every build, restore the configuration from the later revision to `dist/.htaccess` as shown above, and verify its SHA-256, and include the hidden file when packaging or uploading. This file is an exact copy of the local file identified by the owner as used for deployment; remote byte-for-byte equality has not been checked. Back up existing remote rules before replacing them. Run the browser and local lab checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. For upload, take the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
 
 ## Upload to the site's document root
 
@@ -71,7 +81,7 @@ The owner reports deployment at https://xjoyken.xo.je/ on 2026-12-06. A real Chr
 
 ## Hosting retest after owner upload — 6 December 2026
 
-The owner confirmed upload of the hosting configuration. A subsequent browser test observed 301 redirection to HTTPS, preserved a project path and query, and received 200 for the three locale homes and three representative project routes. Missing URLs in all three prefixes returned the website's own English 404 with status 404. See `evidence/launch/hosting-retest/results.json`. The earlier local proposal uses 302 and has not been proven identical to the remote file; download and preserve the actual `htdocs/.htaccess` for reproducible release records.
+The owner confirmed upload of the hosting configuration. A subsequent browser test observed 301 redirection to HTTPS, preserved a project path and query, and received 200 for the three locale homes and three representative project routes. Missing URLs in all three prefixes returned the website's own English 404 with status 404. See `evidence/launch/hosting-retest/results.json`. The earlier local proposal uses 302 and has not been proven identical to the remote file; the owner subsequently identified the local deployed file; remote bytes were not retrieved.
 
 ## Preserved local hosting configuration
 
