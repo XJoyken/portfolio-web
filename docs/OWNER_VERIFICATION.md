@@ -4,14 +4,7 @@ Website: https://xjoyken.xo.je/ . Deployment date 6 December 2026 was supplied b
 
 ## Participant test
 
-Ask one other person to try the published site without coaching. Record date, consent, device/browser, task outcome, observations and any correction and retest.
-
-- Find Education and open a project, then return.
-- Change language and identify the same project in the new language.
-- Find contact and privacy information.
-- On a phone, open the menu and navigate to Projects.
-- With a keyboard, try Tab, Enter, Space and visible focus. On a desktop with WebGL, pause/resume the neural network and scroll while paused.
-- Record anything unclear, inaccessible or broken. No independent participant result is recorded yet.
+The owner reports that Alexandr tested the production site on Windows/Firefox and also accessed it on mobile. The tasks, exact original feedback, and unknown mobile device/browser and test time are recorded in `evidence/manual-testing/alexandr-owner-report.md`. No additional outcomes are inferred.
 
 ## Translation review
 
@@ -35,3 +28,7 @@ No actual teacher feedback is recorded for requirements, design, prototype, qual
 ## AI exchange selection
 
 Candidate genuine records with preserved delegated prompts and final responses include `evidence/ai-exchanges/01-planning.md`, `02-design.md`, `03-content.md`, `04-motion.md`, `05-qa.md`, `06-release-prep.md`, `08-review.md`, `10-live-qa.md`, `11-restore-motion.md` and `12-release-docs.md`. Check each file for actual completeness, output used, evaluation, date and tool/model visibility before choosing six spanning the required topics. `07-implementation.md` is an artifact pointer, `09-refactoring.md` a follow-up record, and `15-motion-overhaul.md` contains explicitly marked excerpts; they alone are not complete exchanges. Ask the teacher whether genuine delegated exchanges meet the requirement. Preserve unavailable model identifiers as unavailable.
+
+## Updated owner review documents
+
+Full aligned translations: `docs/OWNER_TRANSLATION_REVIEW.md`. Individual review findings and proposed decisions: `docs/AGENTIC_REVIEW_DECISIONS.md`. AI record completeness and category coverage: `docs/AI_EVIDENCE_SELECTION.md`. Five actual development milestones: `docs/DEVELOPMENT_MILESTONES.md`. Hosting proposal awaiting upload: `docs/HOSTING_CONFIGURATION_REVIEW.md`. Existing 561-word draft for personal review: `docs/REFLECTION_DRAFT.md`.

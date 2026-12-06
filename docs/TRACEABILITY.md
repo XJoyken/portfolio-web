@@ -22,7 +22,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-16 | NFR-05, NFR-07 | T16, T20 | PASS locally · pinned Astro build, strict TypeScript and current dependency audit; current candidate archive verified separately |
 | AC-17 | NFR-05, NFR-08 | T18, T20 | NOT RUN · hosting and HTTPS required |
 | AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
-| AC-19 | NFR-02 | T19 | NOT RUN · separate participant required |
+| AC-19 | NFR-02 | T19 | PASS as owner-reported independent test · Alexandr, Windows/Firefox and mobile access; mobile device/browser and test time unrecorded |
 
 | Test | Verification | Observed test result |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | T16 | Built assets, console, network and storage | PASS · no missing assets, errors, remote requests or site storage |
 | T17 | Lighthouse mobile lab and offscreen frame scheduling | PASS · three mobile lab runs and actual offscreen draw counters |
 | T18 | Hosted HTTPS, redirects and smoke tests | NOT RUN · hosting required |
-| T19 | Manual test by independent participant | NOT RUN · participant required |
+| T19 | Manual test by independent participant | PASS as owner-reported independent test · see `evidence/manual-testing/alexandr-owner-report.md` |
 | T20 | Type/parity, pinned lock, audit, source and archive integrity | PASS · strict TypeScript, npm audit, clean build and archive comparison |
 | T21 | Approved participation, hobbies and future direction | PASS · all locales |
 
@@ -55,11 +55,11 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-03, AC-04, AC-05, AC-09, AC-13, AC-14 | The scope remains 21 HTML documents and all four project detail paths per locale. Keyboard disclosure, 320–1920 px overflow, scoped accessibility and same-origin assets passed. | `evidence/motion-overhaul/after/final/browser.log` and `matrix/` |
 | AC-06, AC-08, AC-12, AC-15, AC-18 | The scene morphs and reverses. Pause, compact SVG, reduced motion, and graphics/JS fallback retain readable content. Project routing uses native snapshots or the entry wipe. | `evidence/motion-overhaul/after/cycle-2/`, `after/final/routes.json`, and `performance.json` |
 | AC-16 | Type check, static build, archive comparison and clean source rebuild are recorded for the overhaul. | `evidence/motion-overhaul/after/final/` and `submission/SHA256SUMS.txt` |
-| AC-17, AC-19 | Public URL and human visitor checks are pending. Two independent AI critiques are local evidence, alongside still-pending owner approval and teacher feedback. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |
+| AC-17, AC-19 | Historical snapshot: the public URL and participant test were pending at that time. Two independent AI critiques are local evidence, alongside still-pending owner approval and teacher feedback. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |
 
 ## Approved release candidate 5dc72cf
 
-The header motion control and its paused scroll behavior passed the Chromium, Firefox and WebKit browser suite recorded in `evidence/motion-overhaul/header-motion-control/browser.log` (24 tests). A clean local production build, type/static checks and tests ran again for this candidate, with logs in `evidence/release-candidate/`. The new archive was compared byte for byte against `dist/`. Hosted HTTPS, independent participant testing and actual teacher checkpoints remain pending. The local performance evidence predates Lenis and must not be described as a measurement of this candidate.
+The header motion control and its paused scroll behavior passed the Chromium, Firefox and WebKit browser suite recorded in `evidence/motion-overhaul/header-motion-control/browser.log` (24 tests). A clean local production build, type/static checks and tests ran again for this candidate, with logs in `evidence/release-candidate/`. The new archive was compared byte for byte against `dist/`. This paragraph records the pre-deployment candidate check. Hosted HTTPS and the owner-reported independent participant test are recorded below; formal instructor checkpoints did not occur. The local performance evidence predates Lenis and must not be described as a measurement of this candidate.
 
 ## Hosted verification — 6 December 2026
 
@@ -70,5 +70,9 @@ The owner reports an InfinityFree upload on 2026-12-06. Browser-tested public or
 - T07, T08, T10 and T11: production desktop skip link/focus, a mobile-emulated menu and homepage axe serious/critical scan passed within the tested scope. A physical device and assistive-technology review remain untested.
 - T12 and T17: live desktop WebGL scene reported running; keyboard paused and resumed it; scroll while paused progressed through extraction; wheel position progressed over successive frames. Reduced motion displayed the static fallback. Pointer screenshots changed during movement, but independent isolation from idle motion was not measured. The earlier local multi-engine suite and inertial emulation remain separately recorded.
 - T14 and T16: project and contact targets were checked in page markup and homepage images loaded. Provider security challenge and provider-owned 404 requests are external hosting behavior. Do not describe the hosting layer as having no cookies or third-party requests. Pattern-based local source/secret and dependency review is `evidence/release-candidate/REVIEW.md`.
-- T19 / AC-19: **NOT RUN**. At least one other human participant is required.
+- T19 / AC-19: **PASS as owner-reported**. Alexandr used production on Windows/Firefox and reported mobile access; device/browser and test date/time were not provided. See `evidence/manual-testing/alexandr-owner-report.md`.
 - T15: additional hosted Firefox and WebKit smoke checks loaded the page, operated the pause button and moved the page with wheel input. See `evidence/launch/production-2026-12-06/engines.json`. The broad hosted route matrix was run in Chromium.
+
+## Owner-reported manual test
+
+T19 / AC-19: Alexandr reported PASS for desktop access, homepage, all three languages, project details, motion control, navigation, mobile access, readability and defect reporting. Original feedback: “Ничего такого не было замечено”. Windows/Firefox was specified for desktop; mobile device/browser and test timestamp were not provided. See `evidence/manual-testing/alexandr-owner-report.md`. T18 remains partial until the hosting configuration is uploaded and verified.

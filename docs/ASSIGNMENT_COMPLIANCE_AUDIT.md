@@ -25,7 +25,7 @@ Frozen candidate: Git commit `63a65b2b72fbb3681192d4d07abea1aafb4dd36b`. The ear
 | T5.2 | Correct HTML language and UTF-8; verify Kazakh and Cyrillic on the deployed site and review translations personally. | Local static and browser parity checks in `evidence/motion-overhaul/inertial-scroll/browser.log`. | HUMAN ACTION REQUIRED | Owner reviews translations and spelling; verify glyphs on public host. |
 | T6.1 | Map every acceptance criterion to a test and result. | `docs/TRACEABILITY.md` maps AC-01–19 to test IDs. | PARTIAL | Update matrix for frozen candidate and distinguish local, hosted and human results. |
 | T6.2 | Execute at least 12 tests including navigation, language, responsive, links, forms, accessibility, browsers, errors and deployed-site checks. | Existing `evidence/motion-overhaul/inertial-scroll/browser.log` records 24 Playwright tests across three engines; `evidence/motion-overhaul/inertial-scroll/after.json` records wheel and mobile emulation. `npm run check` and `npm test` each passed 25 during this audit. | PARTIAL | No form exists, so form checks are N/A. Public-site checks cannot be executed before deployment. Current-candidate `evidence/test-results/release-audit-browser.log` records 24 passing tests across Chromium, Firefox and WebKit. |
-| T6.3 | Automated checks and a manual user test by at least one other person; record defects, corrections and evidence. | `evidence/test-results/`, `evidence/code-review/`, `docs/TEST_PLAN.md`. | HUMAN ACTION REQUIRED | Obtain a genuine independent participant test, consented observations and retest as needed. Automation is not a participant. |
+| T6.3 | Automated checks and a manual user test by at least one other person; record defects, corrections and evidence. | `evidence/test-results/`, `evidence/code-review/`, `evidence/manual-testing/alexandr-owner-report.md`. | PASS | Independent production test reported by owner. Mobile model/browser and test timestamp not supplied; no defect reported. |
 | T6.4 | Security and dependability review of HTTPS, input validation, secrets, authentication if used, graceful failures and source backup. | `docs/PRIVACY_ETHICS.md`, `docs/DEPLOYMENT.md`, `evidence/code-review/01-independent.md`, `evidence/motion-overhaul/inertial-scroll/browser.log`. No authentication or input forms are implemented. | PARTIAL | Inspect current release and dependencies, verify actual host HTTPS and provider behavior, refresh backup. |
 | T7.1 | At least 6 meaningful exchanges covering planning, implementation, testing, debugging, refactoring and review; record tool and model when visible. | `evidence/ai-exchanges/01-planning.md`, `07-implementation.md`, `05-qa.md`, `10-live-qa.md`, `09-refactoring.md`, `08-review.md` and others. | PARTIAL | Verify completeness and exact prompts/responses for each selected exchange. Some model IDs are unavailable; `15-motion-overhaul.md` explicitly contains excerpts. Teacher should confirm delegated exchanges qualify. |
 | T7.2 | Context engineering provides requirements, repository map, constraints and relevant files. | Exact delegated prompts in `evidence/ai-exchanges/01-planning.md` and `08-review.md`; `AGENTS.md`. | PASS | Select complete records for final evidence. |
@@ -42,7 +42,7 @@ Frozen candidate: Git commit `63a65b2b72fbb3681192d4d07abea1aafb4dd36b`. The ear
 | S.5 | Use free InfinityFree hosting/subdomain; no purchase required. | `docs/DEPLOYMENT.md`, `evidence/launch/STATUS.md`. | HUMAN ACTION REQUIRED | Select actual free subdomain and deploy after publication authorization. |
 | S.6 | Deadline is 6 December 2026, 23:59:59; slides do not specify timezone. | Original slides 52–53. | HUMAN ACTION REQUIRED | Verify portal timezone and current submission availability. No submission or extension is evidenced. |
 
-## Priorities
+## Priorities at the time of the initial audit
 
 1. Confirm deadline and obtain actual teacher checkpoint feedback, independent participant testing and owner review decisions. Record what really happened.
 2. Obtain publication authorization and InfinityFree access, build for the actual HTTPS origin, deploy and run the hosted checklist. Capture real URL, time, screenshots, provider limitations and results.
@@ -50,7 +50,7 @@ Frozen candidate: Git commit `63a65b2b72fbb3681192d4d07abea1aafb4dd36b`. The ear
 4. Refresh current dependency/security and third-party asset license review, and update traceability for this candidate. Verify complete AI exchange records and teacher acceptance of delegated exchanges.
 5. After evidence exists, prepare an exact matching source/release package, revise the 400–600 word reflection, update the report and AI evidence PDFs and demo file, then verify their contents and hashes.
 
-## QA execution plan
+## QA execution plan at the time of the initial audit
 
 1. Freeze the current commit. Run `npm ci`, `npm run build`, `npm run check`, `npm test`, then `npm run test:browser` against the freshly built candidate. Save actual outputs privately. This audit ran build, check and test, followed by a browser run with 24 passes across Chromium, Firefox and WebKit.
 2. Reuse `evidence/motion-overhaul/inertial-scroll/verify.mjs` on the production preview for real browser wheel input, trackpad-like deltas, acceleration, reversal, signal handoff, route Back/Forward and emulated touch. Reuse `evidence/motion-overhaul/neural-signal/` recordings for earlier animation evidence. Verify current candidate's pointer response and full Signal Flow through Contact with a new browser recording if final-release evidence is needed.
@@ -58,7 +58,7 @@ Frozen candidate: Git commit `63a65b2b72fbb3681192d4d07abea1aafb4dd36b`. The ear
 4. Review source/dependency audit, secrets, third-party notices and actual `dist/` contents. Repeat mobile performance measurement on the current candidate if required; prior Lighthouse results predate the latest scrolling integration.
 5. After real publication, execute `docs/DEPLOYMENT.md` hosted checks and independent participant testing, record failures and retests, then update traceability and final package.
 
-## Local readiness and submission inventory
+## Local readiness and submission inventory at the time of the initial audit
 
 The local production build completed for 21 routes during this audit and both static commands passed 25 checks. The current-candidate browser suite passed 24 tests. Prior Lenis browser evidence includes wheel input and emulated touch. Public readiness is conditional on the actual host origin, fresh current release archive, public HTTPS verification and human approvals. No public URL or launch is evidenced.
 
@@ -67,3 +67,7 @@ Available drafts and artifacts are `submission/01_Report.pdf`, `02_Source.zip`, 
 ## Production update — 6 December 2026
 
 See `evidence/launch/STATUS.md` for the owner-reported deployment, evidence-matched candidate and actual hosted checks, and `docs/TRACEABILITY.md` for test-level results. T5 deployed glyph checks are partially evidenced in Chromium and a mobile emulation. T6 hosted checks are partial because HTTP redirect and localized 404 did not behave as required, physical devices and a real participant remain outstanding. T8 has a public HTTPS URL, browser-accepted certificate and real screenshots, but HTTP redirect and the provider's 404 behavior remain open; update launch/hosting evidence after correction and retest. No form, authentication or database is implemented, so corresponding feature-specific checks are N/A. T1 teacher checkpoints and T7 owner dispositions remain human actions. Exact AI exchanges and unresolved classification are itemized in `docs/OWNER_VERIFICATION.md`. No final PDF has been regenerated.
+
+## Owner-reported user test update
+
+T6 independent user testing and the participant component of T8 now have owner-reported production evidence from Alexandr on Windows/Firefox, plus reported mobile access. Specific mobile device/browser and test time were not supplied. The exact tasks and feedback are preserved in `evidence/manual-testing/alexandr-owner-report.md`. Formal instructor approvals remain absent. HTTP redirection and custom 404 still await configuration upload and a genuine retest.
