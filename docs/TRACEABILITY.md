@@ -20,7 +20,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PASS locally · safe copy and allowed links, no external requests or browser storage |
 | AC-15 | NFR-06 | T12, T17 | PASS in lab · performance threshold, LCP and CLS plus offscreen draw checks |
 | AC-16 | NFR-05, NFR-07 | T16, T20 | PASS locally · pinned Astro build, strict TypeScript and current dependency audit; current candidate archive verified separately |
-| AC-17 | NFR-05, NFR-08 | T18, T20 | PASS for focused production scope · HTTPS, HTTP 301, direct routes and custom 404 verified; actual hosting configuration backup remains pending |
+| AC-17 | NFR-05, NFR-08 | T18, T20 | PASS for focused production scope · HTTPS, HTTP 301, direct routes and custom 404 verified; owner-identified local configuration preserved; remote bytes unverified |
 | AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
 | AC-19 | NFR-02 | T19 | PASS as owner-reported independent test · Alexandr, Windows/Firefox and mobile access; mobile device/browser and test time unrecorded |
 
@@ -79,4 +79,4 @@ T19 / AC-19: Alexandr reported PASS for desktop access, homepage, all three lang
 
 ## Hosting configuration retest — 6 December 2026
 
-T18 / AC-17: the owner confirmed the configuration upload. In a fresh Chromium browser, HTTP home reached the HTTPS site after the provider challenge and a 301 redirect; an HTTP NIR URL returned 301 to HTTPS with its path and query intact. EN/RU/KK home pages and three representative localized projects returned 200. Missing paths at root, /ru/ and /kk/ returned the website's own English error page with status 404 at the original URL. No redirect loop or page-level JS error occurred in these checks. See `evidence/launch/hosting-retest/results.json`. RU and KK errors currently use the English 404. The exact deployed .htaccess contents remain unverified and require a backup copy from the hosting account; the local proposal specified 302, but production returned 301.
+T18 / AC-17: the owner confirmed the configuration upload. In a fresh Chromium browser, HTTP home reached the HTTPS site after the provider challenge and a 301 redirect; an HTTP NIR URL returned 301 to HTTPS with its path and query intact. EN/RU/KK home pages and three representative localized projects returned 200. Missing paths at root, /ru/ and /kk/ returned the website's own English error page with status 404 at the original URL. No redirect loop or page-level JS error occurred in these checks. See `evidence/launch/hosting-retest/results.json`. RU and KK errors currently use the English 404. The owner later identified dist/.htaccess as the file used for deployment. Its exact local copy is tracked at deployment/infinityfree/.htaccess; the actual remote bytes remain unverified. The earlier 302 proposal is superseded.

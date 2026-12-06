@@ -75,3 +75,7 @@ T6 independent user testing and the participant component of T8 now have owner-r
 ## Hosting retest after owner upload
 
 The owner confirmed the hosting configuration was uploaded. A focused browser retest observed the actual 301 HTTPS redirect, 200 for EN/RU/KK home and representative project routes, and the website's English 404 with HTTP 404 for missing paths at all three prefixes. No redirect loop or page-level JavaScript errors were observed. The result is in `evidence/launch/hosting-retest/results.json`. The root 404 is English for RU and KK paths. The actual remote .htaccess has not been retrieved: the earlier local 302 proposal must not be treated as the exact deployed 301 configuration. Instructor supervision records and owner review decisions remain unresolved.
+
+## Owner-identified hosting file
+
+The owner identified dist/.htaccess as the file used for deployment. An exact local copy is tracked at deployment/infinityfree/.htaccess with SHA-256 5f88a956b6a39ab5fc7de9f33332616e0f06bafb7e9af43f44b8c980df64d2ff. Its rules are consistent with the prior 301 and 404 browser observations. The remote file has not been retrieved for byte-level comparison.
