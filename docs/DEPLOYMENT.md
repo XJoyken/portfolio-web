@@ -4,18 +4,19 @@ Status: hosted at https://xjoyken.xo.je/ and retested after the owner uploaded h
 
 ## Prepare the exact static release
 
-1. Start from the candidate recorded in `submission/04_Demo.txt`. Run `git rev-parse HEAD` from the project root and compare it with that source commit.
+1. Start from approved website candidate `5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45` (tag `portfolio-release-candidate-5dc72cf`). The historical `submission/04_Demo.txt` is an older draft.
 2. Sign in to the [InfinityFree client area](https://dash.infinityfree.com/) in your own browser, create a free hosting account if needed and select an available free subdomain. Use the exact assigned host without a `www.` prefix. Direct InfinityFree subdomains have a provider-managed TLS certificate. [Free hosting setup](https://www.infinityfree.com/) · [Free subdomain TLS](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209/1)
 3. From the source root, run the commands below with the assigned origin in place of the reserved example value. The origin supplies absolute canonical, Open Graph and alternate URLs. Build the matching upload archive after adding any owner-approved content changes and rerunning checks.
 
 ```sh
 npm ci
 PORTFOLIO_URL='https://portfolio.example.invalid' npm run build
+cp deployment/infinityfree/.htaccess dist/.htaccess
 npm run check
 npm test
 ```
 
-4. Run the browser and local lab checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. For upload, take the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
+4. The build may remove `dist/.htaccess`. After every build, restore the tracked `deployment/infinityfree/.htaccess` to `dist/.htaccess` as shown above, verify it with `cmp deployment/infinityfree/.htaccess dist/.htaccess`, and include the hidden file when packaging or uploading. This file is an exact copy of the local file identified by the owner as used for deployment; remote byte-for-byte equality has not been checked. Back up existing remote rules before replacing them. Run the browser and local lab checks from the [test plan](TEST_PLAN.md). Confirm `dist/index.html`, `dist/ru/index.html`, `dist/kk/index.html`, `dist/projects/almatynest/index.html`, and the `assets/` and `art/` folders exist. For upload, take the contents of `dist/`. Keep source, Git data, evidence, submission PDFs and archives local. Node runs on the build machine. InfinityFree only serves the generated files.
 
 ## Upload to the site's document root
 
@@ -67,3 +68,7 @@ The owner reports deployment at https://xjoyken.xo.je/ on 2026-12-06. A real Chr
 ## Hosting retest after owner upload — 6 December 2026
 
 The owner confirmed upload of the hosting configuration. A subsequent browser test observed 301 redirection to HTTPS, preserved a project path and query, and received 200 for the three locale homes and three representative project routes. Missing URLs in all three prefixes returned the website's own English 404 with status 404. See `evidence/launch/hosting-retest/results.json`. The earlier local proposal uses 302 and has not been proven identical to the remote file; download and preserve the actual `htdocs/.htaccess` for reproducible release records.
+
+## Preserved local hosting configuration
+
+On 2026-12-06 the owner identified `dist/.htaccess` as the file used for deployment. Its exact bytes are preserved at `deployment/infinityfree/.htaccess` outside ignored `dist/` (SHA-256 `5f88a956b6a39ab5fc7de9f33332616e0f06bafb7e9af43f44b8c980df64d2ff`). The 301 and root ErrorDocument rules match observed production behavior, including preservation of the tested path and query. The server file has not been retrieved for byte-for-byte comparison. The earlier 302 sample `docs/infinityfree-htaccess.txt` is historical and superseded.

@@ -1,3 +1,4 @@
+# HISTORICAL 302 PROPOSAL — SUPERSEDED by deployment/infinityfree/.htaccess (301)
 # Candidate rules for xjoyken.xo.je. Back up and inspect existing .htaccess first.
 # Merge with existing provider rules. Verify the host accepts these directives.
 # Test as 302 before considering a permanent redirect.
