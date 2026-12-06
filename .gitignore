@@ -6,6 +6,7 @@ playwright-report/
 test-results/
 evidence/
 submission/
+FINAL_OWNER_REVIEW/
 *.local
 .env*
 .DS_Store
