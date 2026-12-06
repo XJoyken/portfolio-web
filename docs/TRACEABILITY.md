@@ -9,7 +9,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-03 | FR-04, FR-05, FR-10 | T03, T13 | PASS · built and browser-rendered localized project pages |
 | AC-04 | FR-09, NFR-02 | T05, T06 | PASS · route equivalence, home hash retention and metadata |
 | AC-05 | FR-10, NFR-01, NFR-03 | T08, T09, T10 | PASS · six widths, visible keyboard focus and mobile link activation |
-| AC-06 | FR-11, NFR-03 | T12 | PASS · actual desktop WebGL2 controls, compact SVG and reduced motion |
+| AC-06 | FR-11, NFR-03 | T12 | PASS locally · header control pauses ambient WebGL motion while scroll-driven motion continues; compact SVG and reduced motion fallback |
 | AC-07 | FR-08, NFR-04 | T14, T16 | PASS · approved contacts, privacy and local app resources |
 | AC-08 | FR-11, NFR-08 | T13, T15 | PASS · JavaScript-off reading and navigation, graphics fallback and history |
 | AC-09 | FR-04 | T03, T13 | PASS · twelve detail documents, four slugs, artwork and valid back/next routes |
@@ -19,7 +19,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-13 | NFR-03 | T10, T11 | PASS for measured scope · visible skip focus, sampled contrast and zero serious or critical axe violations |
 | AC-14 | NFR-04, NFR-05 | T14, T16, T20 | PASS locally · safe copy and allowed links, no external requests or browser storage |
 | AC-15 | NFR-06 | T12, T17 | PASS in lab · performance threshold, LCP and CLS plus offscreen draw checks |
-| AC-16 | NFR-05, NFR-07 | T16, T20 | PASS · pinned Astro build, strict TypeScript, dependency audit and release archives |
+| AC-16 | NFR-05, NFR-07 | T16, T20 | PASS locally · pinned Astro build, strict TypeScript and current dependency audit; current candidate archive verified separately |
 | AC-17 | NFR-05, NFR-08 | T18, T20 | NOT RUN · hosting and HTTPS required |
 | AC-18 | NFR-08 | T13, T15 | PASS locally · Chromium, Firefox and WebKit |
 | AC-19 | NFR-02 | T19 | NOT RUN · separate participant required |
@@ -37,7 +37,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | T09 | Layout at 320, 390, 768, 1024, 1440 and 1920 CSS px | PASS · 18 primary routes per width in three engines |
 | T10 | Tab sequence, visible focus and skip link | PASS · rendered keyboard assertions |
 | T11 | axe, sampled contrast, semantics and graphics | PASS · 21 documents per engine scanned for serious and critical issues |
-| T12 | WebGL2 pause/resume, reduced motion and compact fallback | PASS · draw counters, control labels and deferred mobile assets |
+| T12 | WebGL2 pause/resume, reduced motion and compact fallback | PASS locally · localized header labels, keyboard activation, draw counters, paused scroll updates, reduced motion and deferred mobile assets |
 | T13 | JS disabled, graphics failure, direct routes, refresh and history | PASS · native nav, localized 404 handler and SVG fallback |
 | T14 | Exact public contacts, privacy and forms | PASS · approved targets and privacy. Form submission N/A. |
 | T15 | Chromium, Firefox and WebKit | PASS · locked Playwright engines |
@@ -56,3 +56,7 @@ These results cover the local Astro candidate. The hosting and independent parti
 | AC-06, AC-08, AC-12, AC-15, AC-18 | The scene morphs and reverses. Pause, compact SVG, reduced motion, and graphics/JS fallback retain readable content. Project routing uses native snapshots or the entry wipe. | `evidence/motion-overhaul/after/cycle-2/`, `after/final/routes.json`, and `performance.json` |
 | AC-16 | Type check, static build, archive comparison and clean source rebuild are recorded for the overhaul. | `evidence/motion-overhaul/after/final/` and `submission/SHA256SUMS.txt` |
 | AC-17, AC-19 | Public URL and human visitor checks are pending. Two independent AI critiques are local evidence, alongside still-pending owner approval and teacher feedback. | `evidence/motion-overhaul/after/cycle-1/independent/REVIEW.md` and `after/cycle-2/independent/REVIEW.md` |
+
+## Approved release candidate 5dc72cf
+
+The header motion control and its paused scroll behavior passed the Chromium, Firefox and WebKit browser suite recorded in `evidence/motion-overhaul/header-motion-control/browser.log` (24 tests). A clean local production build, type/static checks and tests ran again for this candidate, with logs in `evidence/release-candidate/`. The new archive was compared byte for byte against `dist/`. Hosted HTTPS, independent participant testing and actual teacher checkpoints remain pending. The local performance evidence predates Lenis and must not be described as a measurement of this candidate.

@@ -22,7 +22,7 @@ The brief specifies a static Astro site on an InfinityFree subdomain over HTTPS 
 | FR-08 | Offer the supplied GitHub, LinkedIn and mailto destinations and localized privacy. | AC-07 |
 | FR-09 | Provide EN/RU/KK on each main route and equivalent destinations when switching. | AC-04, AC-11 |
 | FR-10 | Provide semantic header, anchors, skip link, mobile navigation, and project back and next links. | AC-03, AC-05, AC-12 |
-| FR-11 | Provide decorative hero art, a localized pause control while ongoing animation is available, and a static fallback. | AC-06, AC-08 |
+| FR-11 | Provide decorative hero art, a localized header control for ambient neural motion while the desktop WebGL scene is available, and a static fallback. Scroll-driven motion remains usable while ambient motion is paused. | AC-06, AC-08 |
 
 ## Nonfunctional requirements
 
