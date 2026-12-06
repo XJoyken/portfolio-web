@@ -2,9 +2,9 @@
 
 Approved website source commit: `5dc72cf64eb7b44a3dcc44c3f9aa67e703b87d45`, tag `portfolio-release-candidate-5dc72cf`. This document and the traceability update are release-preparation records and do not change the website.
 
-Production directory: `/Users/daniel/Documents/3_course/SE/TSIS/dist/`
+Production directory: `dist/`
 
-Upload archive: `/Users/daniel/Documents/3_course/SE/TSIS/submission/InfinityFree_5dc72cf_candidate.zip`
+Upload archive: `submission/InfinityFree_5dc72cf_candidate.zip`
 
 SHA-256: `c3208ec80bdf8bc62452be619829e7073f2b19b8aed81b38a8a23d75c0d446ce`. It contains 38 files, including 21 HTML pages, and was checked against every file in `dist/`. Evidence is in `evidence/release-candidate/`.
 
@@ -27,8 +27,6 @@ Ask another person to complete these tasks without coaching. Record consent, dev
 - On desktop with WebGL, pause/resume the neural animation and scroll through its transition. Check reduced motion separately.
 - Note unclear text, broken paths, layout issues and what was actually corrected.
 
-Owner actions still required include teacher checkpoint evidence, translation/name and privacy review, real reviewer-finding dispositions, participant testing, InfinityFree account/subdomain and upload, hosted HTTPS verification, actual launch evidence and final submission preparation. Earlier PDFs and archives in `submission/` refer to `d4a7326` and remain drafts.
-
 ## Public deployment observation
 
-The owner reported upload to https://xjoyken.xo.je/ on 6 December 2026. The served files correspond to this candidate, with only license-file line endings differing. See `evidence/launch/STATUS.md` for actual checks and remaining HTTP redirect and provider 404 limitations. No archive was re-uploaded during verification.
+The site was deployed to `https://xjoyken.xo.je/` on 6 December 2026. Served files correspond to candidate `5dc72cf` (37/38 byte-identical, plus CRLF/LF-equivalent license text). Note that `5dc72cf` was built without `PORTFOLIO_URL`, so live HTML uses relative `hreflang` URLs and omits `<link rel="canonical">` and `og:url`. After uploading `.htaccess` (`6fe7510`), HTTP->HTTPS `301` redirection and custom HTTP `404` responses were verified (`evidence/launch/hosting-retest/results.json`). Final-build mobile Lighthouse retest (with Lenis) achieved `100/100` (`evidence/test-results/lighthouse-final-5dc72cf.txt`).

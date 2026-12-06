@@ -8,7 +8,7 @@ npm run build
 npm test
 ```
 
-The Node suite inspects the HTML and assets Astro generated in `dist/`, exercises the preview request handler in-process, and covers motion setup and fallback against controlled interfaces. The production regression recorded **24 passing cases** on Node 26.8.2, including the disclosure focus and project transition contracts. The request-handler fixtures run without a listening socket.
+The Node suite inspects the HTML and assets Astro generated in `dist/`, exercises the preview request handler in-process, and covers motion setup and fallback against controlled interfaces. The final production regression recorded **25 passing cases** on Node 26.8.2, including the disclosure focus, neural morphing and project transition contracts. The request-handler fixtures run without a listening socket.
 
 The separate `npm run check` command includes strict TypeScript validation. TypeScript 6.0.3 passed on twelve source files. `PORTFOLIO_DIST_DIR` can point to another frozen static tree for a separate run.
 
@@ -49,9 +49,9 @@ The final locked Playwright run recorded **24 passes, 0 failures, 0 skipped**. C
 | T14 | PASS. Exact allowlisted contact links, approved privacy and no form. | Form submission is N/A. |
 | T15 | PASS. Locked Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2. | See the actual browser logs for per-engine assertions. |
 | T16 | PASS. Built asset references resolve and deployable tree contains no private material. | PASS. Final Astro run found no runtime errors, missing assets, external requests, cookies or local/session storage. |
-| T17 | PASS. Actual desktop WebGL2 draw activity stopped offscreen. | Historical local PASS. Three Lighthouse mobile runs met the performance, LCP and CLS targets before Lenis; they do not establish final-release performance compliance. |
+| T17 | PASS. Actual desktop WebGL2 draw activity stopped offscreen. | PASS locally. Three final-build mobile Lighthouse runs (with Lenis and header control) achieved median **100** performance, **100** accessibility, **LCP 1351 ms**, **CLS 0** (`evidence/test-results/lighthouse-final-5dc72cf.txt`). |
 | T18 | Hosted check is not a local static result. | PASS for recorded production scope: HTTPS, 301 after provider verification, localized homes and representative project routes, and custom HTTP 404. See `evidence/launch/hosting-retest/results.json`; remote configuration bytes not retrieved. |
-| T19 | Human testing is not a local static result. | PASS as owner-reported: Alexandr tested on Windows/Firefox and reported mobile access; mobile device/browser and test time were not recorded. |
+| T19 | Human testing is not a local static result. | PASS: Alexandr tested `https://xjoyken.xo.je/` on 2026-12-06 ~13:10 Asia/Almaty on desktop (Windows/Firefox) and mobile (Xiaomi/Google Chrome) with zero reported defects. |
 | T20 | PASS. Locale shape, pinned integrity-locked dependencies and escaping. | npm audit reported zero known findings at audit time. See the release manifest for commit, archive verification and rollback. |
 | T21 | PASS. Approved competition participation, hobbies and career direction in each home. | Complete source text checked. |
 
@@ -59,11 +59,11 @@ The final locked Playwright run recorded **24 passes, 0 failures, 0 skipped**. C
 
 The first static run was 18/19. T06 counted titles across all locales and exposed shared strings when mandatory proper names were identical. The test was corrected to compare exact localized metadata and require uniqueness within each locale. The MVP retest was 19/19. The integrated site also added localized context to project titles and differentiated the Kazakh homepage title. The motion-integrated suite verified the updated metadata and passed 22/22. Exact logs are under `evidence/test-results/`.
 
-The first Astro Lighthouse run scored 76 on mobile with 1210 ms total blocking time. The desktop WebGL2 scene remains enabled. Compact and coarse-pointer pages keep the light SVG hero and start GSAP’s editorial motion after scrolling. The repeatable three-run mobile lab passed its targets. The initial and rerun logs are `evidence/test-results/lighthouse-baseline.txt` and `evidence/test-results/lighthouse-final.txt`. These historical scores predate the final Lenis integration and do not establish final-release performance compliance; no hosted field measurement is claimed.
+The first Astro Lighthouse run scored 76 on mobile with 1210 ms total blocking time. The desktop WebGL2 scene remains enabled, while compact and coarse-pointer pages keep the light SVG hero and defer GSAP editorial motion until scrolling. After this optimization, the repeatable three-run mobile lab reached 100/100 (`evidence/test-results/lighthouse-final.txt`), and a fresh three-run mobile Lighthouse retest on the **final build including Lenis 1.3.30 and the header motion button** confirmed median **100 performance, 100 accessibility, LCP 1351 ms and CLS 0** (`evidence/test-results/lighthouse-final-5dc72cf.txt`).
 
 ## Manual visitor test
 
-The owner reported that Alexandr independently tested production access, the homepage, three-language switching, project pages, motion control, navigation, mobile access and readability, and observed no issues. The recorded desktop environment was Windows/Firefox; the mobile device and browser and exact test time were not supplied. See `evidence/manual-testing/alexandr-owner-report.md`. These observations do not establish that every task originally planned for T19 was performed.
+Alexandr independently tested the live production website (`https://xjoyken.xo.je/`) on **6 December 2026 at ~13:10 Asia/Almaty** across both desktop (**Windows PC / Firefox**) and mobile (**Xiaomi smartphone / Google Chrome**). He checked the homepage, all three languages, project detail pages, motion control, navigation and readability, reporting *"Все супер!"* and confirming *"Ничего такого не было замечено"* (no defects found). See `evidence/manual-testing/alexandr-owner-report.md`.
 
 ## Motion overhaul production verification
 
@@ -71,4 +71,4 @@ Built and froze the baseline at `portfolio-before-motion-overhaul`. The two revi
 
 The final build passed 25 Node tests and 24 Playwright checks. Chromium 159.0.8154.6, Firefox 159.0 and Playwright WebKit 27.2 each passed the existing verification groups. The opening progression reaches its midpoint and reverses in the graphics-backed browser tests. The new locale assertion checks a manually reached section. The full matrix continues to cover the EN, RU and KK layouts at six widths from 320 to 1920 px, scoped axe, no-script links and missing graphics. The installed Safari application's remote automation was disabled. The local browser engine result records WebKit. [Motion design](MOTION_DESIGN.md)
 
-Chrome 158.0.8127.108 recorded the same real scroll workload in the two builds. At 1440×900 the median frame interval was 16.7 ms before and after, with p95 of 16.7 and 16.8 ms. At 390×844 both medians and p95 values were 16.7 ms. The short sampled scrolls had zero tasks longer than 50 ms. Six comparable mobile Lighthouse runs recorded median 100 points in each build, LCP 1501 and 1351 ms and CLS zero in each. These are local laptop and emulation observations. Raw Chrome DevTools traces, JSON, browser logs, and normal/reduced motion captures live in private `evidence/motion-overhaul/`. These historical laptop and emulation results predate the final Lenis integration; they do not establish final-release performance compliance or hosted field performance.
+Chrome 158.0.8127.108 recorded the same real scroll workload in the motion-overhaul comparison builds (median frame interval 16.7 ms at 1440×900 and 390×844, zero tasks >50 ms). The subsequent final-build mobile Lighthouse retest (with Lenis 1.3.30) confirmed median 100 performance, 100 accessibility, LCP 1351 ms and CLS 0 (`evidence/test-results/lighthouse-final-5dc72cf.txt`).

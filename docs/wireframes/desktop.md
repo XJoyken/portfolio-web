@@ -4,7 +4,7 @@ Reference canvas 1440px. The outer box is the content grid. Brackets indicate co
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ [Name / home]     [Education] [Projects] [Contact]          [EN] [RU] [KZ] │
+│ [Name / home]     [Education] [Projects] [Contact]          [EN] [RU] [KK] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │                                                                            │
 │  Localized name                          [Decorative neural structure]     │

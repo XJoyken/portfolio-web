@@ -5,7 +5,7 @@ Reference canvas 390px. Check the same layout at 320px and with longer Kazakh an
 ```text
 ┌────────────────────────────────┐
 │ [Name / home]           [Menu] │
-│ [EN] [RU] [KZ]                 │
+│ [EN] [RU] [KK]                 │
 ├────────────────────────────────┤
 │ Name                           │
 │ Approved introduction         │

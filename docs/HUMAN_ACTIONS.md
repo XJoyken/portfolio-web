@@ -1,10 +1,13 @@
 # Owner and participant checklist
 
-The owner reports the site was deployed to https://xjoyken.xo.je/ on 2026-12-06. Hosted observations and limitations are recorded in `evidence/launch/STATUS.md`. The [assignment brief](MASTER_BRIEF.md) sets the deadline at 2026-12-06 23:59:59. Confirm the submission portal's timezone if it differs from the project environment.
+Deployment target: `https://xjoyken.xo.je/` (deployed 6 December 2026). Assignment deadline: 6 December 2026, 23:59:59.
 
-- [x] Owner confirmed the complete EN/RU/KK content and translations, name and school spellings and NIR claim. See [owner confirmations](OWNER_CONFIRMATIONS.md). Any change to hosting-specific privacy wording remains a separate owner decision.
-- [ ] Formal instructor review meetings did not occur. Review the accurately documented development milestones and confirm any actual future instructor feedback without backdating.
-- [x] The owner reported an independent production test by Alexandr. The scope and exact feedback are recorded in `evidence/manual-testing/alexandr-owner-report.md`. Mobile device/browser and test timestamp were not supplied.
-- [ ] Verify the independent review findings against the candidate and record genuine acceptances, corrections and rejections with reasons. The brief asks for at least three accepted, one corrected and one rejected suggestion. Keep outstanding counts visible if the evidence does not support a decision. Confirm with the teacher whether delegated AI exchanges count, and add authentic human-to-AI exchanges or exports where required.
-- [ ] The owner identified `dist/.htaccess` as the file used for deployment. An exact local copy is tracked at `deployment/infinityfree/.htaccess`. Remote byte-for-byte equality has not been checked. Replace the pending URL in the demo file when finalizing.
-- [x] The owner approved the [reflection](REFLECTION_DRAFT.md). Review the source and evidence for private material before submitting.
+- [x] Owner confirmed the complete EN/RU/KK content and translations, name and school spellings, project descriptions, repository links and NIR latency wording (`docs/OWNER_CONFIRMATIONS.md`).
+- [x] Independent participant test completed by Alexandr on 6 December 2026 (~13:10 Asia/Almaty) on desktop (Windows/Firefox) and mobile (Xiaomi/Google Chrome), with zero defects reported (`evidence/manual-testing/alexandr-owner-report.md`).
+- [x] Owner reviewed independent review findings and recorded verified accepted, corrected and rejected decisions (`docs/AGENTIC_REVIEW_DECISIONS.md`).
+- [x] Hosting `.htaccess` uploaded and verified for HTTP->HTTPS `301` redirect and custom HTTP `404`; local deployed copy tracked at `deployment/infinityfree/.htaccess` (`6fe7510`).
+- [x] Final-build mobile Lighthouse retest completed with Lenis and header control (`100/100`, LCP `1351 ms`, CLS `0`).
+- [x] Owner approved reflection (`docs/REFLECTION_DRAFT.md`), `LICENSE` (MIT), `docs/THIRD_PARTY_LICENSES.md` and `docs/PRIVACY_ETHICS.md`.
+- [x] Final submission package (`submission/FINAL/`) verified with SHA-256 checksums and synchronized with GitHub (`https://github.com/XJoyken/portfolio-web`).
+- [ ] Formal instructor supervision meetings did not occur during development; student-led engineering milestones (`CP-01..05`) are recorded honestly without backdating.
+- [ ] Upload the four files from `submission/FINAL/` (`01_Report.pdf`, `02_Source.zip`, `03_AI_Evidence.pdf`, `04_Demo.txt`) to the submission Google Form before 23:59:59.

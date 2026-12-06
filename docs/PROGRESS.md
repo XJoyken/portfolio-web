@@ -1,16 +1,12 @@
 # Project progress
 
-| Phase | Status | Evidence and remaining work |
-|---|---|---|
-| P1 Planning | DONE | Brief preserved byte for byte. 11 FR, 8 NFR, 8 stories, 19 ACs and 21 test IDs. [Requirements](REQUIREMENTS.md) |
-| P2 Design and localization | DONE locally | Editable diagrams, wireframes, three ADRs and typed locale copy. Owner sign-off pending. [Design](DESIGN_SYSTEM.md) · [Translations](TRANSLATIONS.md) |
-| P3 Static implementation | DONE | Initial usable prototype preserved as `portfolio-mvp`. The restored pinned Astro pipeline generates the same 21 routes. [Architecture](ARCHITECTURE.md) |
-| P4 Motion | DONE locally | Reversible desktop topology, compact SVG choreography, editorial project reveals and cross-document art transitions. [Motion design](MOTION_DESIGN.md) |
-| P5 Testing and debugging | DONE locally | Strict TypeScript, static and three-engine browser suites, axe, real scroll and route videos, native-size visual comparisons and before/after performance. [Traceability](TRACEABILITY.md) |
-| P6 Refactoring | DONE locally | Shared Astro layout and locked build. Corrected accessible names and WebKit disclosure activation. Trimmed obsolete prototype rendering code. |
-| P7 Review | DONE locally | Two independent motion critiques and a final touch regression are preserved in `evidence/motion-overhaul/`. Owner dispositions, teacher feedback and a human visitor test are pending. |
-| P8 Local packaging | DONE locally | Updated source and website archives, verification evidence and PDF drafts. Hosting and academic approvals remain pending. [Deployment](DEPLOYMENT.md) · [Human actions](HUMAN_ACTIONS.md) |
-
-Signal Flow refinement: done locally. The Education nodes hand off to a single reversible SVG route through the projects, stack and Contact. Native scrolling and hidden pause UI are verified. The production build, static checks and three-engine browser suite pass. Recordings, frame strips and validation logs are in `evidence/motion-overhaul/signal-flow/`. The current static build is in `dist/`; the earlier submission archive is a separate snapshot.
-
-Neural Signal refinement: done locally. The original desktop network converges into one aligned SVG head, activates Education, and continues along the existing path to Contact. Compact touch screens use the SVG rendition. Native input and smooth anchor clicks, including early clicks before the scene loads, are verified. Production build, both static checks and 24 browser checks passed. Wheel and touch videos, six phase captures, browser logs and the review are under `evidence/motion-overhaul/neural-signal/`. The static candidate is in `dist/`; publication remains pending.
+| Phase | Status | Evidence and summary |
+| --- | --- | --- |
+| P1 Planning | DONE | Master brief preserved verbatim; 11 FR, 8 NFR, 8 stories, 19 ACs and prioritized backlog (`docs/REQUIREMENTS.md`, `USER_STORIES.md`, `BACKLOG.md`). |
+| P2 Design and localization | DONE | Editable Mermaid diagrams, vector SVGs, desktop/mobile wireframes, 3 ADRs, MIT + third-party license inventory and owner-confirmed EN/RU/KK copy (`docs/OWNER_CONFIRMATIONS.md`). |
+| P3 Static implementation | DONE | First usable static prototype archived as `portfolio-mvp` (`01-prototype.zip`); production Astro 7.4.14 pipeline generates all 21 HTML routes (`docs/IMPLEMENTATION_SUMMARY.md`). |
+| P4 Motion | DONE | Desktop WebGL2 Neural Signal narrative with GSAP ScrollTrigger, Lenis 1.3.30 inertial scrolling, localized header pause/resume control (`5dc72cf`) and lightweight mobile SVG fallback. |
+| P5 Testing and debugging | DONE | Strict TypeScript (0 errors), 25 static tests, 24 cross-engine Playwright tests (Chromium/Firefox/WebKit), axe-core (0 serious/critical), final-build mobile Lighthouse (`100/100`, LCP `1351 ms`, CLS `0`) and independent participant test by Alexandr (`2026-12-06 ~13:10`). |
+| P6 Refactoring | DONE | Shared Astro layout, code-split deferred mobile motion, accessible locale labels, fixed WebKit disclosure focus, removed obsolete offline generator. |
+| P7 Review | DONE | Two independent code reviews (`01-independent.md`, `06-final-independent-review.md`), two visual motion critiques (`cycle-1`/`cycle-2`), final rubric audit and documented owner decisions (`7 accepted, 2 corrected, 2 rejected` in `docs/AGENTIC_REVIEW_DECISIONS.md`). |
+| P8 Deployment and packaging | DONE | Live HTTPS deployment at `https://xjoyken.xo.je/` with 301 redirect and custom HTTP 404 (`6fe7510`), verified `submission/FINAL/` package (`01_Report.pdf`, `02_Source.zip`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `SHA256SUMS.txt`) and synchronized GitHub repository. |
